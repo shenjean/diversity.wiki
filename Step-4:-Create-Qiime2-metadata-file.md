@@ -1,0 +1,16 @@
+Qiime2's metadata file is in tab-separated format.  The best way is to create this in Excel then upload/copy and paste into server. 
+
+First row and first column must be sample-id. Subsequent columns is based on your metadata.
+Second row must start with #q2:types. Subsequent columns specify whether the corresponding column in the first row is categorical or numeric.
+
+```
+sample-id       gender  age           
+#q2:types       categorical     numeric 
+01bas   m       65     
+01end   m       65      
+01mid   m       65     
+02bas   f       65      
+02mid   f       65     
+04end   f       58  
+04mid   f       58      
+```
