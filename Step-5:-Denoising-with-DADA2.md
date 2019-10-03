@@ -33,8 +33,9 @@ qiime feature-table summarize --i-table $DIR/q25table.qza --o-visualization $DIR
 
 qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $DIR/repseqs.qzv
 ```
-To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/
+To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. 
 
+#### It is especially important to visualize the feature table (**q25table.qzv**) so you know the number of representative sequences found in each sample. This information is needed for subsampling, where you select the sampling depth for  downstream alpha and beta diversity analyses.
 
 ### Qiime2 2019
 
