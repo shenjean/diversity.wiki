@@ -43,7 +43,7 @@ TGH-001E
 For Qiime2 2017.8, you can generate the list of files with the **ls** command, and add in the filepaths and direction (forward/reverse) using a bunch of **sed** commands. The first sed command replaces the beginning of each line, specified by ^, with **$PWD/**. The second sed command replaces **1.fq.gz** at the end of each line with itself (&) and adds a tab (\t), followed by the string **forward**. Similarly, the third sed command replaces **2.fq.gz** at the end of each line with itself (&) and adds a tab (\t), followed by the string **reverse**. In unix, $ and * are special characters that have to be escaped using the backward slash. We can save this list to a file, e.g. filelist
 
 ```
-ls *fq.gz | sed "s/^/\$PWD\//" | sed "s/1.fq.gz/&\tforward/" | sed "s/2.fq.gz/&\treverse/"
+ls *fq.gz | sed "s/^/\$PWD\//" | sed "s/1.fq.gz/&\tforward/" | sed "s/2.fq.gz/&\treverse/" >filelist
 ```
 Example output (e.g. filelist). Check output with **cat** or **more** command:
 ```
