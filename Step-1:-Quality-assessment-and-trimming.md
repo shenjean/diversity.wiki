@@ -1,7 +1,5 @@
 Documentation on CIRCE/RRA cluster: https://wiki.rc.usf.edu/index.php/Main_Page
 
-### Submit a job to the cluster
-
 Identify the directory containing all your input fastq files. You can go to any directory using the change directory **cd** command followed by the directory name, e.g. **cd folder_name**. To go one level up, e.g. from /work/x/xxx to /work/x, use the **cd ..** command. Always, check the current working directory using the **pwd** command, e.g.
 
 ```
@@ -17,7 +15,7 @@ mkdir fastqc_orig
 
 This will create a new folder at **/work/x/xxx/fastqc_orig**.
 
-Modify the bash script template below to automate 1) quality assessment of pre- and post-trimmed fastq files and 2) fastq trimming using a Q25 threshold. These functions are performed using the fastqc and cutadapt packages in TrimGalore!
+Modify the bash script template below to automate 1) quality assessment of pre- and post-trimmed fastq files and 2) fastq trimming using a Q25 threshold. These functions are performed using the fastqc and cutadapt packages in TrimGalore! This bash script will be submitted to the CIRCE/RRA cluster.
 
 #### Required modifications: 
 1. Change variable **DIR** (line 9 below) to point to your own working directory that contains your fastq files, e.g. if your working directory is /work/a/aaa/fastq instead of /work/x/xxx, change that.
