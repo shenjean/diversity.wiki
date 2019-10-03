@@ -1,17 +1,19 @@
 ### Manifest file format for Qiime2 2017.8 (available on CIRCE/RRA)
-This is how a manifest file looks like for Qiime2 2017.8. It is typically tab-separated, and basically tells Qiime2 where to locate your fastq files, and what unique sample IDs you are assigning to them. 
+This is how a manifest file looks like for Qiime2 2017.8. Each column is separated by a comma. The file basically tells Qiime2 where to locate your fastq files, and what unique sample IDs you are assigning to them. Qiime2 can import either unzipped fastq files with .fastq or .fq extensions, as well as gunzipped (.gz) fastq files.
+
+```
+sample-id,absolute-filepath,direction
+TGH-001B,$PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz,forward
+TGH-001B,$PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz,reverse
+TGH-001E,$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz,forward
+TGH-001E,$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz,reverse
+```
 
 Qiime2 requires **absolute** filepaths e.g. with full directory paths for its manifest file. You can do that e.g. /work/x/xxx/fastq/yyy.R1.fastq or the easiest way to do is to just use "$PWD" to denote your current working directory. 
 
-Qiime2 takes fastq files and gunzipped (.gz) fastq files.
 
-```
-sample-id      absolute-filepath       direction
-TGH-001B  $PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz forward
-TGH-001B  $PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz reverse
-TGH-001E  $PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz forward
-TGH-001E  $PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz reverse
-```
+
+
 
 #### Should I use raw or trimmed fastq files?
 You can specify raw, untrimmed fastq files to Qiime2, and trim them within the Qiime2 environment, e.g. using DADA2. Alternatively, you can also use pre-trimmed fastq files so that you only have to process them minimally in Qiime2. 
@@ -40,45 +42,45 @@ Example output (e.g. sampleIDheader). Check output with **cat** or **more** comm
 TGH-001B
 TGH-001E
 ```
-For Qiime2 2017.8, you can generate the list of files with the **ls** command, and add in the filepaths and direction (forward/reverse) using a bunch of **sed** commands. The first sed command replaces the beginning of each line, specified by ^, with **$PWD/**. The second sed command replaces **1.fq.gz** at the end of each line with itself (&) and adds a tab (\t), followed by the string **forward**. Similarly, the third sed command replaces **2.fq.gz** at the end of each line with itself (&) and adds a tab (\t), followed by the string **reverse**. In unix, $ and * are special characters that have to be escaped using the backward slash. We can save this list to a file, e.g. filelist
+For Qiime2 2017.8, you can generate the list of files with the **ls** command, and add in the filepaths and direction (forward/reverse) using a bunch of **sed** commands. The first sed command replaces the beginning of each line, specified by ^, with **$PWD/**. The second sed command replaces **1.fq.gz** at the end of each line with itself (&) and adds a tab (\t), followed by the string **forward**. Similarly, the third sed command replaces **2.fq.gz** at the end of each line with itself (&) and adds a comma (,), followed by the string **reverse**. In unix, $ and * are special characters that have to be escaped using the backward slash. We can save this list to a file, e.g. filelist
 
 ```
-ls *fq.gz | sed "s/^/\$PWD\//" | sed "s/1.fq.gz/&\tforward/" | sed "s/2.fq.gz/&\treverse/" >filelist
+ls *fq.gz | sed "s/^/\$PWD\//" | sed "s/1.fq.gz/&,forward/" | sed "s/2.fq.gz/&,reverse/" >filelist
 ```
 Example output (e.g. filelist). Check output with **cat** or **more** command:
 ```
-$PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz forward
-$PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz reverse
-$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz forward
-$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz reverse
+$PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz,forward
+$PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz,reverse
+$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz,forward
+$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz,reverse
 ```
 
 Then, combine the files **sampleIDheader** and **filelist** into a tab-separated table using the **paste** command. We save this table as **table.noheader.txt**. Note that the output file does not contain any header yet:
 
 ```
-paste -d "\t" sampleIDheader filelist >table.noheader.txt
+paste -d "," sampleIDheader filelist >table.noheader.txt
 ```
 Example output (without header). Check output with **cat** or **more** command:
 ```
-TGH-001B  $PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz forward
-TGH-001B  $PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz reverse
-TGH-001E  $PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz forward
-TGH-001E  $PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz reverse
+TGH-001B,$PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz,forward
+TGH-001B,$PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz,reverse
+TGH-001E,$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz,forward
+TGH-001E,$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz,reverse
 ```
 Now you can add the header line below easily using a text editor in Unix (e.g. nano) or save the header line as a file and concatenate header and table files together.
 
 Header line for Qiime2 2017.8:
 ```
-sample-id      absolute-filepath       direction
+sample-id,absolute-filepath,direction
 ```
 
 Final output should look like this:
 ```
-sample-id      absolute-filepath       direction
-TGH-001B  $PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz forward
-TGH-001B  $PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz reverse
-TGH-001E  $PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz forward
-TGH-001E  $PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz reverse
+sample-id,absolute-filepath,direction
+TGH-001B,$PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz,forward
+TGH-001B,$PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz,reverse
+TGH-001E,$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz,forward
+TGH-001E,$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz,reverse
 ```
 Once you're happy with it, save the manifest file as **manifest** or any other file name you like.
 
