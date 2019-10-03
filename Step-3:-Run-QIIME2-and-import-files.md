@@ -7,10 +7,10 @@ There are a couple of pre-installed modules, including miniconda, qiime2 and pyt
 #SBATCH --partition=rra
 #SBATCH --qos=rra
 
-module load apps/miniconda/3.6.1
-module load apps/qiime2/2017.8
+module add apps/miniconda/3.6.1-intel
+module load apps/qiime2/2017.8-intel
+module load apps/python/intelpython3
 source activate qiime2-2017.8
-module add apps/python/3.6.2
 
 qiime --help
 ```
