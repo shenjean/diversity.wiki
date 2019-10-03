@@ -43,8 +43,7 @@ The only difference in the DADA2 commands between Qiime2 2017.8 and later versio
 You can specify the number of threads to use using the --p-n-threads options.
 
 ```
-qiime dada2 denoise-paired --i-demultiplexed-seqs $DIR/q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/q25rep-seqs.qza --o-denoising-
-stats $DIR/q25.denoise.stats.qza --p-n-threads 24
+qiime dada2 denoise-paired --i-demultiplexed-seqs $DIR/q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/q25rep-seqs.qza --o-denoising-stats $DIR/q25.denoise.stats.qza --p-n-threads 24
 ```
 You can export and visualize the qza files using the commands in the previous section. You can also visualize the denoising stats:
 
