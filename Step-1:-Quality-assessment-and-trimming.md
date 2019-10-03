@@ -88,3 +88,6 @@ Log files of all completed jobs will be saved as **slurm-xxxx.out**. Check your 
 6. fastqc related zip and html files - See points #1 and #2
 
 How to read FastQC output: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
+#### Note of caution:
+This bash script automates the quality assessment step, but fastq file qualities can differ across runs. Always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower quality score). Also, check the trimming report to see if you are filtering out too many reads with the current trimming parameters.
