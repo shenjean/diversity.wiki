@@ -1,5 +1,3 @@
-## Step 1: Quality assessment and trimming
-
 Documentation on CIRCE/RRA cluster: https://wiki.rc.usf.edu/index.php/Main_Page
 
 ### Submit a job to the cluster
