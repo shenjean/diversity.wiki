@@ -8,8 +8,8 @@ There are a couple of pre-installed modules, including miniconda, qiime2 and pyt
 #SBATCH --qos=rra
 
 module add apps/miniconda/3.6.1-intel
-module load apps/qiime2/2017.8-intel
-module load apps/python/intelpython3
+module add apps/qiime2/2017.8-intel
+module add apps/python/intelpython3
 source activate qiime2-2017.8
 
 qiime --help
