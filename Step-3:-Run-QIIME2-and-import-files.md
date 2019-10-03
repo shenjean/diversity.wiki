@@ -1,3 +1,20 @@
+There are a couple of pre-installed modules, including miniconda, qiime2 and python, that have to be loaded to run Qiime2 on CIRCE/RRA. Here is an example bash script that can be submitted to the server, the **qiime --help** command on the last line tests whether Qiime2 can be activated successfully. 
+
+```
+#!/bin/bash
+#SBATCH --job-name=qiime
+#SBATCH --time=1:00:00
+#SBATCH --partition=rra
+#SBATCH --qos=rra
+
+module load apps/miniconda/3.6.1
+module load apps/qiime2/2017.8
+source activate qiime2-2017.8
+module add apps/python/3.6.2
+
+qiime --help
+```
+
 After you create the manifest file, you can import the fastq files specified in the manifest to Qiime2:
 
 ```
