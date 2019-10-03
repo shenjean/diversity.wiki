@@ -2,11 +2,11 @@
 
 Here, I used the imported **q25.qza** file as input for DADA2. If your input fastq files have not been quality- and/or length-trimmed, trimming and truncation options are useful if you want to trim a specified number of bases off the end or beginning of your fastq files, or if you want to truncate your reads to a specific length. Options available for paired-end reads include: --p-trim-left-f, --p-trim-left-r, --p-trunc-len-f, --p-trunc-len-r. 
 
-**Brief Qiime2-specific tutorials on this are also available:**
-Atacama soil microbiome tutorial (paired-end reads): https://docs.qiime2.org/2019.7/tutorials/atacama-soils/
-Moving pictures tutorial (single reads): https://docs.qiime2.org/2019.7/tutorials/moving-pictures/
-
 The trimming and truncation values to set, if you are passing these parameters, are data-dependent. If unsure, you can experiment with different possible values, and compare the results.
+
+#### Brief Qiime2-specific tutorials on DADA2 denoising command
+1. Atacama soil microbiome tutorial (paired-end reads): https://docs.qiime2.org/2019.7/tutorials/atacama-soils/
+2. Moving pictures tutorial (single reads): https://docs.qiime2.org/2019.7/tutorials/moving-pictures/
 
 In this workflow, the fastq files are all pre-trimmed to Q25 and above, so no further trimming and truncation is necessary. Pre-trimming the fastq files allows more consistent standardization of the workflow across datasets, but may not always be applicable. Fastq file qualities may differ across runs, so, during the quality assessment step, always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower quality score) before importing your files to Qiime2.
 
