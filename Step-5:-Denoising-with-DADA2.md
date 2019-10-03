@@ -1,16 +1,53 @@
 ### Qiime2 2017.8
 
-Here, I used the imported *q25.qza* file as input for DADA2. If your input fastq files have not been quality- and/or length-trimmed, trimming and truncation options are useful if you want to trim a specified number of bases off the end or beginning of your fastq files, or if you want to truncate your reads to a specific length. Options available for paired-end reads include: --p-trim-left-f, --p-trim-left-r, --p-trunc-len-f, --p-trunc-len-r. 
+Here, I used the imported **q25.qza** file as input for DADA2. If your input fastq files have not been quality- and/or length-trimmed, trimming and truncation options are useful if you want to trim a specified number of bases off the end or beginning of your fastq files, or if you want to truncate your reads to a specific length. Options available for paired-end reads include: --p-trim-left-f, --p-trim-left-r, --p-trunc-len-f, --p-trunc-len-r. 
 
-Brief Qiime2-specific tutorials on this are also available:
+**Brief Qiime2-specific tutorials on this are also available:**
 Atacama soil microbiome tutorial (paired-end reads): https://docs.qiime2.org/2019.7/tutorials/atacama-soils/
 Moving pictures tutorial (single reads): https://docs.qiime2.org/2019.7/tutorials/moving-pictures/
 
-The trimming and truncation values to set, if you are passing these parameters, are data-dependent. In this workflow, the fastq files are all pre-trimmed to Q25 and above, so I am not performing any more trimming and truncation. This allows more consistent standardization of the workflow across datasets, but is not set in stone. During the quality assessment step, always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower Q score) before importing your files to Qiime2.
+The trimming and truncation values to set, if you are passing these parameters, are data-dependent. If unsure, you can experiment with different possible values, and compare the results.
+
+In this workflow, the fastq files are all pre-trimmed to Q25 and above, so no further trimming and truncation is necessary. Pre-trimming the fastq files allows more consistent standardization of the workflow across datasets, but may not always be applicable. Fastq file qualities may differ across runs, so, during the quality assessment step, always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower quality score) before importing your files to Qiime2.
 
 ```
-qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-le
-n-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/repseqs.qza 
+qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/repseqs.qza 
 ```
+Once done, two new **qza** files will be generated. **repseqs.qza** contains sequences of representative sequences identified by DADA2 and **q25table.qza** is a table containing counts of each representative sequence in each sample. 
+
+#### Exporting data from qza files
+
+The **qza** format is basically a zipped file format, and you can always extract the files using the **qiime export** function:
+
+Qiime export (Qiime 2017.8): https://docs.qiime2.org/2017.8/tutorials/exporting/ (Click show me the content of the page)
+Qiime export (latest version): https://docs.qiime2.org/2019.7/tutorials/exporting/
+
+In this case, the feature table **q25table.qza** will be exported to the BIOM format, while **repseqs.qza** will be exported to FASTA format.
+
+#### Visualizing qza files in qzv format
+
+With the qza files, you can now generate interactive graphic summaries of your feature table (**q25table**) and representative sequences (**repseqs**)
+
+```
+qiime feature-table summarize --i-table $DIR/q25table.qza --o-visualization $DIR/q25table.qzv --m-sample-metadata-file $DIR/metadata.tsv
+
+qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $DIR/repseqs.qzv
+```
+To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/
+
 
 ### Qiime2 2019
+
+The only difference in the DADA2 commands between Qiime2 2017.8 and later versions is that the latter also outputs denoising-stats, which can be visualized.
+
+You can specify the number of threads to use using the --p-n-threads options.
+
+```
+qiime dada2 denoise-paired --i-demultiplexed-seqs $DIR/q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/q25rep-seqs.qza --o-denoising-
+stats $DIR/q25.denoise.stats.qza --p-n-threads 24
+```
+You can export and visualize the qza files using the commands in the previous section. You can also visualize the denoising stats:
+
+```
+qiime metadata tabulate --m-input-file $DIR/q25.denoise.stats.qza --o-visualization $DIR/denoising-stats.qzv
+```
