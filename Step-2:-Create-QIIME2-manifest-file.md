@@ -84,15 +84,20 @@ TGH-001E,$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz,reverse
 ```
 Once you're happy with it, save the manifest file as **manifest** or any other file name you like.
 
-### Manifest file format for Qiime2 2018.9 (not available on CIRCE/RRA, but you can install this on your computer)
+### Manifest file format for Qiime2 2019 (not available on CIRCE/RRA)
+
+The latest version of Qiime2 is not available on CIRCE/RRA, but you can always install this on your computer or another server using instructions available at: https://docs.qiime2.org/2019.7/install/
+
+Note that the manifest file format is different in the latest version of Qiime2. It is tab-separated, and the forward and reverse file paths of each sample is condensed into a single line:
 
 ```
 sample-id	forward-absolute-filepath	reverse-absolute-filepath
 01bas	$PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz	$PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz
 01end	$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz	$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz
 ```
+Using similar one-liners as the ones used for Qiime2 2017.8, one can generate the manifest file easily.
 
-For Qiime2 2018.9, using similar one-liners in the previous section, you can generate a list of sample IDs, if they are already part of the fastq file names:
+First, generate a list of sample IDs, if they are already part of the fastq file names:
 
 ```
 ls *R1*fq.gz | awk -F "_" '{print $1}' >sampleIDheader
