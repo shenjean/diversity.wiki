@@ -1,4 +1,4 @@
-### Manifest file format for Qiime2 2017.8 on USF server
+### Manifest file format for Qiime2 2017.8 (available on CIRCE/RRA)
 This is how a manifest file looks like for Qiime2 2017.8. It is typically tab-separated, and basically tells Qiime2 where to locate your fastq files, and what unique sample IDs you are assigning to them. 
 
 Qiime2 requires **absolute** filepaths e.g. with full directory paths for its manifest file. You can do that e.g. /work/x/xxx/fastq/yyy.R1.fastq or the easiest way to do is to just use "$PWD" to denote your current working directory. 
@@ -72,9 +72,17 @@ Header line for Qiime2 2017.8:
 sample-id      absolute-filepath       direction
 ```
 
-Final output should look like the example manifest file above.
+Final output should look like this:
+```
+sample-id      absolute-filepath       direction
+TGH-001B  $PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz forward
+TGH-001B  $PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz reverse
+TGH-001E  $PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz forward
+TGH-001E  $PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz reverse
+```
+Once you're happy with it, save the manifest file as **manifest** or any other file name you like.
 
-### Manifest file format for Qiime2 2018.9 on other server/own computer
+### Manifest file format for Qiime2 2018.9 (not available on CIRCE/RRA, but you can install this on your computer)
 
 ```
 sample-id	forward-absolute-filepath	reverse-absolute-filepath
@@ -117,4 +125,10 @@ Header line for Qiime2 2018.9:
 sample-id	forward-absolute-filepath	reverse-absolute-filepath
 ```
 
-Final output should look like the example manifest file above.
+Final output should look like this: 
+```
+sample-id	forward-absolute-filepath	reverse-absolute-filepath
+01bas	$PWD/TGH-001B_S88_L001_R1_001_val_1.fq.gz	$PWD/TGH-001B_S88_L001_R2_001_val_2.fq.gz
+01end	$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz	$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz
+```
+Once you're happy with it, save the manifest file as **manifest** or any other file name you like.
