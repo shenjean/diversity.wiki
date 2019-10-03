@@ -25,7 +25,7 @@ If your sample IDs are already part of your fastq file names, you can use some s
 For example, if your sample IDs are before the first underscore (_) in your file names, e.g. TGH-001B_S88 in TGH-001B_S88_L001_R1_001_val_1.fq.gz, you can parse them out and save them to a file e.g. sampleIDheader with the one-liner below. Here, | pipes the output of one command (e.g. ls) to another command (e.g. awk). The awk command separates the listed file names into different columns by underscore (-F "_") and prints out only the first column ($1):
 
 ```
-ls *R1*fq.gz | awk -F "_" '{print $1}' >sampleIDheader
+ls *fq.gz | awk -F "_" '{print $1}' >sampleIDheader
 ```
 
 Check the output using the **cat** or **more** command:
