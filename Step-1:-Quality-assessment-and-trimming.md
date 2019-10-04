@@ -6,15 +6,6 @@ Identify the directory containing all your input fastq files. You can go to any 
 cd /work/x/xxx
 pwd
 ```
-In your working directory, e.g. /work/x/xxx, make a subfolder for your fastqc output files with the **mkdir** command:
-
-```
-cd /work/x/xxx
-mkdir fastqc_orig
-```
-
-This will create a new folder at **/work/x/xxx/fastqc_orig**.
-
 Modify the bash script template below to automate 1) quality assessment of pre- and post-trimmed fastq files and 2) fastq trimming using a Q25 threshold. These functions are performed using the fastqc and cutadapt packages in TrimGalore! This bash script will be submitted to the CIRCE/RRA cluster.
 
 #### Required modifications: 
@@ -34,6 +25,8 @@ Modify the bash script template below to automate 1) quality assessment of pre- 
 module add apps/trimgalore/0.4.4
 
 DIR="/work/x/xxx/"
+
+mkdir $DIR/fastqc_orig
 
 fastqc $DIR/*.fastq.gz -o $DIR/fastqc_orig
 
