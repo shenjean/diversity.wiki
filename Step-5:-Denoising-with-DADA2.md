@@ -10,8 +10,10 @@ The trimming and truncation values to set, if you are passing these parameters, 
 
 In this workflow, the fastq files are all pre-trimmed to Q25 and above, so no further trimming and truncation is necessary. Pre-trimming the fastq files allows more consistent standardization of the workflow across datasets, but may not always be applicable. Fastq file qualities may differ across runs, so, during the quality assessment step, always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower quality score) before importing your files to Qiime2.
 
+You can specify the number of threads to use using the --p-n-threads option (--p-n-threads 0 uses all available threads).
+
 ```
-qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/repseqs.qza 
+qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/repseqs.qza --p-n-threads 0
 ```
 Once done, two new **qza** files will be generated. **repseqs.qza** contains sequences of representative sequences identified by DADA2 and **q25table.qza** is a table containing counts of each representative sequence in each sample. 
 
@@ -41,10 +43,8 @@ To visualize the summaries, download the **qzv** files and upload/drop them to Q
 
 The only difference in the DADA2 commands between Qiime2 2017.8 and later versions is that the latter also outputs denoising-stats, which can be visualized.
 
-You can specify the number of threads to use using the --p-n-threads option
-
 ```
-qiime dada2 denoise-paired --i-demultiplexed-seqs $DIR/q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/q25rep-seqs.qza --o-denoising-stats $DIR/q25.denoise.stats.qza --p-n-threads 24
+qiime dada2 denoise-paired --i-demultiplexed-seqs $DIR/q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/q25rep-seqs.qza --o-denoising-stats $DIR/q25.denoise.stats.qza --p-n-threads 0
 ```
 You can export and visualize the qza files using the commands in the previous section. You can also visualize the denoising stats:
 
