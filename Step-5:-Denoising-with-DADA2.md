@@ -10,9 +10,23 @@ The trimming and truncation values to set, if you are passing these parameters, 
 
 In this workflow, the fastq files are all pre-trimmed to Q25 and above, so no further trimming and truncation is necessary. Pre-trimming the fastq files allows more consistent standardization of the workflow across datasets, but may not always be applicable. Fastq file qualities may differ across runs, so, during the quality assessment step, always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower quality score) before importing your files to Qiime2.
 
-You can specify the number of threads to use using the --p-n-threads option (--p-n-threads 0 uses all available threads).
+DADA2 is pretty memory-intensive and you will want to allocate more memory for the job (in this case, I specified at least ~64gb of ram). You can also specify the number of threads to use using the --p-n-threads option (--p-n-threads 0 uses all available threads). 
 
 ```
+#!/bin/bash
+#SBATCH --job-name=qiimecc
+#SBATCH --time=10:00:00
+#SBATCH --partition=rra
+#SBATCH --qos=rra
+#SBATCH --mem=64000
+
+DIR="/work/x/xxx"
+
+module add apps/miniconda/3.6.1-intel
+module add apps/python/intelpython3
+module add apps/qiime2/2017.8-intel
+source activate qiime2-2017.8
+
 qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/repseqs.qza --p-n-threads 0
 ```
 Once done, two new **qza** files will be generated. **repseqs.qza** contains sequences of representative sequences identified by DADA2 and **q25table.qza** is a table containing counts of each representative sequence in each sample. 
