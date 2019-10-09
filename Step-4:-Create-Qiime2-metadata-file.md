@@ -2,19 +2,18 @@ Qiime2's metadata file is a tab-separated text file.  The best way is to create 
 
 ### Qiime2 2017.8
 
-First column of the header line starts with #SampleID
+This follows the Qiime1 format at: http://qiime.org/documentation/file_formats.html. First column of the header line starts with **#SampleID**, the second and third columns (**BarcodeSequence** and **LinkerPrimerSequence**) are required but their values can be left blank, the last column must be **Description** and must be different from values in SampleID.
 
 ```       
-#SampleID      gender  age           
-01bas   m       65     
-01end   m       65      
-01mid   m       65     
-02bas   f       65      
-02mid   f       65     
-04end   f       58  
-04mid   f       58     
+#SampleID	BarcodeSequence	LinkerPrimerSequence	gender	age	Description
+01bas			m	65	sample01bas
+01end			m	65	sample01end
+01mid			m	65	sample01mid
+02bas			f	65	sample02bas
+02mid			f	65	sample02mid
+04end			f	58	sample04end
+04mid			f	58	sample04mid
 ```
-
 
 ### Qiime2 2019
 First row and first column must be sample-id. Subsequent columns is based on your metadata.
