@@ -31,6 +31,16 @@ qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-
 ```
 Once done, two new **qza** files will be generated. **repseqs.qza** contains sequences of representative sequences identified by DADA2 and **q25table.qza** is a table containing counts of each representative sequence in each sample. 
 
+### Requesting more resources on the cluster
+
+If the memory on the RRA cluster is not enough for DADA2, you can request for access to the large memory nodes by e-mailing rc-help@usf.edu. Access is for a certain length of time you specify.
+
+Once you get access, you can submit your job by adding these lines to your script.
+
+```
+#SBATCH --partition=himem
+#SBATCH --qos=memaccess
+```
 #### Exporting data from qza files
 
 The **qza** format is basically a zipped file format, and you can always extract the files using the **qiime export** function:
