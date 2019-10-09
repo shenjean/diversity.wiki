@@ -10,7 +10,7 @@ The trimming and truncation values to set, if you are passing these parameters, 
 
 In this workflow, the fastq files are all pre-trimmed to Q25 and above, so no further trimming and truncation is necessary. Pre-trimming the fastq files allows more consistent standardization of the workflow across datasets, but may not always be applicable. Fastq file qualities may differ across runs, so, during the quality assessment step, always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower quality score) before importing your files to Qiime2.
 
-DADA2 is pretty memory-intensive and you will want to request for more memory and more CPUs for the job. Setting **--mem-per-cpu** specifies ~64gb of ram and setting **--ntasks=12** specifies 12 CPUs for a multi-core job, so the total memory requested is 64gbx12=768gb. You might also need to increase the time (--time) option in line 2 if you have a lot of fastq files. Refer to the CIRCE documentation for more info: https://wiki.rc.usf.edu/index.php/Guide_to_SLURM
+DADA2 is pretty memory-intensive and you will want to request for more memory and more CPUs for the job. Setting **--mem-per-cpu** specifies ~64gb of ram and setting **--ntasks=8** specifies 12 CPUs for a multi-core job, so the total memory requested is 64gbx8=512gb. You might also need to increase the time (--time) option in line 2 if you have a lot of fastq files. Refer to the CIRCE documentation for more info: https://wiki.rc.usf.edu/index.php/Guide_to_SLURM
 
 In the Qiime2 command, you can also specify the number of threads to use using the --p-n-threads option (--p-n-threads 0 uses all available threads). 
 
@@ -21,7 +21,7 @@ In the Qiime2 command, you can also specify the number of threads to use using t
 #SBATCH --partition=rra
 #SBATCH --qos=rra
 #SBATCH --mem-per-cpu=64000
-#SBATCH --ntasks=12
+#SBATCH --ntasks=8
 
 DIR="/work/x/xxx"
 
@@ -57,8 +57,37 @@ In this case, the feature table **q25table.qza** will be exported to the BIOM fo
 
 With the qza files, you can now generate interactive graphic summaries of your feature table (**q25table**) and representative sequences (**repseqs**)
 
+The feature-table summarize step is also memory-intensive, so you may need to request for more computing resources.
+
 ```
-qiime feature-table summarize --i-table $DIR/q25table.qza --o-visualization $DIR/q25table.qzv --m-sample-metadata-file $DIR/metadata.tsv
+#!/bin/bash
+#SBATCH --job-name=summarize
+#SBATCH --time=2:00:00
+#SBATCH --partition=rra
+#SBATCH --qos=rra
+#SBATCH --mem-per-cpu=64000
+#SBATCH --ntasks=8
+
+DIR="/work/x/xxx"
+
+module add apps/miniconda/3.6.1-intel
+module add apps/python/intelpython3
+module add apps/qiime2/2017.8-intel
+source activate qiime2-2017.8
+
+qiime feature-table summarize --i-table $DIR/table.qza --o-visualization $DIR/table.qzv --m-sample-metadata-file $DIR/metadata.tsv
+```
+
+The feature-table tabulate-seqs command is not memory intensive, so you can submit the job using the default (minimal) resources:
+
+```
+#!/bin/bash
+#SBATCH --job-name=summarize
+#SBATCH --time=2:00:00
+#SBATCH --partition=rra
+#SBATCH --qos=rra
+
+DIR="/work/x/xxx"
 
 qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $DIR/repseqs.qzv
 ```
