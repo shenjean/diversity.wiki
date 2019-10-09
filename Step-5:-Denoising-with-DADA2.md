@@ -10,7 +10,9 @@ The trimming and truncation values to set, if you are passing these parameters, 
 
 In this workflow, the fastq files are all pre-trimmed to Q25 and above, so no further trimming and truncation is necessary. Pre-trimming the fastq files allows more consistent standardization of the workflow across datasets, but may not always be applicable. Fastq file qualities may differ across runs, so, during the quality assessment step, always check your fastq files with fastQC or similar software to see if you need further processing (e.g. removal of adapter sequences) or if you need to change the trimming parameters (e.g. set a higher or lower quality score) before importing your files to Qiime2.
 
-DADA2 is pretty memory-intensive and you will want to allocate more memory for the job (in this case, I specified at least ~64gb of ram). You can also specify the number of threads to use using the --p-n-threads option (--p-n-threads 0 uses all available threads). You might also need to increase the time (--time) option in line 2 if you have a lot of fastq files.
+DADA2 is pretty memory-intensive and you will want to request for more memory and more CPUs for the job. Setting **--mem-per-cpu** specifies ~64gb of ram and setting **--ntasks=12** specifies 12 CPUs for a multi-core job, so the total memory requested is 64gbx12=768gb. You might also need to increase the time (--time) option in line 2 if you have a lot of fastq files. Refer to the CIRCE documentation for more info: https://wiki.rc.usf.edu/index.php/Guide_to_SLURM
+
+In the Qiime2 command, you can also specify the number of threads to use using the --p-n-threads option (--p-n-threads 0 uses all available threads). 
 
 ```
 #!/bin/bash
@@ -18,7 +20,8 @@ DADA2 is pretty memory-intensive and you will want to allocate more memory for t
 #SBATCH --time=72:00:00
 #SBATCH --partition=rra
 #SBATCH --qos=rra
-#SBATCH --mem=64000
+#SBATCH --mem-per-cpu=64000
+#SBATCH --ntasks=12
 
 DIR="/work/x/xxx"
 
