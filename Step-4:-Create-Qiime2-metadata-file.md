@@ -15,6 +15,12 @@ This follows the Qiime1 format at: http://qiime.org/documentation/file_formats.h
 04mid			f	58	sample04mid
 ```
 
+You can visualize your metadata file:
+
+```
+qiime metadata tabulate --m-input-file metadata.tsv --o-visualization metadata.qzv
+```
+
 ### Qiime2 2019
 First row and first column must be sample-id. Subsequent columns is based on your metadata.
 Second row must start with #q2:types. Subsequent columns specify whether the corresponding column in the first row is categorical or numeric.
