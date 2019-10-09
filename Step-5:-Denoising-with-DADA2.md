@@ -30,7 +30,7 @@ module add apps/python/intelpython3
 module add apps/qiime2/2017.8-intel
 source activate qiime2-2017.8
 
-qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/q25table.qza --o-representative-sequences $DIR/repseqs.qza --p-n-threads 0
+qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-f 0 --p-trunc-len-r 0 --o-table $DIR/table.qza --o-representative-sequences $DIR/repseqs.qza --p-n-threads 0
 ```
 Once done, two new **qza** files will be generated. **repseqs.qza** contains sequences of representative sequences identified by DADA2 and **q25table.qza** is a table containing counts of each representative sequence in each sample. 
 
