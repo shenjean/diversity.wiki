@@ -18,7 +18,7 @@ This follows the Qiime1 format at: http://qiime.org/documentation/file_formats.h
 You can visualize your metadata file:
 
 ```
-qiime metadata tabulate --m-input-file metadata.tsv --o-visualization metadata.qzv
+qiime metadata tabulate --m-input-file $DIR/metadata.tsv --o-visualization $DIR/metadata.qzv
 ```
 
 ### Qiime2 2019
