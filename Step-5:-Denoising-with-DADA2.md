@@ -94,14 +94,15 @@ The **qza** format is basically a zipped file format, and you can always extract
 
 **Qiime 2017.8 documentation**: https://docs.qiime2.org/2017.8/tutorials/exporting/ *Click show me the content of the page*
 
-If feature-table summarize is not working on the cluster, we can export the feature table **q25table.qza** to the BIOM format (first command), then convert the table to text format (second command). The first command will create a new file **feature-table.biom** in the new folder **feature_export**. 
+If feature-table summarize is not working on the cluster, we can export the feature table **q25table.qza** to the BIOM format (first command), then convert the table to text format (second command). The first command will create a new file **feature-table.biom** in the new folder **feature_export**.  The biom file is not human-readable, so the second command converts it to **otu_table.txt** which is readable.
+
 ```
 qiime tools export $DIR/table.qza --output-dir $DIR/feature_export
 biom convert -i $DIR/feature_export/feature-table.biom -o $DIR/feature_export/otu_table.txt --to-tsv
-``
+```
 If you want to download your ESV sequences in FASTA format, you can similarly use the export command. The command below will create a new folder **repseqs_export** and save the fasta file in the new folder.
 
-``
+```
 qiime tools export $DIR/repseqs.qza --output-dir $DIR/repseqs_export
 ```
 #### It is especially important to visualize the feature table (**q25table.qzv**) so you know the number of representative sequences found in each sample. This information is needed for subsampling, where you select the sampling depth for  downstream alpha and beta diversity analyses.
