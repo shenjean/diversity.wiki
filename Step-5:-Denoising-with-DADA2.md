@@ -88,11 +88,9 @@ source activate qiime2-2017.8
 qiime feature-table summarize --i-table $DIR/table.qza --o-visualization $DIR/table.qzv --m-sample-metadata-file $DIR/metadata.tsv
 ```
 
-#### Exporting data from qza files
+###  Exporting data from qza files
 
 The **qza** format is basically a zipped file format, and you can always extract raw files from qza files using the **qiime export** function:
-
-### Qiime2 2017.8
 
 *Qiime 2017.8*: https://docs.qiime2.org/2017.8/tutorials/exporting/ (Click show me the content of the page)
 
@@ -106,19 +104,6 @@ If you want to download your ESV sequences in FASTA format, you can similarly us
 ``
 qiime tools export $DIR/repseqs.qza --output-dir $DIR/repseqs_export
 ```
-### Qiime2 9
-**Qiime export (latest version)**: https://docs.qiime2.org/2019.7/tutorials/exporting/
-
-The export commands are slightly different. Here, the input file is specified with the **--input-path** option. Here is an example:
-
-```
-qiime tools export --input-path $DIR/table.qza --output-path exported_feature
-```
-
-
-
-
-
 #### It is especially important to visualize the feature table (**q25table.qzv**) so you know the number of representative sequences found in each sample. This information is needed for subsampling, where you select the sampling depth for  downstream alpha and beta diversity analyses.
 
 ### Qiime2 2019
@@ -132,4 +117,13 @@ You can export and visualize the qza files using the commands in the previous se
 
 ```
 qiime metadata tabulate --m-input-file $DIR/q25.denoise.stats.qza --o-visualization $DIR/denoising-stats.qzv
+```
+#### Export
+
+**Qiime export (latest version)**: https://docs.qiime2.org/2019.7/tutorials/exporting/
+
+The export commands are slightly different. Here, the input file is specified with the **--input-path** option. Here is an example:
+
+```
+qiime tools export --input-path $DIR/table.qza --output-path exported_feature
 ```
