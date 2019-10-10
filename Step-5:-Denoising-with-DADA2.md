@@ -87,6 +87,7 @@ source activate qiime2-2017.8
 
 qiime feature-table summarize --i-table $DIR/table.qza --o-visualization $DIR/table.qzv --m-sample-metadata-file $DIR/metadata.tsv
 ```
+To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. You can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
 
 ###  Exporting data from qza files
 
