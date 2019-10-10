@@ -36,6 +36,18 @@ L3S242	898
 ```
 Typically, I would not recommend subsampling at a depth (*x*) of <1,000 sequences. Of course, higher is better. So you could subsample at x=1103 and eliminate the 3 samples with <1,000 sequences. Or you could subsample at x=1500, and eliminate 3 more samples. The choice of *x* is subjective, but you can compare sampling depths with rarefaction curves.
 
+#### Rarefaction analyses
+
+Rarefaction curves allow you to visually evaluate your sampling depth. In this command, we set the maximum rarefaction depth to the highest number of features (ESVs) found in any given sample the dataset. You can also input other files like a metadata file (which allows you to group the curves based on metadata grouping), a phylogenetic tree, specify a minimum rarefaction depth, and specify diversity metrics you want to test out with the rarefaction curves.
+
+See documentation here: https://docs.qiime2.org/2019.7/plugins/available/diversity/alpha-rarefaction/
+
+In this command, we will just do the bare minimum:
+```
+qiime diversity alpha-rarefaction --i-table $DIR/table.qza --p-max-depth 6405 --o-visualization $DIR/rarefaction.qzv
+```
+Again, you can visualize the **rarefaction.qzv** with Qiime 2 View. Here is an [example](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2019.7%2Fdata%2Ftutorials%2Fmoving-pictures%2Falpha-rarefaction.qzv) of a rarefaction.qzv file. The rarefaction curves increase rapidly then plateau as the sequencing depth increases (meaning abundant species have been sampled and only rare species remain to be sampled), so you want to choose your sampling depth at points where the curves level off and not at points where the curves are still increasing.
+
 #### Diversity analyses
 
 Qiime2 automates the calculations of multiple alpha and beta diversity indices with just a single command:
