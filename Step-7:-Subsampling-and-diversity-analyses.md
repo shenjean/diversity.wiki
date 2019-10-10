@@ -1,4 +1,4 @@
-### Qiime2 2017.8 and Qiime2 2019
+### Qiime2 2017.8 
 
 #### Subsampling
 Subsampling is important before proceeding to diversity analyses. Basically, it randomly samples all your libraries to the same depth such that each sample will have the same *x* number of sequences. The *x* value is user-specified and samples with less than *x* sequences will be dropped from diversity analysis. Because most diversity metrics are sensitive to different sampling depths across different samples, higher *x* values give you better coverage such that the diversity sampled in your analyses are more representative of the actual "true" diversity". So, the choice of *x* is a balance between coverage and the number of samples, because choosing a high *x* value usually means eliminating more samples from your analyses.
@@ -50,8 +50,18 @@ Again, you can visualize the **rarefaction.qzv** with [Qiime2View](https://view.
 
 #### Diversity analyses
 
-Qiime2 automates the calculations of multiple alpha and beta diversity indices with just a single command. Here, the rarefaction depth is specified with the **--p-sampling-depth** option. It is also useful to use the metadata file as input here (**-m-metadata-file** option).
+Qiime2 automates the calculations of multiple alpha and beta diversity indices with just a single command. Here, the rarefaction depth is specified with the **--p-sampling-depth** option. 
 
 ```
+qiime diversity core-metrics --i-phylogeny $DIR/rooted-tree.qza --i-table $DIR/table.qza --p-sampling-depth 1109 --output-dir $DIR/core-metrics-results
+```
+The command will generate many **qzv** files, each corresponding to a diversity metric, that you can visualize on [Qiime2View](https://view.qiime2.org/). From the visualizations, you can get an idea of how your samples are clustered/grouped with your metadata, then you can test for statistical associations between metadata categories and diversity data.
+
+### Qiime2 2019
+
+The commands used by Qiime2 2017.8 and Qiime2 2019 are generally similar, except that Qiime2 2019 allows the use of metadata file as input for the diversity analyses (**-m-metadata-file** option), which is useful for visualization:
+
+```
+qiime diversity alpha-rarefaction --i-table $DIR/table.qza --p-max-depth 6405 --o-visualization $DIR/rarefaction.qzv
 qiime diversity core-metrics --i-phylogeny $DIR/rooted-tree.qza --i-table $DIR/table.qza --m-metadata-file $DIR/metadata.tsv --p-sampling-depth 1109 --output-dir $DIR/core-metrics-results
 ```
