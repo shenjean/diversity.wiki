@@ -44,10 +44,11 @@ Once you get access, you can submit your job by adding these lines to your scrip
 #SBATCH --partition=himem
 #SBATCH --qos=memaccess
 ```
-#### Visualizing qza files in qzv format 
-### Feature-table tabulate-seqs
+### Visualizing qza files in qzv format 
 
-With the qza files, you can now generate interactive graphic summaries of your feature table (**q25table**) and representative sequences (**repseqs**)
+With the qza files, you can  generate interactive graphic summaries of your feature table (**q25table**) and representative sequences (**repseqs**)
+
+#### Feature-table tabulate-seqs 
 
 The feature-table tabulate-seqs command is not memory intensive, so you can submit the job using the default (minimal) resources:
 
@@ -64,7 +65,7 @@ qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $D
 ```
 To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. 
 
-### Feature-table summarize (not working on the cluster)
+#### Feature-table summarize (not working on the cluster)
 
 The feature-table summarize step seems to be memory-intensive, so you may need to request for more computing resources. **Somehow, when this command is run on the cluster, the script crashes.** If it doesn't work, we can work around this problem by extracting data from the qza file (see next section). 
 
