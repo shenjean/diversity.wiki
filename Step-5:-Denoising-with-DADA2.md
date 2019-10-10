@@ -120,7 +120,7 @@ qiime metadata tabulate --m-input-file $DIR/q25.denoise.stats.qza --o-visualizat
 ```
 #### Export
 
-**Qiime export (latest version)**: https://docs.qiime2.org/2019.7/tutorials/exporting/
+**Qiime 2019 export documentation**: https://docs.qiime2.org/2019.7/tutorials/exporting/
 
 The export commands are slightly different. Here, the input file is specified with the **--input-path** option. Here is an example:
 
