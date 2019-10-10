@@ -44,20 +44,29 @@ Once you get access, you can submit your job by adding these lines to your scrip
 #SBATCH --partition=himem
 #SBATCH --qos=memaccess
 ```
-#### Exporting data from qza files
-
-The **qza** format is basically a zipped file format, and you can always extract the files using the **qiime export** function:
-
-Qiime export (Qiime 2017.8): https://docs.qiime2.org/2017.8/tutorials/exporting/ (Click show me the content of the page)
-Qiime export (latest version): https://docs.qiime2.org/2019.7/tutorials/exporting/
-
-In this case, the feature table **q25table.qza** will be exported to the BIOM format, while **repseqs.qza** will be exported to FASTA format.
-
-#### Visualizing qza files in qzv format
+### Visualizing qza files in qzv format 
+#### Feature-table tabulate-seqs
 
 With the qza files, you can now generate interactive graphic summaries of your feature table (**q25table**) and representative sequences (**repseqs**)
 
-The feature-table summarize step is also memory-intensive, so you may need to request for more computing resources.
+The feature-table tabulate-seqs command is not memory intensive, so you can submit the job using the default (minimal) resources:
+
+```
+#!/bin/bash
+#SBATCH --job-name=summarize
+#SBATCH --time=2:00:00
+#SBATCH --partition=rra
+#SBATCH --qos=rra
+
+DIR="/work/x/xxx"
+
+qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $DIR/repseqs.qzv
+```
+To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. 
+
+#### Feature-table summarize (not working on the cluster)
+
+The feature-table summarize step seems to be memory-intensive, so you may need to request for more computing resources. **Somehow, when this command is run on the cluster, the script crashes.** If it doesn't work, we can work around this problem by extracting data from the qza file (see next section). 
 
 ```
 #!/bin/bash
@@ -78,20 +87,36 @@ source activate qiime2-2017.8
 qiime feature-table summarize --i-table $DIR/table.qza --o-visualization $DIR/table.qzv --m-sample-metadata-file $DIR/metadata.tsv
 ```
 
-The feature-table tabulate-seqs command is not memory intensive, so you can submit the job using the default (minimal) resources:
+### Exporting data from qza files
+
+The **qza** format is basically a zipped file format, and you can always extract raw files from qza files using the **qiime export** function:
+
+#### Qiime2 2017.8
+
+*Qiime 2017.8*: https://docs.qiime2.org/2017.8/tutorials/exporting/ (Click show me the content of the page)
+
+If feature-table summarize is not working on the cluster, we can export the feature table **q25table.qza** to the BIOM format (first command), then convert the table to text format (second command). The first command will create a new file **feature-table.biom** in the new folder **feature_export**. 
+```
+qiime tools export $DIR/table.qza --output-dir $DIR/feature_export
+biom convert -i $DIR/feature_export/feature-table.biom -o $DIR/feature_export/otu_table.txt --to-tsv
+``
+If you want to download your ESV sequences in FASTA format, you can similarly use the export command. The command below will create a new folder **repseqs_export** and save the fasta file in the new folder.
+
+``
+qiime tools export $DIR/repseqs.qza --output-dir $DIR/repseqs_export
+```
+#### Qiime2 2018.9
+Qiime export (latest version): https://docs.qiime2.org/2019.7/tutorials/exporting/
+
+The export commands are slightly different. Here, the input file is specified with the **--input-path** option. Here is an example:
 
 ```
-#!/bin/bash
-#SBATCH --job-name=summarize
-#SBATCH --time=2:00:00
-#SBATCH --partition=rra
-#SBATCH --qos=rra
-
-DIR="/work/x/xxx"
-
-qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $DIR/repseqs.qzv
+qiime tools export --input-path $DIR/table.qza --output-path exported_feature
 ```
-To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. 
+
+
+
+
 
 #### It is especially important to visualize the feature table (**q25table.qzv**) so you know the number of representative sequences found in each sample. This information is needed for subsampling, where you select the sampling depth for  downstream alpha and beta diversity analyses.
 
