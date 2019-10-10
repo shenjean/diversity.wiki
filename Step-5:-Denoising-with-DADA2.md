@@ -92,7 +92,7 @@ qiime feature-table summarize --i-table $DIR/table.qza --o-visualization $DIR/ta
 
 The **qza** format is basically a zipped file format, and you can always extract raw files from qza files using the **qiime export** function:
 
-*Qiime 2017.8*: https://docs.qiime2.org/2017.8/tutorials/exporting/ (Click show me the content of the page)
+**Qiime 2017.8 documentation**: https://docs.qiime2.org/2017.8/tutorials/exporting/ *Click show me the content of the page*
 
 If feature-table summarize is not working on the cluster, we can export the feature table **q25table.qza** to the BIOM format (first command), then convert the table to text format (second command). The first command will create a new file **feature-table.biom** in the new folder **feature_export**. 
 ```
