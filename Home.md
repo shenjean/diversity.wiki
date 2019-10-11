@@ -2,3 +2,7 @@ Welcome to the Qiime2-workflow wiki! This workflow is based on USF's CIRCE/RRA c
 
 Documentation on CIRCE/RRA cluster: https://wiki.rc.usf.edu/index.php/Main_Page
 
+Useful papers:
+1. [Best practices for analysing microbiomes](https://www.nature.com/articles/s41579-018-0029-9) Knight et al. Nature Reviews Microbiology volume 16, pages 410–422 (2018) 
+2. Legendre and Legendre. Numerical Ecology - comprehensive details on diversity metrics
+
