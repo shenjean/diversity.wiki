@@ -69,9 +69,6 @@ qiime emperor plot --i-pcoa $DIR/core-metrics-results/jaccard_pcoa_results.qza -
 
 These commands  generate **qzv** files, each corresponding to a diversity metric, that you can visualize on [Qiime2View](https://view.qiime2.org/). From the visualizations, you can get an **idea** but **NOT statistical evidence** of how your samples are clustered/grouped with your metadata. You need to test for statistical associations between metadata categories and diversity data (see next step).
 
-```
-
-
 ### Qiime2 2019
 
 The commands used by Qiime2 2017.8 and Qiime2 2019 are generally similar, except that Qiime2 2019 allows the use of metadata file as input for the diversity analyses (**-m-metadata-file** option) and automatically produces ordination (Emperor) plots without additional emperor plot commands.
