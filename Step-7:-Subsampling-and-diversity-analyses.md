@@ -58,7 +58,15 @@ Qiime2 automates the calculations of multiple alpha and beta diversity indices w
 qiime diversity core-metrics --i-phylogeny $DIR/rooted-tree.qza --i-table $DIR/table.qza --p-sampling-depth 1109 --output-dir $DIR/core-metrics-results
 ```
 
-This command computes the metrics, but do not provide visualization. For beta diversity, one useful way to visualize whether your samples are clustered/grouped together in the context of metadata categories is via ordination plots. On ordination plots, each data point represents a sample, and the % values on each data axis shows the % variation explained by the data. So, if the x axis shows 20% and the y-axis shows 10%, then both axes explain 30% of the variation in beta diversity. The closer the samples are on the plot, the closer they are in terms of the beta diversity metric used to generate the plot. 
+You can export the results to look at the raw data. Examples for exporting alpha diversity data:
+```
+qiime tools export $DIR/core-metrics-results/shannon_vector.qza --output-dir $DIR/core-metrics-results/shannon
+qiime tools export $DIR/core-metrics-results/faith_pd_vector.qza --output-dir $DIR/core-metrics-results/faith
+qiime tools export $DIR/core-metrics-results/evenness_vector.qza --output-dir $DIR/core-metrics-results/evenness
+qiime tools export $DIR/core-metrics-results/observed_otus_vector.qza --output-dir $DIR/core-metrics-results/observed_otus
+``
+
+This command computes alpha and beta diversity metrics, but do not provide visualization. Particularly, for beta diversity, one useful way to visualize whether your samples are clustered/grouped together in the context of metadata categories is via ordination plots. On ordination plots, each data point represents a sample, and the % values on each data axis shows the % variation explained by the data. So, if the x axis shows 20% and the y-axis shows 10%, then both axes explain 30% of the variation in beta diversity. The closer the samples are on the plot, the closer they are in terms of the beta diversity metric used to generate the plot. 
 
 ```
 qiime emperor plot --i-pcoa $DIR/core-metrics-results/unweighted_unifrac_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/unweighted-unifrac-emperor.qzv
