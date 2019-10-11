@@ -12,7 +12,7 @@ In this workflow, the fastq files are all pre-trimmed to Q25 and above, so no fu
 
 DADA2 is pretty memory-intensive and you will want to request for more memory and more CPUs for the job. Setting **--mem-per-cpu** specifies ~64gb of ram and setting **--ntasks=8** specifies 12 CPUs for a multi-core job, so the total memory requested is 64gbx8=512gb. You might also need to increase the time (--time) option in line 2 if you have a lot of fastq files. Refer to the CIRCE documentation for more info: https://wiki.rc.usf.edu/index.php/Guide_to_SLURM
 
-In the Qiime2 command, you can also specify the number of threads to use using the --p-n-threads option (--p-n-threads 0 uses all available threads). 
+In the Qiime2 command, we also specify **--p-n-threads 0** to use all available threads. 
 
 ```
 #!/bin/bash
