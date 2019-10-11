@@ -61,10 +61,10 @@ qiime diversity core-metrics --i-phylogeny $DIR/rooted-tree.qza --i-table $DIR/t
 This command computes the metrics, but do not provide visualization. For beta diversity, one useful way to visualize whether your samples are clustered/grouped together in the context of metadata categories is via ordination plots. On ordination plots, each data point represents a sample, and the % values on each data axis shows the % variation explained by the data. So, if the x axis shows 20% and the y-axis shows 10%, then both axes explain 30% of the variation in beta diversity. The closer the samples are on the plot, the closer they are in terms of the beta diversity metric used to generate the plot. 
 
 ```
-qiime emperor plot --i-pcoa $DIR/core-metrics-results/unweighted_unifrac_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/unweighted-unifrac-emperor.qzv
-qiime emperor plot --i-pcoa $DIR/core-metrics-results/weighted_unifrac_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/weighted-unifrac-emperor.qzv
-qiime emperor plot --i-pcoa $DIR/core-metrics-results/bray_curtis_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/bray-emperor.qzv
-qiime emperor plot --i-pcoa $DIR/core-metrics-results/jaccard_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/jaccard-emperor.qzv
+qiime emperor plot --i-pcoa $DIR/core-metrics-results/unweighted_unifrac_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/unweighted-unifrac-emperor.qzv
+qiime emperor plot --i-pcoa $DIR/core-metrics-results/weighted_unifrac_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/weighted-unifrac-emperor.qzv
+qiime emperor plot --i-pcoa $DIR/core-metrics-results/bray_curtis_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/bray-emperor.qzv
+qiime emperor plot --i-pcoa $DIR/core-metrics-results/jaccard_pcoa_results.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/jaccard-emperor.qzv
 ```
 
 These commands  generate **qzv** files, each corresponding to a diversity metric, that you can visualize on [Qiime2View](https://view.qiime2.org/). From the visualizations, you can get an **idea** but **NOT statistical evidence** of how your samples are clustered/grouped with your metadata. You need to test for statistical associations between metadata categories and diversity data (see next step).
