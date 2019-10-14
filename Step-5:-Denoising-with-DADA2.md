@@ -108,6 +108,20 @@ qiime tools export $DIR/repseqs.qza --output-dir $DIR/repseqs_export
 ```
 #### It is especially important to visualize the feature table (**q25table.qzv**) so you know the number of representative sequences found in each sample. This information is needed for subsampling, where you select the sampling depth for  downstream alpha and beta diversity analyses.
 
+###  Filtering data from feature table
+
+Depending on your dataset, you may want to filter out low-frequency features using **total-frequency based filtering**:
+
+```
+qiime feature-table filter-features --i-table $DIR/table.qza --p-min-frequency 10 --o-filtered-table $DIR/feature-frequency-filtered-table.qza
+```
+You may also want to filter out features that only show up in <x number of samples with **contingency-based filtering**:
+
+```
+qiime feature-table filter-features --i-table $DIR/feature-frequency-filtered-table.qza --p-min-samples 2 --o-filtered-table $DIR/sample-contingency-filtered-table.qza
+```
+You can also perform other types of filtering. Here is the tutorial: https://docs.qiime2.org/2017.8/tutorials/filtering/
+
 ### Qiime2 2019
 
 The only difference in the DADA2 commands between Qiime2 2017.8 and later versions is that the latter also outputs denoising-stats, which can be visualized.
@@ -129,3 +143,6 @@ The export commands are slightly different. Here, the input file is specified wi
 ```
 qiime tools export --input-path $DIR/table.qza --output-path exported_feature
 ```
+#### Feature table filtering
+
+Here is the tutorial: https://docs.qiime2.org/2019.7/
