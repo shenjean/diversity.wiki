@@ -58,5 +58,14 @@ majority_taxonomy_7_levels.txt - This file is the same as the 7 levels, but uses
      
 majority_taxonomy_all_levels.txt - This file is the same as the all levels taxonomy, but uses the 90% majority taxonomy 
 ```
+Now, we're going to extract our target regions (e.g. V3-V4) using the primer sequences used for library construction and the amplicon length. The following example is for this specific primer set used to amplify the V3-V4 region. **Note: The primer sequences and length differ between library protocols. Modify according to what was used in your study.** We're doing this because it has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced. [Werner et al., 212](https://www.ncbi.nlm.nih.gov/pubmed/21716311)
 
+```
+qiime feature-classifier extract-reads --i-sequences $DIR/99_otus.qza --p-f-primer CCTACGGGNGGCWGCAG --p-r-primer GACTACHVGGGTATCTAATCC --p-trunc-len 464 --o-reads $DIR/v3v4.qza
+```
+
+Now, let's train the classifier based on the region of interest:
+```
+qiime feature-classifier fit-classifier-naive-bayes --i-reference-reads $DIR/v3v4.qza --i-reference-taxonomy $DIR/ref-taxonomy.qza --o-classifier $DIR/v3v4classifier.qza
+```
 
