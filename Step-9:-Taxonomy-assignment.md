@@ -2,7 +2,7 @@
 
 In Qiime2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://docs.qiime2.org/2019.7/data-resources/
 
-#### V4 region
+#### ==== V4 region ====
 
 There is a pre-trained classifier specifically for the V4 region (**Silva 132 99% OTUs from 515F/806R region of sequences**).
 
