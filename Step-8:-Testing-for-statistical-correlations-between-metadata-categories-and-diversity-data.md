@@ -19,7 +19,7 @@ https://docs.qiime2.org/2019.7/plugins/available/diversity/alpha-correlation/
 
 Not sure if it works on Qiime2 2017.8
 
-#### Beta diversity - Discrete (categorical) data **Not working on cluster. Troubleshooting with CIRCE.**
+#### Beta diversity - Discrete (categorical) data (Not working on cluster. Troubleshooting with CIRCE.)
 
 We can also test for associations between discrete (categorical) data and specific a beta diversity metric using the **qiime diversity beta-group-significance** command. For each command, you will have to specify a single category in your metadata file (**--m-metadata-category**) and a specific beta diversity metric (**--i-distance-matrix) to compare. The **--p-pairwise** option tells the command to also perform pairwise comparisons between samples.
 
