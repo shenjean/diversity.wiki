@@ -65,7 +65,7 @@ qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $D
 ```
 To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. 
 
-#### ==== Feature-table summarize (not working on the cluster) ====
+#### Feature-table summarize (not working on the cluster)
 
 The feature-table summarize step seems to be memory-intensive, so you may need to request for more computing resources. **Somehow, when this command is run on the cluster, the script crashes with a core dumped error.** If it doesn't work, we can work around this problem by extracting data from the qza file (see next section). 
 
