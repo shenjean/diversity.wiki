@@ -34,7 +34,7 @@ qiime dada2 denoise-paired --i-demultiplexed-seqs q25.qza --p-trim-left-f 0 --p-
 ```
 Once done, two new **qza** files will be generated. **repseqs.qza** contains sequences of representative sequences identified by DADA2 and **q25table.qza** is a table containing counts of each representative sequence in each sample. 
 
-### Requesting more resources on the cluster
+### ==== Requesting more resources on the cluster ====
 
 If the memory on the RRA cluster is not enough for DADA2, you can request for access to the large memory nodes by e-mailing rc-help@usf.edu. Access is for a certain length of time you specify.
 
@@ -44,7 +44,7 @@ Once you get access, you can submit your job by adding these lines to your scrip
 #SBATCH --partition=himem
 #SBATCH --qos=memaccess
 ```
-### Visualizing qza files in qzv format 
+### ==== Visualizing qza files in qzv format ====
 
 With the qza files, you can  generate interactive graphic summaries of your feature table (**q25table**) and representative sequences (**repseqs**)
 
@@ -65,7 +65,7 @@ qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $D
 ```
 To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. 
 
-#### Feature-table summarize (not working on the cluster)
+#### ==== Feature-table summarize (not working on the cluster) ====
 
 The feature-table summarize step seems to be memory-intensive, so you may need to request for more computing resources. **Somehow, when this command is run on the cluster, the script crashes with a core dumped error.** If it doesn't work, we can work around this problem by extracting data from the qza file (see next section). 
 
@@ -89,7 +89,7 @@ qiime feature-table summarize --i-table $DIR/table.qza --o-visualization $DIR/ta
 ```
 To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. You can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
 
-###  Exporting data from qza files
+###  ==== Exporting data from qza files ====
 
 The **qza** format is basically a zipped file format, and you can always extract raw files from qza files using the **qiime export** function:
 
@@ -108,7 +108,7 @@ qiime tools export $DIR/repseqs.qza --output-dir $DIR/repseqs_export
 ```
 #### It is especially important to visualize the feature table (**q25table.qzv**) so you know the number of representative sequences found in each sample. This information is needed for subsampling, where you select the sampling depth for  downstream alpha and beta diversity analyses.
 
-###  Filtering data from feature table
+###  ==== Filtering data from feature table ====
 
 Depending on your dataset, you may want to filter out low-frequency features using **total-frequency based filtering**:
 
