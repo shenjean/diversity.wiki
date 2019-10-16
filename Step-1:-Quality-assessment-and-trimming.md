@@ -21,6 +21,8 @@ Modify the bash script template below to automate 1) quality assessment of pre- 
 #SBATCH --time=5:00:00
 #SBATCH --partition=rra
 #SBATCH --qos=rra
+#SBATCH --output=trim.out   
+#SBATCH --mail-user=xxx@usf.edu  
 
 module add apps/trimgalore/0.4.4
 
@@ -55,7 +57,7 @@ Check job status. Change xxx to your username on the cluster.
 ```
 squeue -u xxx
 ```
-You will see statuses like the ones below. "PD" indicates that the job is pending; "R" indicates that the job is running. If you don't see your job anymore, that most likely means it has finished running.
+You will see statuses like the ones below. "PD" indicates that the job is pending; "R" indicates that the job is running. You can also have the job status e-mailed to you, if you include your e-mail address (replace xxx with your user ID) in the **#SBATCH --mail-user=xxx@usf.edu** line at the beginning of the script. If you don't see your job anymore, that most likely means it has finished running.
 
 Pending:
 
@@ -70,7 +72,7 @@ Running:
           24994320       rra     trim  xxx  R       0:53      1 mdc-1057-24-14
 ```
 
-Log files of all completed jobs will be saved as **slurm-xxxx.out**. Check your log files and output files once everything is done.
+Log files of all completed jobs will be saved as **slurm-xxxx.out** or the output file specified in the first few lines of the script (in this case, **trim.out**). Check your log files and output files once everything is done.
 
 #### Output files:
 1. fastqc_orig/zip files - FastQC output in zipped format, not essential, you can remove them
