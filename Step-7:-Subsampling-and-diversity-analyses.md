@@ -83,5 +83,5 @@ The commands used by Qiime2 2017.8 and Qiime2 2019 are generally similar, except
 
 ```
 qiime diversity alpha-rarefaction --i-table $DIR/table.qza --p-max-depth 6405 --o-visualization $DIR/rarefaction.qzv
-qiime diversity core-metrics --i-phylogeny $DIR/rooted-tree.qza --i-table $DIR/table.qza --m-metadata-file $DIR/metadata.tsv --p-sampling-depth 1109 --output-dir $DIR/core-metrics-results
+qiime diversity core-metrics-phylogenetic --i-phylogeny $DIR/rooted-tree.qza --i-table $DIR/table.qza --m-metadata-file $DIR/metadata.tsv --p-sampling-depth 1109 --output-dir $DIR/core-metrics-results
 ```
