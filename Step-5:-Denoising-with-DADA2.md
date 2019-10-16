@@ -16,12 +16,14 @@ In the Qiime2 command, we also specify **--p-n-threads 0** to use all available 
 
 ```
 #!/bin/bash
-#SBATCH --job-name=qiimecc
+#SBATCH --job-name=dada2
 #SBATCH --time=72:00:00
 #SBATCH --partition=rra
 #SBATCH --qos=rra
 #SBATCH --mem-per-cpu=64000
 #SBATCH --ntasks=8
+#SBATCH --output=dada2.out   
+#SBATCH --mail-user=xxx@usf.edu  
 
 DIR="/work/x/xxx"
 
@@ -58,6 +60,8 @@ The feature-table tabulate-seqs command is not memory intensive, so you can subm
 #SBATCH --time=2:00:00
 #SBATCH --partition=rra
 #SBATCH --qos=rra
+#SBATCH --output=summarize.out   
+#SBATCH --mail-user=xxx@usf.edu 
 
 DIR="/work/x/xxx"
 
@@ -77,6 +81,8 @@ The feature-table summarize step seems to be memory-intensive, so you may need t
 #SBATCH --qos=rra
 #SBATCH --mem-per-cpu=64000
 #SBATCH --ntasks=8
+#SBATCH --output=summarize.out   
+#SBATCH --mail-user=xxx@usf.edu 
 
 DIR="/work/x/xxx"
 
