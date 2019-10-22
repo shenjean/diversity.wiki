@@ -84,9 +84,39 @@ TGH-001E,$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz,reverse
 ```
 Once you're happy with it, save the manifest file as **manifest** or any other file name you like.
 
-### Manifest file format for Qiime2 2019 (not available on CIRCE/RRA)
+### Manifest file format for Qiime2 2019 (now available on CIRCE/RRA, needs to be tested)
 
-The latest version of Qiime2 is not available on CIRCE/RRA, but you can always install this on your computer or another server using instructions available at: https://docs.qiime2.org/2019.7/install/
+```
+# make sure there's no conflicting programs in your environment
+module purge
+
+# add conda to your path for this login-session AND permanently so you never have to do this again
+export PATH=/shares/omicshub/apps/anaconda3/bin:$PATH >> ~/.bashrc
+
+# tell conda to automatically add a block of code to your default environment-settings--your ~/.bashrc file--so you never have to do this again.
+conda init
+
+# Now tell your shell to use the environment-settings you just updated
+source ~/.bash_profile
+    ## alternatively, you can logout of RRA and your new settings will take effect automatically the next time you login.
+    
+# Now conda has been set up and you're ready to run qiime2!
+
+conda activate qiime2-2019.7
+    # "activating" an environment adds all the programs necessary to run a given analysis-pipeline directly to your path. You can now use qiime2 as you normally would. The following will return the qiime2 help-menu.
+
+qiime --help
+
+# to see all the packages installed in this environment, you can type
+
+conda list
+
+
+# When you are FINISHED using the environment, you should unload it to avoid introducing compatibility-issues with software-versions, etc.:
+
+conda deactivate
+
+```
 
 Note that the manifest file format is different in the latest version of Qiime2. It is tab-separated, and the forward and reverse file paths of each sample is condensed into a single line:
 
