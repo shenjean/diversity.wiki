@@ -96,11 +96,15 @@ export PATH=/shares/omicshub/apps/anaconda3/bin:$PATH >> ~/.bashrc
 # tell conda to automatically add a block of code to your default environment-settings--your ~/.bashrc file--so you never have to do this again.
 conda init
 
-# Now tell your shell to use the environment-settings you just updated source ~/.bash_profile, alternatively, you can logout of RRA and your new settings will take effect automatically the next time you login.
+# Now tell your shell to use the environment-settings you just updated
+source ~/.bashrc
+
+# alternatively, you can logout of RRA and your new settings will take effect automatically the next time you login.
     
 # Now conda has been set up and you're ready to run qiime2!
-conda activate qiime2-2019.7
 
+conda activate qiime2-2019.7
+    
 # "activating" an environment adds all the programs necessary to run a given analysis-pipeline directly to your path. You can now use qiime2 as you normally would. The following will return the qiime2 help-menu.
 
 qiime --help
@@ -109,9 +113,6 @@ qiime --help
 
 conda list
 
-# When you are FINISHED using the environment, you should unload it to avoid introducing compatibility-issues with software-versions, etc.:
-
-conda deactivate
 
 ```
 
