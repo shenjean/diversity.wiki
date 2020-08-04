@@ -2,13 +2,13 @@
 #### qiime2-2017.8
 
 ```
-qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path $DIR/manifest --output-path $DIR/q25.qza --source-format PairedEndFastqManifestPhred33
+qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest --output-path pe.qza --source-format PairedEndFastqManifestPhred33
 ```
 
 #### qiime2-2019.x and qiime2-2020.x
 
 ```
-qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path $DIR/manifest --output-path $DIR/q25.qza --input-format PairedEndFastqManifestPhred33V2
+qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest --output-path pe.qza --input-format PairedEndFastqManifestPhred33V2
 ```
 Besides paired-end fastq files, many other file types (e.g. single-end fastq files, fasta files, biom files) can also be imported into QIIME2 for analyses. Visit QIIME2's wiki page: https://docs.qiime2.org/2020.6/tutorials/importing/ for details.
 
