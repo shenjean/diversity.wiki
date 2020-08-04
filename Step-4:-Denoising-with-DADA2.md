@@ -11,7 +11,8 @@ qiime demux summarize --i-data peo.pe.qza --o-visualization peo.demux.qzv
 ```
 qiime dada2 denoise-paired --i-demultiplexed-seqs peo.pe.qza --p-n-threads 8 \
 --p-trim-left-f 14 --p-trunc-len-r 277 --p-trunc-len-f 0 \
---o-table peo.dada2.qza --o-representative-sequences peo.repseqs.qza --o-denoising-stats peo.dada2-stats.qza 
+--o-table peo.dada2.qza --o-representative-sequences peo.repseqs.qza \
+--o-denoising-stats peo.dada2-stats.qza 
 ```
 
 Once done, two new **qza** files will be generated. xx.**repseqs.qza** contains sequences of representative sequences identified by DADA2 and xx.**dada2.qza** is a feature table containing counts of each representative sequence in each sample. You can generate interactive graphic summaries of your qza files:
@@ -21,7 +22,8 @@ qiime feature-table tabulate-seqs --i-data peo.repseqs.qza --o-visualization peo
 ```
 
 ```
-qiime feature-table summarize --i-table peo.dada2.qza --o-visualization peo.dada2.qzv --m-sample-metadata-file peo.metadata.tsv
+qiime feature-table summarize --i-table peo.dada2.qza --o-visualization peo.dada2.qzv 
+\ --m-sample-metadata-file peo.metadata.tsv
 ```
 From the feature-table summary, you can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
 
