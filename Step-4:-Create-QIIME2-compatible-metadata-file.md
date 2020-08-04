@@ -1,8 +1,8 @@
-Qiime2's metadata file is a tab-separated text file.  The best way is to create this in Excel then upload/copy and paste into server. 
+QIIME2's metadata file is a tab-separated text file.  
 
-### Qiime2 2017.8
+### qiime2-2017.8
 
-This follows the Qiime1 format at: http://qiime.org/documentation/file_formats.html. First column of the header line starts with **#SampleID**, the second and third columns (**BarcodeSequence** and **LinkerPrimerSequence**) are required but their values can be left blank, the last column must be **Description** and must be different from values in SampleID.
+This follows the QIIME1 format at: http://qiime.org/documentation/file_formats.html. First column of the header line starts with **#SampleID**, the second and third columns (**BarcodeSequence** and **LinkerPrimerSequence**) are required but their values can be left blank, the last column must be **Description** and must be different from values in SampleID.
 
 ```       
 #SampleID	BarcodeSequence	LinkerPrimerSequence	gender	age	Description
@@ -21,7 +21,7 @@ You can visualize your metadata file:
 qiime metadata tabulate --m-input-file $DIR/metadata.tsv --o-visualization $DIR/metadata.qzv
 ```
 
-### Qiime2 2019
+### qiime2-2019.x and qiime2-2020.x
 First row and first column must be sample-id. Subsequent columns is based on your metadata.
 Second row must start with #q2:types. Subsequent columns specify whether the corresponding column in the first row is categorical or numeric.
 
