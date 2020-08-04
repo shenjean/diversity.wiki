@@ -4,7 +4,7 @@ First, visualize the read qualities:
 ```
 qiime demux summarize --i-data peo.pe.qza --o-visualization peo.demux.qzv
 ```
-To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. Click on the "Interactive Quality Plot" tab on the resulting qzv file in QIIME 2 view. Example qzv file [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fdemux.qzv)
+To visualize the summaries, download the **qzv** files and upload/drop them to [qiime2view](https://view.qiime2.org/). Click on the "**Interactive Quality Plot**" tab on the resulting qzv file in QIIME 2 view. Example qzv file [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fdemux.qzv)
 <p>Hover your mouse over each read position on the interactive plot to get the quality score summary (parametric seven-number summary) in real-time. From the visualization and the summaries, you can identify start and end positions where quality scores begin to increase or drop. These will guide the trimming parameters for DADA2.
 <p>
 Options available for trimming paired-end reads using DADA2 include: --p-trim-left-f, --p-trim-left-r, --p-trunc-len-f, --p-trunc-len-r. Visit the wiki page at https://docs.qiime2.org/2020.6/plugins/available/dada2/denoise-paired/ for more info
