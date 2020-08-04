@@ -10,7 +10,7 @@ To visualize the summaries, download the **qzv** files and upload/drop them to [
 Options available for trimming paired-end reads using DADA2 include: --p-trim-left-f, --p-trim-left-r, --p-trunc-len-f, --p-trunc-len-r. Visit the wiki page at https://docs.qiime2.org/2020.6/plugins/available/dada2/denoise-paired/ for more info
 
 ```
-qiime dada2 denoise-paired --i-demultiplexed-seqs peo.pe.qza --p-n-threads 8
+qiime dada2 denoise-paired --i-demultiplexed-seqs peo.pe.qza --p-n-threads 8 \
 --p-trim-left-f 14 --p-trunc-len-r 277 --p-trunc-len-f 0 \
 --o-table dada2.qza --o-representative-sequences peo.repseqs.qza --o-denoising-stats dada2-stats.qza 
 ```
