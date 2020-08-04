@@ -11,25 +11,19 @@ qiime demux summarize --i-data peo.pe.qza --o-visualization peo.demux.qzv
 ```
 qiime dada2 denoise-paired --i-demultiplexed-seqs peo.pe.qza --p-n-threads 8 \
 --p-trim-left-f 14 --p-trunc-len-r 277 --p-trunc-len-f 0 \
---o-table dada2.qza --o-representative-sequences peo.repseqs.qza --o-denoising-stats dada2-stats.qza 
+--o-table peo.dada2.qza --o-representative-sequences peo.repseqs.qza --o-denoising-stats peo.dada2-stats.qza 
 ```
 
-Once done, two new **qza** files will be generated. **repseqs.qza** contains sequences of representative sequences identified by DADA2 and **q25table.qza** is a table containing counts of each representative sequence in each sample. 
-
-With the qza files, you can  generate interactive graphic summaries of your feature table (**q25table**) and representative sequences (**repseqs**)
-
-##### feature-table tabulate-seqs 
-```
-qiime feature-table tabulate-seqs --i-data $DIR/repseqs.qza --o-visualization $DIR/repseqs.qzv
-```
-
-
-#### feature-table summarize
+Once done, two new **qza** files will be generated. xx.**repseqs.qza** contains sequences of representative sequences identified by DADA2 and xx.**dada2.qza** is a feature table containing counts of each representative sequence in each sample. You can generate interactive graphic summaries of your qza files:
 
 ```
-qiime feature-table summarize --i-table $DIR/table.qza --o-visualization $DIR/table.qzv --m-sample-metadata-file $DIR/metadata.tsv
+qiime feature-table tabulate-seqs --i-data peo.repseqs.qza --o-visualization peo.repseqs.qzv
 ```
-To visualize the summaries, download the **qzv** files and upload/drop them to Qiime2view https://view.qiime2.org/. You can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
+
+```
+qiime feature-table summarize --i-table peo.dada2.qza --o-visualization peo.dada2.qzv --m-sample-metadata-file peo.metadata.tsv
+```
+From the feature-table summary, you can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
 
 #### Exporting data from qza files
 
