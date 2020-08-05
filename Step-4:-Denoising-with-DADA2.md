@@ -22,8 +22,8 @@ qiime feature-table tabulate-seqs --i-data peo.repseqs.qza --o-visualization peo
 ```
 
 ```
-qiime feature-table summarize --i-table peo.dada2.qza --o-visualization peo.dada2.qzv 
-\ --m-sample-metadata-file peo.metadata.tsv
+qiime feature-table summarize --i-table peo.dada2.qza --o-visualization peo.dada2.qzv \
+--m-sample-metadata-file peo.metadata.tsv
 ```
 From the feature-table summary, you can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
 
