@@ -35,9 +35,19 @@ qiime rescript dereplicate \
     --o-dereplicated-sequences silva-138-v3v4-uniq.qza \
     --o-dereplicated-taxa  silva-138-tax-v3v4-uniq.qza
 ```
+#### Training the classifier
 
-Now, let's train the classifier based on the region of interest:
+Now, let's train the classifier based on the region of interest. This is the basic QIIME2 command:
+
 ```
-qiime feature-classifier fit-classifier-naive-bayes --i-reference-reads $DIR/v3v4.qza --i-reference-taxonomy $DIR/ref-taxonomy.qza --o-classifier $DIR/v3v4classifier.qza
+qiime feature-classifier fit-classifier-naive-bayes --i-reference-reads silva-138-v3v4-uniq.qza --i-reference-taxonomy silva-138-tax-v3v4-uniq.qza q2-v3v4classifier.qza
+```
+The rescript **evaluate-fit-classifier** command can be used as a substitute for qiime2's fit-classifier-naive-bayes command, with the added functionality of evaluating the accuracy of the classifier:
+```
+qiime rescript evaluate-fit-classifier \
+    --i-sequences silva-138-v3v4-uniq.qza --i-taxonomy silva-138-tax-v3v4-uniq.qza  \
+    --o-classifier rescript-v3v4-classifier.qza \
+    --o-observed-taxonomy rescript-v3v4-predicted-taxonomy.qza \
+    --o-evaluation rescript-v3v4-classifier-evaluation.qzv 
 ```
 
