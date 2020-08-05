@@ -19,5 +19,6 @@ qiime phylogeny midpoint-root --i-tree $DIR/unrooted-tree.qza --o-rooted-tree $D
 In later versions of QIIME2, the phylogenetic tree generation step is much more straightforward, as the four commands above are condensed into one:
 
 ```
-qiime phylogeny align-to-tree-mafft-fasttree --i-sequences peo.repseqs.qza --o-alignment peo.aligned.qza --o-masked-alignment peo.masked.qza --o-tree peo.unrooted-tree.qza --o-rooted-tree peo.rooted-tree.qza
+qiime phylogeny align-to-tree-mafft-fasttree --i-sequences peo.repseqs.qza --o-alignment peo.aligned.qza \
+--o-masked-alignment peo.masked.qza --o-tree peo.unrooted-tree.qza --o-rooted-tree peo.rooted-tree.qza
 ```
