@@ -14,10 +14,19 @@ For other regions (e.g. V3-V4), download the NR99 full-length sequences and taxo
 - silva-138-99-seqs.qza	
 - silva-138-99-tax.qza
 
-Now, we're going to extract our target regions (e.g. V3-V4) using the primer sequences used for library construction and the amplicon length. The following example is for this specific primer set used to amplify the V3-V4 region. **Note: The primer sequences and length differ between library protocols. Modify according to what was used in your study.** We're doing this because it has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
+- Now, we're going to extract our target regions (e.g. V3-V4) using the primer sequences used for library construction and the amplicon length. 
+- It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
+- The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
+- We’ll set **--p-read-orientation 'forward'**, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
 
 ```
-qiime feature-classifier extract-reads --i-sequences $DIR/99_otus.qza --p-f-primer CCTACGGGNGGCWGCAG --p-r-primer GACTACHVGGGTATCTAATCC --p-trunc-len 464 --o-reads $DIR/v3v4.qza
+qiime feature-classifier extract-reads \
+    --i-sequences silva-138-99-seqs.qza \
+    --p-f-primer CCTACGGGNGGCWGCAG \
+    --p-r-primer GACTACHVGGGTATCTAATCC \
+    --p-n-jobs 8 \
+    --p-read-orientation 'forward' \
+    --o-reads silva-138-v3v4.qza
 ```
 
 Now, let's train the classifier based on the region of interest:
