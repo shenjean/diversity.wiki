@@ -1,11 +1,11 @@
 
-#### qiime2-2017.8
+### qiime2-2017.8
 
 ```
 qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest --output-path peo.pe.qza --source-format PairedEndFastqManifestPhred33
 ```
 
-#### qiime2-2019.x and qiime2-2020.x
+### qiime2-2019.x and qiime2-2020.x
 
 ```
 qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest --output-path peo.pe.qza --input-format PairedEndFastqManifestPhred33V2
