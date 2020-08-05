@@ -8,7 +8,7 @@ These commands perform an overall (all groups) and pairwise Kruskal-Wallis test 
 ```
 qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/shannon_vector.qza  --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/shannon-group-significance.qzv
 qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/observed_otus_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/observedotus-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/evenness_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/evenness-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/faith_pd_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/faith_pd-group-significance.qzv
 qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/evenness_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/evenness-group-significance.qzv
 ```
 Again, the output files can be exported using the **export** function or visualized in [Qiime2View](https://view.qiime2.org/). Example visualization [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2019.7%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Ffaith-pd-group-significance.qzv).
