@@ -1,13 +1,13 @@
 ### qiime2-2020.6
 
 #### Alpha diversity - Discrete (categorical) metadata category
-We can test for statistical associations between discrete (categorical) metadata categories and alpha diversity data. QIIME2 outputs Shannon Diversity, Faith Phylogenetic Diversity (a measure of community richness), observed OTUs, and evenness metrics, and we can test each one of them here.
+We can test for statistical associations between discrete (categorical) metadata categories and alpha diversity data. QIIME2 outputs Shannon Diversity, Faith Phylogenetic Diversity (a measure of community richness), observed features (OTUs), and evenness metrics, and we can test each one of them here.
 
 These commands perform an overall (all groups) and pairwise Kruskal-Wallis test between metadata categories and the specified alpha diversity metric. 
 
 ```
 qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/shannon_vector.qza  --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/shannon-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/observed_otus_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/observedotus-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/observed_features_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/observedfeatures-group-significance.qzv
 qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/faith_pd_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/faith_pd-group-significance.qzv
 qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/evenness_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/evenness-group-significance.qzv
 ```
