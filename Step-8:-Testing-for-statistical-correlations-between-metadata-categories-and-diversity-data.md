@@ -24,7 +24,10 @@ https://docs.qiime2.org/2020.6/plugins/available/diversity/alpha-correlation/
 We can also test for associations between discrete (categorical) data and specific a beta diversity metric using the **qiime diversity beta-group-significance** command. For each command, you will have to specify a single category in your metadata file (**--m-metadata-category**) and a specific beta diversity metric (**--i-distance-matrix) to compare. The **--p-pairwise** option tells the command to also perform pairwise comparisons between samples.
 
 ```
-qiime diversity beta-group-significance --i-distance-matrix $DIR/core-metrics-results/weighted_unifrac_distance_matrix.qza --m-metadata-file $DIR/metadata.tsv --m-metadata-category gender --o-visualization $DIR/core-metrics-results/weighted-unifrac-body-site-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix PEO2193/weighted_unifrac_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-category time --o-visualization PEO2193/weighted-unifrac-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix PEO2193/unweighted_unifrac_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-category time --o-visualization PEO2193/unweighted-unifrac-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix PEO2193/bray_curtis_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-category time --o-visualization PEO2193/bray-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix PEO2193/jaccard_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-category time --o-visualization PEO2193/jaccard-time-significance.qzv --p-pairwise
 ```
 - Output files can be exported using the **export** function or visualized in [qiime2View](https://view.qiime2.org/). 
 - Example visualization [here](https://view.qiime2.org/?src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted-unifrac-body-site-significance.qzv).
