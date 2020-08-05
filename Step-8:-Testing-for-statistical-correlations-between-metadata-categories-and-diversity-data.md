@@ -1,14 +1,15 @@
-### Qiime2 2017.8
+### qiime2-2020.6
+
 #### Alpha diversity - Discrete (categorical) metadata category
-We can test for statistical associations between discrete (categorical) metadata categories and alpha diversity data. Qiime2 outputs Shannon Diversity, Faith Phylogenetic Diversity (a measure of community richness), observed OTUs, and evenness metrics, and we can test each one of them here.
+We can test for statistical associations between discrete (categorical) metadata categories and alpha diversity data. QIIME2 outputs Shannon Diversity, Faith Phylogenetic Diversity (a measure of community richness), observed OTUs, and evenness metrics, and we can test each one of them here.
 
 These commands perform an overall (all groups) and pairwise Kruskal-Wallis test between metadata categories and the specified alpha diversity metric. 
 
 ```
-qiime diversity alpha-group-significance --i-alpha-diversity $DIR/core-metrics-results/shannon_vector.qza  --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/shannon-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity $DIR/core-metrics-results/observed_otus_vector.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/observedotus-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity $DIR/core-metrics-results/evenness_vector.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/evenness-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity $DIR/core-metrics-results/evenness_vector.qza --m-metadata-file $DIR/metadata.tsv --o-visualization $DIR/core-metrics-results/evenness-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/shannon_vector.qza  --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/shannon-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/observed_otus_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/observedotus-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/evenness_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/evenness-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/evenness_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/evenness-group-significance.qzv
 ```
 Again, the output files can be exported using the **export** function or visualized in [Qiime2View](https://view.qiime2.org/). Example visualization [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2019.7%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Ffaith-pd-group-significance.qzv).
 
@@ -16,8 +17,6 @@ Again, the output files can be exported using the **export** function or visuali
 
 The **qiime diversity alpha-correlation** command can be used: 
 https://docs.qiime2.org/2019.7/plugins/available/diversity/alpha-correlation/
-
-Not sure if it works on Qiime2 2017.8
 
 #### Beta diversity - Discrete (categorical) data (Not working on cluster)
 
