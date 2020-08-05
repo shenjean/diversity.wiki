@@ -1,12 +1,12 @@
-#### qiime2-2020.6
+### qiime2-2020.6
 
 In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://docs.qiime2.org/2020.6/data-resources/
 
-##### V4 515F/806R region
+#### V4 515F/806R region
 
 There is a pre-trained classifier specifically for the V4 515F/806R region. This is available for download in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2020.6/data-resources/) page. Download the sequences and taxonomy corresponding to the NR99 V4 515F/806R regions.
 
-##### Other 16S rRNA gene regions
+#### Extracting other 16S rRNA gene regions
 
 For other regions (e.g. V3-V4), download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2020.6/data-resources/) page. 
 
@@ -24,6 +24,16 @@ qiime feature-classifier extract-reads \
     --p-n-jobs 8 \
     --p-read-orientation 'forward' \
     --o-reads silva-138-v3v4.qza
+```
+
+#### Dereplicate extracted sequences
+
+```
+qiime rescript dereplicate \
+    --i-sequences silva-138-v3v4.qza --i-taxa silva-138-99-tax.qza \
+    --p-rank-handles 'silva' --p-mode 'uniq' \
+    --o-dereplicated-sequences silva-138-v3v4-uniq.qza \
+    --o-dereplicated-taxa  silva-138-tax-v3v4-uniq.qza
 ```
 
 Now, let's train the classifier based on the region of interest:
