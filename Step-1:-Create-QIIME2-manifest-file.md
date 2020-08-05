@@ -1,4 +1,4 @@
-#### qiime2-2017.8 
+### qiime2-2017.8 
 Qiime2 requires **absolute** file paths for its manifest file and will throw an error if the file paths are not absolute. 
 
 ```
@@ -9,7 +9,7 @@ TGH-001E,$PWD/TGH-001E_S89_L001_R1_001_val_1.fq.gz,forward
 TGH-001E,$PWD/TGH-001E_S89_L001_R2_001_val_2.fq.gz,reverse
 ```
 
-#### qiime2-2019.x and qiime2-2020.x
+### qiime2-2019.x and qiime2-2020.x
 
 ```
 sample-id	forward-absolute-filepath	reverse-absolute-filepath
