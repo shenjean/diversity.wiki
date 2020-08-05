@@ -1,9 +1,9 @@
 ### qiime2-2020.6
 
 #### Alpha diversity - Discrete (categorical) metadata category
-We can test for statistical associations between discrete (categorical) metadata categories and alpha diversity data. QIIME2 outputs Shannon Diversity, Faith Phylogenetic Diversity (a measure of community richness), observed features (OTUs), and evenness metrics, and we can test each one of them here.
-
-These commands perform an overall (all groups) and pairwise Kruskal-Wallis test between metadata categories and the specified alpha diversity metric. 
+- QIIME2 diversity core-metrics outputs Shannon Diversity, Faith Phylogenetic Diversity (a measure of community richness), observed features (OTUs), and evenness metrics.
+- We can test for statistical associations between discrete (categorical) metadata categories and specific alpha diversity metric(s)
+- These commands perform an overall (all groups) and pairwise Kruskal-Wallis test between metadata categories and the specified alpha diversity metric
 
 ```
 qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/shannon_vector.qza  --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/shannon-group-significance.qzv
@@ -21,7 +21,9 @@ https://docs.qiime2.org/2020.6/plugins/available/diversity/alpha-correlation/
 
 #### Beta diversity - Discrete (categorical) data 
 
-We can also test for associations between discrete (categorical) data and specific a beta diversity metric using the **qiime diversity beta-group-significance** command. For each command, you will have to specify a single category in your metadata file (**--m-metadata-category**) and a specific beta diversity metric (**--i-distance-matrix) to compare. The **--p-pairwise** option tells the command to also perform pairwise comparisons between samples.
+- We can also test for associations between discrete (categorical) data and a pre-calculated beta diversity metric using the **qiime diversity beta-group-significance** command. 
+- For each command, you will have to specify a single column in your metadata file (**--m-metadata-column**) and a specific beta diversity metric (**--i-distance-matrix) to compare. 
+- The **--p-pairwise** option tells the command to also perform pairwise comparisons between samples.
 
 ```
 qiime diversity beta-group-significance --i-distance-matrix PEO2193/weighted_unifrac_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-column time --o-visualization PEO2193/weighted-unifrac-time-significance.qzv --p-pairwise
