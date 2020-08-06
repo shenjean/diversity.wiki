@@ -44,7 +44,7 @@ qiime feature-classifier fit-classifier-naive-bayes \
 --i-reference-reads silva-138-v3v4-uniq.qza --i-reference-taxonomy silva-138-tax-v3v4-uniq.qza \
 --o-classifier q2-v3v4classifier.qza
 ```
-The rescript **evaluate-fit-classifier** command can be used as a substitute for qiime2's fit-classifier-naive-bayes command, with the added functionality of evaluating the accuracy of the classifier:
+The rescript **evaluate-fit-classifier** command can be used as a substitute for qiime2's fit-classifier-naive-bayes command, with the added functionality of evaluating the accuracy of the classifier. However, this takes a long time to run (>12 hours and still running with 128gb RAM and 12 processors).
 ```
 qiime rescript evaluate-fit-classifier \
     --i-sequences silva-138-v3v4-uniq.qza --i-taxonomy silva-138-tax-v3v4-uniq.qza  \
