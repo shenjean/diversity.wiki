@@ -52,4 +52,11 @@ qiime rescript evaluate-fit-classifier \
     --o-observed-taxonomy rescript-v3v4-predicted-taxonomy.qza \
     --o-evaluation rescript-v3v4-classifier-evaluation.qzv 
 ```
+#### Assign taxonomy to representative sequences
+```
+qiime feature-classifier classify-sklearn \
+  --i-classifier q2-v3v4classifier.qza \
+  --i-reads rep-seqs.qza \
+  --o-classification taxonomy.qza
+```
 
