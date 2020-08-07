@@ -73,3 +73,7 @@ qiime taxa barplot \
   --m-metadata-file sample-metadata.tsv \
   --o-visualization taxa-bar-plots.qzv
 ```
+
+#### Collapse features by their taxonomy
+
+https://docs.qiime2.org/2020.6/plugins/available/taxa/collapse/
