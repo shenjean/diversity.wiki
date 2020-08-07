@@ -65,7 +65,7 @@ qiime metadata tabulate \
   --m-input-file taxonomy.qza \
   --o-visualization taxonomy.qzv
 ```
-view the taxonomic composition of each sample with interactive bar plots. 
+View the taxonomic composition of each sample with interactive bar plots. 
 ```
 qiime taxa barplot \
   --i-table table.qza \
