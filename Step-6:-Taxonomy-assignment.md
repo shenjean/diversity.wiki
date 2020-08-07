@@ -14,7 +14,7 @@ For other regions (e.g. V3-V4), download the NR99 full-length sequences (silva-1
 - Now, we're going to extract our target regions (e.g. V3-V4) using the primer sequences used for library construction and the amplicon length. 
 - It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
 - The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
-- We’ll set **--p-read-orientation 'forward'**, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
+- We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
 
 ```
 qiime feature-classifier extract-reads \
@@ -44,7 +44,7 @@ qiime feature-classifier fit-classifier-naive-bayes \
 --i-reference-reads silva-138-v3v4-uniq.qza --i-reference-taxonomy silva-138-tax-v3v4-uniq.qza \
 --o-classifier q2-v3v4classifier.qza
 ```
-The rescript **evaluate-fit-classifier** command can be used as a substitute for qiime2's fit-classifier-naive-bayes command, with the added functionality of evaluating the accuracy of the classifier. However, this takes a LONG time to run (>22 hours and still running with 128gb RAM and 12 processors).
+The rescript ``evaluate-fit-classifier`` command can be used as a substitute for QIIME2's ``fit-classifier-naive-bayes`` command, with the added functionality of evaluating the accuracy of the classifier. However, this takes a **LONG** time to run (>22 hours and still running with 128gb RAM and 12 processors).
 ```
 qiime rescript evaluate-fit-classifier \
     --i-sequences silva-138-v3v4-uniq.qza --i-taxonomy silva-138-tax-v3v4-uniq.qza  \
