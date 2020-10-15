@@ -29,10 +29,10 @@ qiime phylogeny align-to-tree-mafft-fasttree --i-sequences peo.repseqs.qza --o-a
 - Examples: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
 - Paper: https://doi.org/10.1128/mSystems.00021-18
 
+Default is to use the GreenGenes reference
 ```
-qiime fragment-insertion sepp \
+qiime fragment-insertion sepp --p-threads 20 \
   --i-representative-sequences rep-seqs-dada2.qza \
-  --i-reference-database sepp-refs-silva-128.qza \
   --o-tree insertion-tree.qza \
   --o-placements insertion-placements.qza
 ```
