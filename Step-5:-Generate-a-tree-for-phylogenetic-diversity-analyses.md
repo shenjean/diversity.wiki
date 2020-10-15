@@ -1,3 +1,5 @@
+## Default approach - de novo tree
+
 ### qiime2-2017.8
 
 QIIME supports several phylogenetic diversity metrics, including Faith’s Phylogenetic Diversity and weighted and unweighted UniFrac. These metrics require a rooted phylogenetic tree relating the features to one another. 
@@ -23,7 +25,7 @@ qiime phylogeny align-to-tree-mafft-fasttree --i-sequences peo.repseqs.qza --o-a
 --o-masked-alignment peo.masked.qza --o-tree peo.unrooted-tree.qza --o-rooted-tree peo.rooted-tree.qza
 ```
 
-### Phylogenetic placement with SEPP
+## Phylogenetic placement with SEPP
 - Examples: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
 - Paper: https://doi.org/10.1128/mSystems.00021-18
 
