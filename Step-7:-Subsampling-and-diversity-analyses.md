@@ -54,7 +54,7 @@ You can also perform [beta diversity rarefaction](https://docs.qiime2.org/2019.7
 QIIME2 automates the calculations of multiple alpha and beta diversity indices with just a single command. Here, the rarefaction depth is specified with the **--p-sampling-depth** option. 
 
 ```
-qiime diversity core-metrics --i-phylogeny$DIR/rooted-tree.qza --i-table $DIR/table.qza --p-sampling-depth 2193 --output-dir $DIR/core-metrics-results
+qiime diversity core-metrics --i-phylogeny $DIR/rooted-tree.qza --i-table $DIR/table.qza --p-sampling-depth 2193 --output-dir $DIR/core-metrics-results
 ```
 
 You can export the results to look at the raw data. Examples for exporting alpha diversity data:
