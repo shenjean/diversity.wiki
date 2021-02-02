@@ -6,5 +6,5 @@ qiime tools export --input-path div1003/rarefied_table.qza --output-path div1003
 
 * Convert BIOM format to TSV
 ```
-biom convert -i div1200tax/feature-table.biom -o OTU.1200.tsv --to-tsv
+biom convert -i div1003tax/feature-table.biom -o OTU.1003.tsv --to-tsv
 ```
