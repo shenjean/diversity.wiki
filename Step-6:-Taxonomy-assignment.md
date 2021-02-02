@@ -74,6 +74,19 @@ qiime taxa barplot \
   --o-visualization taxa-bar-plots.qzv
 ```
 
+#### Filtering the count table by taxonomy
+The command below keeps ASVs with phylum-level annotations and removes ASVs annotated as “archaea”, “chloroplast”, “eukaryota”, and “mitochondria” 
+
+```
+qiime taxa filter-table \
+  --i-table filtered_table.qza \
+  --i-taxonomy taxonomy.qza \
+  --p-exclude mitochondria,chloroplast,eukaryota,archaea \
+  --o-filtered-table bacteriatable.qza
+```
+```
+qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bacteriatable.qzv
+```
 #### Collapse features by their taxonomy
 
 https://docs.qiime2.org/2020.6/plugins/available/taxa/collapse/
