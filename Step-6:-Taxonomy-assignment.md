@@ -89,4 +89,6 @@ qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bact
 ```
 #### Collapse features by their taxonomy
 
-https://docs.qiime2.org/2020.6/plugins/available/taxa/collapse/
+```
+qiime taxa collapse --i-table table.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table L6.qza
+```
