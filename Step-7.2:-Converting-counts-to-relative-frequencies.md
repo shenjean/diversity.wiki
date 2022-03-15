@@ -11,7 +11,6 @@ qiime feature-table relative-frequency --i-table feature-table.qza --o-relative-
 ```r
 library(Maaslin2)
 library(WGCNA)
-library(ggplot2)
 
 setwd("/Volumes/GoogleDrive/My Drive/xxx/")
 
