@@ -22,7 +22,12 @@ input_meta=read.delim("maaslin-metadata.tsv",header=T,sep="\t",row.names=1)
 # missing entries, entries with weights below a threshold, and zero-variance genes
 # The function returns a list of samples and genes that pass criteria on maximum number of missing or low weight values. 
 # If necessary, the filtering is iterated.
-gsg = goodSamplesGenes(input_data, verbose = 3);
+gsg = goodSamplesGenes(input_data, verbose = 3)
 
+# Filter out "bad" genes
+input_filtered<- input_data[,gsg$goodGenes==TRUE]
+gsg_filtered = goodSamplesGenes(input_filtered, verbose = 3)
+
+# Run Maaslin
 genus_fit=Maaslin2(input_data,input_meta,"maaslin_ASV_output",fixed_effects="Diagnosis")
 ```
