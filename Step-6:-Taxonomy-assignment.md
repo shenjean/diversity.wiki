@@ -16,7 +16,7 @@ For other regions (e.g. V3-V4), download the NR99 full-length sequences (silva-1
 - The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
 - We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
 
-```
+```sh
 qiime feature-classifier extract-reads \
     --i-sequences silva-138-99-seqs.qza \
     --p-f-primer CCTACGGGNGGCWGCAG \
@@ -28,7 +28,7 @@ qiime feature-classifier extract-reads \
 
 #### Dereplicate extracted sequences
 
-```
+```sh
 qiime rescript dereplicate \
     --i-sequences silva-138-v3v4.qza --i-taxa silva-138-99-tax.qza \
     --p-rank-handles 'silva' --p-mode 'uniq' \
@@ -39,7 +39,7 @@ qiime rescript dereplicate \
 
 Now, let's train the classifier based on the region of interest. This is the basic QIIME2 command:
 
-```
+```sh
 qiime feature-classifier fit-classifier-naive-bayes \
 --i-reference-reads silva-138-v3v4-uniq.qza --i-reference-taxonomy silva-138-tax-v3v4-uniq.qza \
 --o-classifier q2-v3v4classifier.qza
@@ -77,7 +77,7 @@ qiime taxa barplot \
 #### Filtering the count table by taxonomy
 The command below keeps ASVs with phylum-level annotations and removes ASVs annotated as “archaea”, “chloroplast”, “eukaryota”, and “mitochondria” 
 
-```
+```sh
 qiime taxa filter-table \
   --i-table filtered_table.qza \
   --i-taxonomy taxonomy.qza \
@@ -85,11 +85,12 @@ qiime taxa filter-table \
   --p-exclude mitochondria,chloroplast,eukaryota,archaea \
   --o-filtered-table bacteriatable.qza
 ```
-```
+```sh
 qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bacteriatable.qzv
 ```
 #### Collapse features by their taxonomy
 
-```
-qiime taxa collapse --i-table table.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table L6.qza
+This example command collapses ASVs to the genus level
+```sh
+qiime taxa collapse --i-table table.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
 ```
