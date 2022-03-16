@@ -29,5 +29,5 @@ input_filtered<- input_data[,gsg$goodGenes==TRUE]
 gsg_filtered = goodSamplesGenes(input_filtered, verbose = 3)
 
 # Run Maaslin
-genus_fit=Maaslin2(input_data,input_meta,"maaslin_ASV_output",fixed_effects="Diagnosis")
+genus_fit=Maaslin2(input_filtered,input_meta,"maaslin_ASV_output",fixed_effects="Diagnosis")
 ```
