@@ -24,7 +24,10 @@ input_meta=read.delim("maaslin-metadata.tsv",header=T,sep="\t",row.names=1)
 # If necessary, the filtering is iterated.
 gsg = goodSamplesGenes(input_data, verbose = 3)
 
-# Filter out "bad" genes
+# Check if all genes and samples are good
+gsg$allOK
+
+# Filter out "bad" genes if necessary
 input_filtered<- input_data[,gsg$goodGenes==TRUE]
 gsg_filtered = goodSamplesGenes(input_filtered, verbose = 3)
 
