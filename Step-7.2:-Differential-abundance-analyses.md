@@ -1,3 +1,32 @@
+### Filtering data
+
+https://docs.qiime2.org/2022.2/tutorials/filtering/
+
+#### Metadata-based filtering
+
+```sh
+qiime feature-table filter-samples \
+  --i-table table.qza \
+  --m-metadata-file sample-metadata.tsv \
+  --p-where "[subject]='subject-1' AND [body-site]='gut'" \
+  --o-filtered-table subject-1-gut-filtered-table.qza
+```
+
+### ANCOM
+
+This [paper](https://www.nature.com/articles/s41467-022-28034-z) provides a comparison of different tools used for microbiome differential abundance. ANCOM is a conservative method. It requires pseudocounts derived from the imputation of ASV count data because ANCOM cannot tolerate frequencies of zero.
+
+```sh
+qiime composition add-pseudocount --i-table gut-table.qza --o-composition-table comp-gut-table.qza
+
+qiime composition ancom \
+  --i-table comp-gut-table.qza \
+  --m-metadata-file sample-metadata.tsv \
+  --m-metadata-column subject \
+  --o-visualization ancom-subject.qzv
+```
+
+## Converting counts to relative frequencies
 This is useful for downstream applications like [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin)
 
 ```sh
