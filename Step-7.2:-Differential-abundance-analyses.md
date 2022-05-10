@@ -1,8 +1,8 @@
-### Filtering data
+## Filtering data
 
 https://docs.qiime2.org/2022.2/tutorials/filtering/
 
-#### Metadata-based filtering
+### Metadata-based filtering
 
 ```sh
 qiime feature-table filter-samples \
@@ -12,7 +12,7 @@ qiime feature-table filter-samples \
   --o-filtered-table subject-1-gut-filtered-table.qza
 ```
 
-### ANCOM
+## ANCOM
 
 This [paper](https://www.nature.com/articles/s41467-022-28034-z) provides a comparison of different tools used for microbiome differential abundance. ANCOM is a conservative method. It requires pseudocounts derived from the imputation of ASV count data because ANCOM cannot tolerate frequencies of zero.
 
@@ -26,11 +26,22 @@ qiime composition ancom \
   --o-visualization ancom-subject.qzv
 ```
 
-## Converting counts to relative frequencies
+## Analyses with external non-QIIME2 software packages
+
+### Converting counts to relative frequencies
 This is useful for downstream applications like [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin)
 
 ```sh
 qiime feature-table relative-frequency --i-table feature-table.qza --o-relative-frequency-table feature-relabund.qza
+```
+
+### Exporting count tables 
+
+Export count table to BIOM format, then convert BIOM format to TSV
+
+```
+qiime tools export --input-path div1003/rarefied_table.qza --output-path div1003tax
+biom convert -i div1003tax/feature-table.biom -o OTU.1003.tsv --to-tsv
 ```
 
 ### MaAsLin2
