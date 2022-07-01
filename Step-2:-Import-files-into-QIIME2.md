@@ -1,16 +1,158 @@
+## Show importable formats and types
 
-### qiime2-2017.8
+Many file formats and types (e.g. paired/single-end fastq files, fasta files, biom files) can be imported into QIIME2 for analyses. Visit [QIIME2's importing tutorial](https://docs.qiime2.org/2020.6/tutorials/importing/) for details.
+
+`qiime tools import --show-importable-formats`
 
 ```
-qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest --output-path peo.pe.qza --source-format PairedEndFastqManifestPhred33
+AlignedDNAFASTAFormat
+AlignedDNASequencesDirectoryFormat
+AlignedProteinFASTAFormat
+AlignedProteinSequencesDirectoryFormat
+AlignedRNAFASTAFormat
+AlignedRNASequencesDirectoryFormat
+AlphaDiversityDirectoryFormat
+AlphaDiversityFormat
+BIOMV100DirFmt
+BIOMV100Format
+BIOMV210DirFmt
+BIOMV210Format
+BooleanSeriesDirectoryFormat
+BooleanSeriesFormat
+Bowtie2IndexDirFmt
+CasavaOneEightLanelessPerSampleDirFmt
+CasavaOneEightSingleLanePerSampleDirFmt
+DADA2StatsDirFmt
+DADA2StatsFormat
+DNAFASTAFormat
+DNASequencesDirectoryFormat
+DeblurStatsDirFmt
+DeblurStatsFmt
+DifferentialDirectoryFormat
+DifferentialFormat
+DistanceMatrixDirectoryFormat
+EMPPairedEndCasavaDirFmt
+EMPPairedEndDirFmt
+EMPSingleEndCasavaDirFmt
+EMPSingleEndDirFmt
+ErrorCorrectionDetailsDirFmt
+FastqGzFormat
+FirstDifferencesDirectoryFormat
+FirstDifferencesFormat
+HeaderlessTSVTaxonomyDirectoryFormat
+HeaderlessTSVTaxonomyFormat
+ImportanceDirectoryFormat
+ImportanceFormat
+LSMatFormat
+MultiplexedPairedEndBarcodeInSequenceDirFmt
+MultiplexedSingleEndBarcodeInSequenceDirFmt
+NewickDirectoryFormat
+NewickFormat
+OrdinationDirectoryFormat
+OrdinationFormat
+PairedDNASequencesDirectoryFormat
+PairedEndFastqManifestPhred33
+PairedEndFastqManifestPhred33V2
+PairedEndFastqManifestPhred64
+PairedEndFastqManifestPhred64V2
+PairedRNASequencesDirectoryFormat
+PlacementsDirFmt
+PlacementsFormat
+PredictionsDirectoryFormat
+PredictionsFormat
+ProbabilitiesDirectoryFormat
+ProbabilitiesFormat
+ProcrustesStatisticsDirFmt
+ProcrustesStatisticsFmt
+ProteinFASTAFormat
+ProteinSequencesDirectoryFormat
+QIIME1DemuxDirFmt
+QIIME1DemuxFormat
+QualityFilterStatsDirFmt
+QualityFilterStatsFmt
+RNAFASTAFormat
+RNASequencesDirectoryFormat
+SILVATaxidMapDirectoryFormat
+SILVATaxidMapFormat
+SILVATaxonomyDirectoryFormat
+SILVATaxonomyFormat
+SampleEstimatorDirFmt
+SeppReferenceDirFmt
+SingleEndFastqManifestPhred33
+SingleEndFastqManifestPhred33V2
+SingleEndFastqManifestPhred64
+SingleEndFastqManifestPhred64V2
+SingleLanePerSamplePairedEndFastqDirFmt
+SingleLanePerSampleSingleEndFastqDirFmt
+TSVTaxonomyDirectoryFormat
+TSVTaxonomyFormat
+TaxonomicClassiferTemporaryPickleDirFmt
+UchimeStatsDirFmt
+UchimeStatsFmt
 ```
 
-### qiime2-2019.x and qiime2-2020.x
+`qiime tools import --show-importable-types`
 
+```
+Bowtie2Index
+DeblurStats
+DistanceMatrix
+EMPPairedEndSequences
+EMPSingleEndSequences
+ErrorCorrectionDetails
+FeatureData[AlignedProteinSequence]
+FeatureData[AlignedRNASequence]
+FeatureData[AlignedSequence]
+FeatureData[Differential]
+FeatureData[Importance]
+FeatureData[PairedEndRNASequence]
+FeatureData[PairedEndSequence]
+FeatureData[ProteinSequence]
+FeatureData[RNASequence]
+FeatureData[SILVATaxidMap]
+FeatureData[SILVATaxonomy]
+FeatureData[Sequence]
+FeatureData[Taxonomy]
+FeatureTable[Balance]
+FeatureTable[Composition]
+FeatureTable[Design]
+FeatureTable[Frequency]
+FeatureTable[PercentileNormalized]
+FeatureTable[PresenceAbsence]
+FeatureTable[RelativeFrequency]
+Hierarchy
+MultiplexedPairedEndBarcodeInSequence
+MultiplexedSingleEndBarcodeInSequence
+PCoAResults
+Phylogeny[Rooted]
+Phylogeny[Unrooted]
+Placements
+ProcrustesStatistics
+QualityFilterStats
+RawSequences
+SampleData[AlphaDiversity]
+SampleData[BooleanSeries]
+SampleData[ClassifierPredictions]
+SampleData[DADA2Stats]
+SampleData[FirstDifferences]
+SampleData[JoinedSequencesWithQuality]
+SampleData[PairedEndSequencesWithQuality]
+SampleData[Probabilities]
+SampleData[RegressorPredictions]
+SampleData[SequencesWithQuality]
+SampleData[Sequences]
+SampleEstimator[Classifier]
+SampleEstimator[Regressor]
+SeppReferenceDatabase
+TaxonomicClassifier
+UchimeStats
+```
+
+### Import fastq files
 ```
 qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest --output-path peo.pe.qza --input-format PairedEndFastqManifestPhred33V2
 ```
-Besides paired-end fastq files, many other file types (e.g. single-end fastq files, fasta files, biom files) can also be imported into QIIME2 for analyses. Visit QIIME2's wiki page: https://docs.qiime2.org/2020.6/tutorials/importing/ for details.
+
 
 #### A note on Phred offset used for positional quality scores: 
 Newer Illumina software uses Phred33 and older Illumina software uses Phred64. See: http://scikit-bio.org/docs/latest/generated/skbio.io.format.fastq.html#quality-score-variants. Don't worry if you are not sure about this. If set incorrectly, the command will throw an error and you can change the parameter accordingly. 
