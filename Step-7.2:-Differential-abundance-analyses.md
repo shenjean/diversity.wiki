@@ -16,6 +16,11 @@ qiime feature-table filter-samples \
 
 This [paper](https://www.nature.com/articles/s41467-022-28034-z) provides a comparison of different tools used for microbiome differential abundance. ANCOM is a conservative method. It requires pseudocounts derived from the imputation of ASV count data because ANCOM cannot tolerate frequencies of zero.
 
+This example command collapses ASVs to the genus level
+```sh
+qiime taxa collapse --i-table table.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
+```
+
 ```sh
 qiime composition add-pseudocount --i-table gut-table.qza --o-composition-table comp-gut-table.qza
 
