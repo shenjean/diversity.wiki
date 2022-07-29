@@ -173,7 +173,7 @@ Taxonomy table should be formatted like below. ['Feature ID', 'Taxon'] must be t
 ```
 Feature ID      Taxon
 ASV1       unclassified;unclassified;unclassified;unclassified;unclassified;unclassified;unclassified
-ASV2  unclassified;unclassified;unclassified;unclassified;unclassified;unclassified;unclassified
+ASV2       unclassified;unclassified;unclassified;unclassified;unclassified;unclassified;unclassified
 ```
 
 ```
