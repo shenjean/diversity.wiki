@@ -149,6 +149,10 @@ UchimeStats
 ```
 
 ### Import fastq files
+
+> **A note on Phred offset used for positional quality scores:** <br>
+> Newer Illumina software uses Phred33 and older Illumina software uses Phred64 -more info 
+[here](http://scikit-bio.org/docs/latest/generated/skbio.io.format.fastq.html#quality-score-variants). Don't worry if you are not sure about this. If set incorrectly, the command will throw an error and you can change the parameter accordingly. 
 ```
 qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-format PairedEndFastqManifestPhred33V2 --input-path manifest --output-path peo.pe.qza 
 ```
@@ -162,10 +166,22 @@ biom convert -i joined_pathabundance_OTU.tsv -o joined_pathabundance_OTU.biom --
 # Import to qiime2
 qiime tools import --type 'FeatureTable[Frequency]' --input-format BIOMV210Format --input-path joined_pathabundance_OTU.biom --output-path pathabundance.qza
 ```
+### Import taxonomy table
+
+Taxonomy table should be formatted like below. ['Feature ID', 'Taxon'] must be the first two header values. 
+
+```
+Feature ID      Taxon
+ASV1       unclassified;unclassified;unclassified;unclassified;unclassified;unclassified;unclassified
+ASV2  unclassified;unclassified;unclassified;unclassified;unclassified;unclassified;unclassified
+```
+
+```
+qiime tools import --type 'FeatureData[Taxonomy]' --input-format TSVTaxonomyFormat --input-path joined_pathabundance_q2TAX.txt --output-path pathabundance.tax.qza
+```
 
 
-#### A note on Phred offset used for positional quality scores: 
-Newer Illumina software uses Phred33 and older Illumina software uses Phred64. See: http://scikit-bio.org/docs/latest/generated/skbio.io.format.fastq.html#quality-score-variants. Don't worry if you are not sure about this. If set incorrectly, the command will throw an error and you can change the parameter accordingly. 
+
 
 
 
