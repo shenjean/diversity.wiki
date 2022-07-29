@@ -150,7 +150,17 @@ UchimeStats
 
 ### Import fastq files
 ```
-qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest --output-path peo.pe.qza --input-format PairedEndFastqManifestPhred33V2
+qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-format PairedEndFastqManifestPhred33V2 --input-path manifest --output-path peo.pe.qza 
+```
+
+### Import OTU count table
+
+> If using ANCOM, OTU count table must be imported as `FeatureTable[Frequency]`
+```
+# First, convert OTU count table to boom format
+biom convert -i joined_pathabundance_OTU.tsv -o joined_pathabundance_OTU.biom --to-hdf5
+# Import to qiime2
+qiime tools import --type 'FeatureTable[Frequency]' --input-format BIOMV210Format --input-path joined_pathabundance_OTU.biom --output-path pathabundance.qza
 ```
 
 
