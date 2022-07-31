@@ -2,6 +2,16 @@
 
 https://docs.qiime2.org/2022.2/tutorials/filtering/
 
+### Identifier-based filtering
+```sh
+echo SampleID > samples-to-keep.tsv
+echo L1S8 >> samples-to-keep.tsv
+echo L1S105 >> samples-to-keep.tsv
+qiime feature-table filter-samples \
+  --i-table table.qza \
+  --m-metadata-file samples-to-keep.tsv \
+  --o-filtered-table id-filtered-table.qza
+```
 ### Metadata-based filtering
 
 ```sh
