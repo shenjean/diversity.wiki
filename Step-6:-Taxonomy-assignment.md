@@ -81,7 +81,7 @@ The command below keeps ASVs with phylum-level annotations and removes ASVs anno
 qiime taxa filter-table \
   --i-table filtered_table.qza \
   --i-taxonomy taxonomy.qza \
-  --p-include p__
+  --p-include p__ \
   --p-exclude mitochondria,chloroplast,eukaryota,archaea \
   --o-filtered-table bacteriatable.qza
 ```
