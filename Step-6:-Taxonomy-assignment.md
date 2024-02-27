@@ -30,8 +30,7 @@ qiime feature-classifier extract-reads \
 
 ```sh
 qiime rescript dereplicate \
-    --i-sequences silva-138-v3v4.qza --i-taxa silva-138-99-tax.qza \
-    --p-rank-handles 'silva' --p-mode 'uniq' \
+    --i-sequences silva-138-v3v4.qza --i-taxa silva-138-99-tax.qza --p-mode 'uniq' \
     --o-dereplicated-sequences silva-138-v3v4-uniq.qza \
     --o-dereplicated-taxa  silva-138-tax-v3v4-uniq.qza
 ```
