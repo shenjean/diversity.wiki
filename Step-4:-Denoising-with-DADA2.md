@@ -50,5 +50,5 @@ You may also want to filter out features that only show up in <x number of sampl
 ```
 qiime feature-table filter-features --i-table $DIR/feature-frequency-filtered-table.qza --p-min-samples 2 --o-filtered-table $DIR/sample-contingency-filtered-table.qza
 ```
-You can also perform other types of filtering. Here is the tutorial: https://docs.qiime2.org/2020.6/tutorials/filtering/
+You can also perform other types of filtering. Here is the tutorial: https://docs.qiime2.org/2024.5/tutorials/filtering/
 
