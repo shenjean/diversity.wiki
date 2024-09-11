@@ -1,5 +1,3 @@
-#### qiime2-2020.x
-
 First, visualize the read qualities:
 ```
 qiime demux summarize --i-data peo.pe.qza --o-visualization peo.demux.qzv
