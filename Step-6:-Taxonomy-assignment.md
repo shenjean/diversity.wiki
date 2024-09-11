@@ -1,6 +1,5 @@
-### qiime2-2020.6
 
-In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://docs.qiime2.org/2020.6/data-resources/
+In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://docs.qiime2.org/2024.5/data-resources/
 
 #### V4 515F/806R region
 
@@ -9,7 +8,6 @@ There is a pre-trained classifier specifically for the V4 515F/806R region. This
 #### Extracting other 16S rRNA gene regions
 
 For other regions (e.g. V3-V4), download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2020.6/data-resources/) page. 
-
 
 - Now, we're going to extract our target regions (e.g. V3-V4) using the primer sequences used for library construction and the amplicon length. 
 - It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
