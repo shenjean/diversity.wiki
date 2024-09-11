@@ -1,6 +1,6 @@
 ## Filtering data
 
-https://docs.qiime2.org/2022.2/tutorials/filtering/
+https://docs.qiime2.org/2024.5/tutorials/filtering/
 
 ### Identifier-based filtering
 ```sh
