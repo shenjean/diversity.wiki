@@ -1,5 +1,3 @@
-### qiime2-2020.6
-
 #### Alpha diversity - Discrete (categorical) metadata category
 - QIIME2 diversity core-metrics outputs Shannon Diversity, Faith Phylogenetic Diversity (a measure of community richness), observed features (OTUs), and evenness metrics.
 - We can test for statistical associations between discrete (categorical) metadata categories and specific alpha diversity metric(s)
