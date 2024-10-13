@@ -20,6 +20,6 @@ Once you are happy with the file, save it as, for example, **metadata.tsv**.
 You can visualize your metadata file:
 
 ```
-qiime metadata tabulate --m-input-file $DIR/metadata.tsv --o-visualization $DIR/metadata.qzv
+qiime metadata tabulate --m-input-file metadata.tsv --o-visualization metadata.qzv
 ```
 
