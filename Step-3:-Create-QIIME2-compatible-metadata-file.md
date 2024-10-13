@@ -15,11 +15,11 @@ sample-id       gender  age
 04mid   f       58      
 ```
 
-Once you are happy with the file, save it as, for example, **metadata.tsv**.
+Once you are happy with the file, save it as, for example, **metadata.txt**.
 
 You can visualize your metadata file:
 
 ```
-qiime metadata tabulate --m-input-file metadata.tsv --o-visualization metadata.qzv
+qiime metadata tabulate --m-input-file metadata.txt --o-visualization metadata.qzv
 ```
 
