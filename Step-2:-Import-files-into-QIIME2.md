@@ -154,7 +154,7 @@ UchimeStats
 > Newer Illumina software uses Phred33 and older Illumina software uses Phred64 -more info 
 [here](http://scikit-bio.org/docs/latest/generated/skbio.io.format.fastq.html#quality-score-variants). Don't worry if you are not sure about this. If set incorrectly, the command will throw an error and you can change the parameter accordingly. 
 ```
-qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-format PairedEndFastqManifestPhred33V2 --input-path manifest --output-path peo.pe.qza 
+qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-format PairedEndFastqManifestPhred33V2 --input-path manifest --output-path pe.qza 
 ```
 
 ### Import OTU count table
