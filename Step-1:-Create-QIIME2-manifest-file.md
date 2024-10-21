@@ -15,7 +15,7 @@ qiime --help
 ```
 
 
-### qiime2-2019.x and qiime2-2020.x
+### Manifest file format
 
 The manifest file looks like this:
 ```
@@ -33,6 +33,8 @@ BCB17TR	$PWD/BCB17TR_S186_L001_R1_001.fastq.gz	$PWD/BCB17TR_S186_L001_R2_001.fas
 BCB9HR	$PWD/BCB9HR_S167_L001_R1_001.fastq.gz	$PWD/BCB9HR_S167_L001_R2_001.fastq.gz
 BCB9TL	$PWD/BCB9TL_S169_L001_R1_001.fastq.gz	$PWD/BCB9TL_S169_L001_R2_001.fastq.gz
 ```
+
+### Generating the manifest file 
 
 First, go to the BocaCiegaBay folder by typing `cd BocaCiegaBay`.
 
