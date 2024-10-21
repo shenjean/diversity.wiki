@@ -1,27 +1,27 @@
 First, visualize the read qualities:
 ```
-qiime demux summarize --i-data peo.pe.qza --o-visualization peo.demux.qzv
+qiime demux summarize --i-data pe.qza --o-visualization pe.demux.qzv
 ```
 - To visualize the summaries, download the **qzv** files and upload/drop them to [qiime2view](https://view.qiime2.org/). Click on the "**Interactive Quality Plot**" tab on the resulting qzv file in QIIME 2 view. Example qzv file [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fdemux.qzv)
 - Hover your mouse over each read position on the interactive plot to get the quality score summary (parametric seven-number summary) in real-time. From the visualization and the summaries, you can identify start and end positions where quality scores begin to increase or drop. These will guide the trimming parameters for DADA2.
-- Options available for trimming paired-end reads using DADA2 include: _--p-trim-left-f_, _--p-trim-left-r_, _--p-trunc-len-f_, _--p-trunc-len-r_. Visit this [QIIME2 wiki page](https://docs.qiime2.org/2021.4/plugins/available/dada2/denoise-paired/) for more info
+- Options available for trimming paired-end reads using DADA2 include: _--p-trim-left-f_, _--p-trim-left-r_, _--p-trunc-len-f_, _--p-trunc-len-r_. Visit this [QIIME2 wiki page](https://docs.qiime2.org/2024.5/plugins/available/dada2/denoise-paired/) for more info
 
 ```
-qiime dada2 denoise-paired --i-demultiplexed-seqs peo.pe.qza --p-n-threads 8 \
+qiime dada2 denoise-paired --i-demultiplexed-seqs pe.qza --p-n-threads 8 \
 --p-trim-left-f 14 --p-trunc-len-r 277 --p-trunc-len-f 0 \
---o-table peo.dada2.qza --o-representative-sequences peo.repseqs.qza \
---o-denoising-stats peo.dada2-stats.qza 
+--o-table pe.dada2.qza --o-representative-sequences pe.repseqs.qza \
+--o-denoising-stats pe.dada2-stats.qza 
 ```
 
 Once done, two new **qza** files will be generated. xx.**repseqs.qza** contains sequences of representative sequences identified by DADA2 and xx.**dada2.qza** is a feature table containing counts of each representative sequence in each sample. You can generate interactive graphic summaries of your qza files:
 
 ```
-qiime feature-table tabulate-seqs --i-data peo.repseqs.qza --o-visualization peo.repseqs.qzv
+qiime feature-table tabulate-seqs --i-data pe.repseqs.qza --o-visualization pe.repseqs.qzv
 ```
 
 ```
-qiime feature-table summarize --i-table peo.dada2.qza --o-visualization peo.dada2.qzv \
---m-sample-metadata-file peo.metadata.tsv
+qiime feature-table summarize --i-table pe.dada2.qza --o-visualization pe.dada2.qzv \
+--m-sample-metadata-file pe.metadata.tsv
 ```
 From the feature-table summary, you can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
 
@@ -31,7 +31,7 @@ From the feature-table summary, you can get the number of features (ESV) per sam
 qiime tools export --input-path $DIR/table.qza --output-path $DIR/feature_export
 biom convert -i $DIR/feature_export/feature-table.biom -o $DIR/feature_export/otu_table.txt --to-tsv
 ```
-If you want to download your ESV sequences in FASTA format, you can similarly use the export command. The command below will create a new folder **repseqs_export** and save the fasta file in the new folder.
+If you want to download your ASV sequences in FASTA format, you can similarly use the export command. The command below will create a new folder **repseqs_export** and save the fasta file in the new folder.
 
 ```
 qiime tools export --input-path $DIR/repseqs.qza --output-path $DIR/repseqs_export
