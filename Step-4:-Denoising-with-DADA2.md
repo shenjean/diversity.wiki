@@ -69,7 +69,7 @@ echo $R_LIBS_USER
 
 ```/apps/miniconda3/4.5.1/envs/qiime2-2019.10/lib/R/library/:/home/j/jeanlim/Rlib```
 
-- Now, check whether the `GenomeInfoDbData` package can be loaded correctly in R, start R again by typing `R` and hitting enter. Then, load the DADA2 library: 
+- Now, check whether the `GenomeInfoDbData` package can be loaded correctly in R. Start R again by typing `R` and hitting enter. Then, load the DADA2 library: 
 
 ```R
 library(dada2)
