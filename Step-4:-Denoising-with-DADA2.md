@@ -94,14 +94,14 @@ qiime feature-table tabulate-seqs --i-data pe.repseqs.qza --o-visualization pe.r
 
 ```
 qiime feature-table summarize --i-table pe.dada2.qza --o-visualization pe.dada2.qzv \
---m-sample-metadata-file pe.metadata.tsv
+--m-sample-metadata-file metadata.txt
 ```
 From the feature-table summary, you can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
 
-### 4. Exporting data from qza files (Optional)
+### 4. Exporting data from qza files 
 
 ```
-qiime tools export --input-path $DIR/table.qza --output-path $DIR/feature_export
+qiime tools export --input-path pe.dada2.qza--output-path $DIR/feature_export
 biom convert -i $DIR/feature_export/feature-table.biom -o $DIR/feature_export/otu_table.txt --to-tsv
 ```
 If you want to download your ASV sequences in FASTA format, you can similarly use the export command. The command below will create a new folder **repseqs_export** and save the fasta file in the new folder.
