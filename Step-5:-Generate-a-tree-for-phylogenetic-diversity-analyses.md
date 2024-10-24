@@ -1,8 +1,8 @@
 ## Build a phylogenetic tree using fasttree and mafft alignment
 
 ```
-qiime phylogeny align-to-tree-mafft-fasttree --i-sequences peo.repseqs.qza --o-alignment peo.aligned.qza \
---o-masked-alignment peo.masked.qza --o-tree peo.unrooted-tree.qza --o-rooted-tree peo.rooted-tree.qza
+qiime phylogeny align-to-tree-mafft-fasttree --i-sequences pe.repseqs.qza --o-alignment pe.aligned.qza \
+--o-masked-alignment pe.masked.qza --o-tree pe.unrooted-tree.qza --o-rooted-tree pe.rooted-tree.qza
 ```
 
 ## Phylogenetic placement with SEPP
@@ -12,7 +12,7 @@ qiime phylogeny align-to-tree-mafft-fasttree --i-sequences peo.repseqs.qza --o-a
 Default is to use the **GreenGenes** reference
 ```
 qiime fragment-insertion sepp --p-threads 20 \
-  --i-representative-sequences rep-seqs-dada2.qza \
+  --i-representative-sequences pe.repseqs.qza \
   --o-tree insertion-tree.qza \
   --o-placements insertion-placements.qza
 ```
