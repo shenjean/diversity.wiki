@@ -96,7 +96,7 @@ qiime feature-table tabulate-seqs --i-data pe.repseqs.qza --o-visualization pe.r
 qiime feature-table summarize --i-table pe.dada2.qza --o-visualization pe.dada2.qzv \
 --m-sample-metadata-file metadata.txt
 ```
-From the feature-table summary, you can get the number of features (ESV) per sample by clicking on the **Interactive Sample Detail** tab
+From the feature-table summary, you can get the number of features (or Amplicon Sequence Variants - ASVs) per sample by clicking on the **Interactive Sample Detail** tab. It is especially important to visualize the feature table (**pe.dada2.qzv**) to get an overview of the number of ASVs found in each sample. This information shows you which samples have sufficient sequences for downstream analysis, and also the number of ASVs to use for subsampling, where you select the sampling depth for downstream alpha and beta diversity analyses.
 
 ### 4. Exporting data from qza files 
 
@@ -109,7 +109,7 @@ If you want to download your ASV sequences in FASTA format, you can similarly us
 ```
 qiime tools export --input-path $DIR/repseqs.qza --output-path $DIR/repseqs_export
 ```
-It is especially important to visualize the feature table (**q25table.qzv**) so you know the number of representative sequences found in each sample. This information is needed for subsampling, where you select the sampling depth for  downstream alpha and beta diversity analyses.
+
 
 ### 5.  Filtering data from feature table (Optional)
 
