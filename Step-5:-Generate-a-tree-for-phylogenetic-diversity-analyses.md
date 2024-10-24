@@ -18,7 +18,7 @@ qiime fragment-insertion sepp --p-threads 20 \
 ```
 ```
 qiime fragment-insertion filter-features \
-  --i-table table.qza \
+  --i-table pe.dada2.qza \
   --i-tree insertion-tree.qza \
   --o-filtered-table filtered_table.qza \
   --o-removed-table removed_table.qza
