@@ -9,11 +9,11 @@ qiime demux summarize --i-data pe.qza --o-visualization pe.demux.qzv
 ### 2. Make sure DADA2 is installed correctly
 
 > The DADA2 on the CIRCE server is not installed correctly and missing a R package (GenomeInfoDbData). If you are using it, run the following hack to install the package and change the library path so R can find the installed package
-- In your home folder (e.g. /home/j/jeanlim) and not the BocaCiegaBay folder, download the GenomeInfoDB data package that is compatible with R v3.5.1 
+- In your home folder (e.g. `/home/j/jeanlim`) and **not** the BocaCiegaBay folder, download the `GenomeInfoDB` data package compatible with R v3.5.1 
 ```sh
 wget https://bioconductor.org/packages/release/data/annotation/src/contrib/GenomeInfoDbData_1.2.12.tar.gz
 ```
-- Make a new folder called `Rlib` under your home folder (e.g. /home/j/jeanlim), not the BocaCiegaBay folder
+- Make a new folder called `Rlib` under your home folder (e.g. `/home/j/jeanlim`), **not** the BocaCiegaBay folder
 ```sh
 mkdir Rlib
 ```
