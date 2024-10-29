@@ -36,7 +36,7 @@ qiime feature-classifier extract-reads \
     --i-sequences silva-138-99-seqs.qza \
     --p-f-primer GTGCCAGCMGCCGCGGTAA \
     --p-r-primer GGACTACHVGGGTWTCTAAT \
-    --p-n-jobs 4 \
+    --p-n-jobs 1 \
     --o-reads silva-138-v4.qza
 ```
 
