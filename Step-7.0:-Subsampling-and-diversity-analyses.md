@@ -48,5 +48,5 @@ These commands  generate **qzv** files, each corresponding to a diversity metric
 
 
 ```
-qiime diversity core-metrics-phylogenetic --i-phylogeny rooted-tree.qza --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --output-dir Diversity_2193
+qiime diversity core-metrics-phylogenetic --i-phylogeny rooted-tree.qza --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --output-dir core-diversity-10000
 ```
