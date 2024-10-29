@@ -74,6 +74,7 @@ Check contents of files, sampleID, R1_fixed, and R2_fixed using the `more` comma
 `more sampleID`
 
 Output should look like this:
+```
 BCB11H
 BCB11T
 BCB16HL
