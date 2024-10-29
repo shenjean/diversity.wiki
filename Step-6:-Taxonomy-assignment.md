@@ -29,9 +29,8 @@ wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
 - Now, we're going to extract our target regions using the primer sequences used for library construction and the amplicon length. 
 - It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
 - The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
-- We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
 
-For CIRCE users,
+For CIRCE users, with an older version of QIIME2
 ```sh
 qiime feature-classifier extract-reads \
     --i-sequences silva-138-99-seqs.qza \
@@ -41,7 +40,9 @@ qiime feature-classifier extract-reads \
     --o-reads silva-138-v4.qza
 ```
 
-For other users,
+For other users, with a newer version of QIIME2
+- We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
+
 ```sh
 qiime feature-classifier extract-reads \
     --i-sequences silva-138-99-seqs.qza \
