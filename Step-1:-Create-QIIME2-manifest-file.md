@@ -71,9 +71,8 @@ Output should look like this:
 ```
 
 Check contents of files, sampleID, R1_fixed, and R2_fixed using the `more` command:
-```sh
-more sampleID
-```
+`more sampleID`
+
 Output should look like this:
 BCB11H
 BCB11T
@@ -128,6 +127,11 @@ $PWD/BCB17TR_S186_L001_R2_001.fastq.gz
 $PWD/BCB9HR_S167_L001_R2_001.fastq.gz
 $PWD/BCB9TL_S169_L001_R2_001.fastq.gz
 ```
+Combine SampleID, R1_fixed, R2_fixed using the paste command:
+```sh
+paste -d "\t" SampleID R1_fixed R2_fixed >manifest
+```
+
 
 Edit the manifest file using `nano manifest` and add the following headers separated by the Tab key. Check for spelling/typo errors:
 ```
