@@ -146,7 +146,7 @@ qiime taxa barplot \
 #### Filtering the count table by taxonomy
 The command below keeps ASVs with phylum-level annotations and removes ASVs annotated as “archaea”, “chloroplast”, “eukaryota”, and “mitochondria” 
 
-For CIRCE users, with an older version of QIIME2,
+If you used `silva-132-99-515-806-nb-classifier.qza` to classify your sequences:
 ```
 qiime taxa filter-table \
   --i-table pe.dada2.qza \
@@ -155,7 +155,7 @@ qiime taxa filter-table \
   --o-filtered-table bacteriatable.qza
 ```
 
-For other users,
+If you used other classifiers to classify your sequences:
 ```
 qiime taxa filter-table \
   --i-table pe.dada2.qza \
