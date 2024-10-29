@@ -56,6 +56,14 @@ qiime feature-classifier classify-sklearn \
   --i-reads pe.repseqs.qza \
   --o-classification taxonomy.qza
 ```
+For CIRCE users:
+```sh
+qiime feature-classifier classify-sklearn \
+  --i-classifier silva-132-99-515-806-nb-classifier.qza \
+  --i-reads pe.repseqs.qza \
+  --o-classification taxonomy.qza
+```
+
 Get list of taxonomic names and confidence for each feature
 ```
 qiime metadata tabulate \
@@ -65,7 +73,7 @@ qiime metadata tabulate \
 View the taxonomic composition of each sample with interactive bar plots. 
 ```
 qiime taxa barplot \
-  --i-table table.qza \
+  --i-table pe2-dada2.qza \
   --i-taxonomy taxonomy.qza \
   --m-metadata-file sample-metadata.tsv \
   --o-visualization taxa-bar-plots.qzv
