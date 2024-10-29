@@ -104,16 +104,23 @@ qiime rescript evaluate-fit-classifier \
 ```
 #### Assign taxonomy to representative sequences
 
-Using a pre-trained or self-trained classifier, assigned taxonomy to your representative sequences:
+Using a pre-trained or self-trained classifier, assign taxonomy to your representative sequences:
 
-For CIRCE users, easiest way is to submit a job to the server with this command:
+For CIRCE users, 
 ```sh
 qiime feature-classifier classify-sklearn \
 --i-classifier silva-132-99-515-806-nb-classifier.qza \
 --i-reads pe.repseqs.qza \
 --o-classification taxonomy.qza 
 ```
-
+If this takes forever to run on CIRCE, use the BLAST instead of machine learning (sklearn) method. You will need to use the sequence and taxonomy files from SILVA instead of the pre-trained classifier:
+```sh
+wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
+wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
+qiime feature-classifier classify-consensus-blast --i-query pe.repseqs.qza \
+--i-reference-reads silva-138-99-seqs.qza --i-reference-taxonomy silva-138-99-tax.qza \
+--o-classification taxonomy.qza 
+```
 For other users,
 ```sh
 qiime feature-classifier classify-sklearn \
@@ -121,8 +128,6 @@ qiime feature-classifier classify-sklearn \
   --i-reads pe.repseqs.qza \
   --o-classification taxonomy.qza
 ```
-
-
 Get list of taxonomic names and confidence for each feature
 ```
 qiime metadata tabulate \
