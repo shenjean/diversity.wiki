@@ -73,7 +73,7 @@ qiime metadata tabulate \
 View the taxonomic composition of each sample with interactive bar plots. 
 ```
 qiime taxa barplot \
-  --i-table pe2-dada2.qza \
+  --i-table pe2.dada2.qza \
   --i-taxonomy taxonomy.qza \
   --m-metadata-file metadata.txt \
   --o-visualization taxa-bar-plots.qzv
