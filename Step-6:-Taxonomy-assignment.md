@@ -142,7 +142,7 @@ qiime taxa barplot \
 The command below keeps ASVs with phylum-level annotations and removes ASVs annotated as “archaea”, “chloroplast”, “eukaryota”, and “mitochondria” 
 
 For CIRCE users, with an older version of QIIME2,
-```sh
+```
 qiime taxa filter-table \
   --i-table pe.dada2.qza \
   --i-taxonomy taxonomy.qza \
@@ -151,7 +151,7 @@ qiime taxa filter-table \
 ```
 
 For other users,
-```sh
+```
 qiime taxa filter-table \
   --i-table pe.dada2.qza \
   --i-taxonomy taxonomy.qza \
@@ -159,6 +159,16 @@ qiime taxa filter-table \
   --p-exclude mitochondria,chloroplast,eukaryota,archaea \
   --o-filtered-table bacteriatable.qza
 ```
+
+Check the taxa bar plots again
+```
+qiime taxa barplot \
+  --i-table bateriatable.qza \
+  --i-taxonomy taxonomy.qza \
+  --m-metadata-file metadata.txt \
+  --o-visualization bacteria-taxa-bar-plots.qzv
+```
+
 ```sh
 qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bacteriatable.qzv
 ```
