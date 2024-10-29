@@ -110,7 +110,7 @@ For CIRCE users, easiest way is to submit a job to the server with this command:
 ```sh
 qiime feature-classifier classify-sklearn \
 --i-classifier silva-132-99-515-806-nb-classifier.qza \
---i-reads pe.repseqs.qza --p-n-jobs 1 \
+--i-reads pe.repseqs.qza 
 --o-classification taxonomy.qza
 ```
 
