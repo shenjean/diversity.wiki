@@ -88,9 +88,8 @@ BCB9HR
 BCB9TL
 ```sh
 
-```sh
-more R1_fixed
-```
+View the contents of `R1_fixed`
+`more R1_fixed`
 
 Output:
 ```sh
