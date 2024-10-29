@@ -30,15 +30,38 @@ wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
 - It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
 - The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
 
-For CIRCE users, with an older version of QIIME2
+This command will probably take several hours to run. For CIRCE users, with an older version of QIIME2, the best way is to submit and run a job on the server. First, make sure you are logged into CIRCE and make sure you are in the QIIME2 environment. Then, create the following text file with notepad on your own computer, and transfer it to the server. Alternatively, you can use the `nano` text editor while logged in to CIRCE. Please change the folder path `/home/j/jeanlim/BocaCiegaBay` below to your own folder path on CIRCE. You can name this file `qiime2.sh`.
+
 ```sh
+#!/bin/bash
+
+#SBATCH --time=48:00:00
+#SBATCH --job-name=qiime2_extract
+#SBATCH --output=qiime2_extract.log
+
+cd /home/j/jeanlim/BocaCiegaBay
+
 qiime feature-classifier extract-reads \
-    --i-sequences silva-138-99-seqs.qza \
-    --p-f-primer GTGCCAGCMGCCGCGGTAA \
-    --p-r-primer GGACTACHVGGGTWTCTAAT \
-    --p-n-jobs 1 \
-    --o-reads silva-138-v4.qza
+--i-sequences silva-138-99-seqs.qza \
+--p-f-primer GTGCCAGCMGCCGCGGTAA \
+--p-r-primer GGACTACHVGGGTWTCTAAT \
+--p-n-jobs 1 \
+--o-reads silva-138-v4.qza
 ```
+
+Once the file is created, submit the job to the server by typing `sbatch qiime2.sh` while logged in to CIRCE server. You can check the status of your queue by typing using the `squeue` command, for example `squeue -u jeanlim`. Change the username to your own username. An example `squeue` output is shown below:
+
+```
+(qiime2-2019.10) [jeanlim@itn2 ~]$ squeue -u jeanlim
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+          22526001     circe qiime2_e  jeanlim  R       6:04      1 svc-3024-9-32
+```
+
+- The first column shows the JOBID, which is useful for cancelling a job. To cancel a job, type `scancel` followed by the JOBID, for example `scancel 22526001`.
+
+- The fourth column (ST) shows the job status, where PD=pending and R=running.
+
+- When the job is completed, you will see the output file `silva-138-v4.qza` in your folder. If you don't see the output file but the job is no longer running, you can view the log file `qiime2_extract.log` to check for errors.
 
 For other users, with a newer version of QIIME2
 - We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
@@ -52,6 +75,7 @@ qiime feature-classifier extract-reads \
     --p-read-orientation 'forward' \
     --o-reads silva-138-v4.qza
 ```
+Moving forward, you can edit or create copies of the `qiime2.sh` to run any of the subsequent QIIME2 commands below. For each run, you will have to replace the old QIIME command each time with a new command. For example, you can replace the `qiime feature-classifier extract-reads` with the `qiime rescript dereplicate` command below. 
 
 #### Dereplicate extracted sequences
 
@@ -82,19 +106,22 @@ qiime rescript evaluate-fit-classifier \
 
 Using a pre-trained or self-trained classifier, assigned taxonomy to your representative sequences:
 
+For CIRCE users, easiest way is to submit a job to the server with this command:
+```sh
+qiime feature-classifier classify-sklearn \
+--i-classifier silva-132-99-515-806-nb-classifier.qza \
+--i-reads pe.repseqs.qza --p-n-jobs 1 \
+--o-classification taxonomy.qza
+```
+
+For other users,
 ```sh
 qiime feature-classifier classify-sklearn \
   --i-classifier 2022.10.backbone.v4.nb.sklearn-1.4.2.qza \
   --i-reads pe.repseqs.qza \
   --o-classification taxonomy.qza
 ```
-For CIRCE users:
-```sh
-qiime feature-classifier classify-sklearn \
-  --i-classifier silva-132-99-515-806-nb-classifier.qza \
-  --i-reads pe.repseqs.qza \
-  --o-classification taxonomy.qza
-```
+
 
 Get list of taxonomic names and confidence for each feature
 ```
