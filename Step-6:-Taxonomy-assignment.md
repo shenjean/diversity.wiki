@@ -141,6 +141,16 @@ qiime taxa barplot \
 #### Filtering the count table by taxonomy
 The command below keeps ASVs with phylum-level annotations and removes ASVs annotated as “archaea”, “chloroplast”, “eukaryota”, and “mitochondria” 
 
+For CIRCE users, with an older version of QIIME2,
+```sh
+qiime taxa filter-table \
+  --i-table pe.dada2.qza \
+  --i-taxonomy taxonomy.qza \
+  --p-exclude mitochondria,chloroplast,eukaryota,archaea \
+  --o-filtered-table bacteriatable.qza
+```
+
+For other users,
 ```sh
 qiime taxa filter-table \
   --i-table pe.dada2.qza \
