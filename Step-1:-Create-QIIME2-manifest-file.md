@@ -71,7 +71,9 @@ Output should look like this:
 ```
 
 Check contents of files, sampleID, R1_fixed, and R2_fixed using the `more` command:
-`more sampleID`
+```sh
+more sampleID
+```
 
 Output should look like this:
 ```
@@ -90,7 +92,9 @@ BCB9TL
 ```
 
 View the contents of `R1_fixed`
-`more R1_fixed`
+```sh
+more R1_fixed
+```
 
 Output:
 ```sh
