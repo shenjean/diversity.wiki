@@ -52,8 +52,8 @@ qiime rescript evaluate-fit-classifier \
 #### Assign taxonomy to representative sequences
 ```
 qiime feature-classifier classify-sklearn \
-  --i-classifier q2-v3v4classifier.qza \
-  --i-reads rep-seqs.qza \
+  --i-classifier 2022.10.backbone.v4.nb.sklearn-1.4.2.qza \
+  --i-reads pe.repseqs.qza \
   --o-classification taxonomy.qza
 ```
 Get list of taxonomic names and confidence for each feature
