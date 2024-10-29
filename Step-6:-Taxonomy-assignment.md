@@ -3,11 +3,28 @@ In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained N
 
 #### V4 515F/806R region
 
-There is a pre-trained classifier specifically for the V4 515F/806R region. This is available for download in the **Silva (16S/18S rRNA)** section of the [data resources](https://resources.qiime2.org) page. Download the sequences and taxonomy corresponding to the NR99 V4 515F/806R regions.
+There are pre-trained classifier(s) specifically for the V4 515F/806R region. This is available for download in the [data resources](https://resources.qiime2.org) page. Download the sequences and taxonomy corresponding to the 515F/806R regions. Make sure all files are downloaded to your working folder (e.g. BocaCiegaBay).
+
+- For CIRCE users, download the old classifier trained from Silva 132 99% OTUs from 515F/806R region of sequences from https://docs.qiime2.org/2019.10/data-resources/
+
+```sh
+wget https://data.qiime2.org/2019.10/common/silva-132-99-515-806-nb-classifier.qza
+```
+
+- For other users, download the classifier: Greengenes2 2022.10 from 515F/806R region of sequences
+
+```sh
+wget https://data.qiime2.org/classifiers/sklearn-1.4.2/greengenes2/2022.10.backbone.v4.nb.sklearn-1.4.2.qza
+```
 
 #### Extracting other 16S rRNA gene regions
 
-For other regions (e.g. V3-V4), download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://resources.qiime2.org) page. 
+For other regions (e.g. V3-V4) or to train your own classifier, download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2024.5/data-resources/) page. 
+
+```sh
+wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
+wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
+```
 
 - Now, we're going to extract our target regions (e.g. V3-V4) using the primer sequences used for library construction and the amplicon length. 
 - It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
@@ -17,20 +34,20 @@ For other regions (e.g. V3-V4), download the NR99 full-length sequences (silva-1
 ```sh
 qiime feature-classifier extract-reads \
     --i-sequences silva-138-99-seqs.qza \
-    --p-f-primer CCTACGGGNGGCWGCAG \
-    --p-r-primer GACTACHVGGGTATCTAATCC \
+    --p-f-primer GTGCCAGCMGCCGCGGTAA \
+    --p-r-primer GGACTACHVGGGTWTCTAAT \
     --p-n-jobs 8 \
     --p-read-orientation 'forward' \
-    --o-reads silva-138-v3v4.qza
+    --o-reads silva-138-v4.qza
 ```
 
 #### Dereplicate extracted sequences
 
 ```sh
 qiime rescript dereplicate \
-    --i-sequences silva-138-v3v4.qza --i-taxa silva-138-99-tax.qza --p-mode 'uniq' \
-    --o-dereplicated-sequences silva-138-v3v4-uniq.qza \
-    --o-dereplicated-taxa  silva-138-tax-v3v4-uniq.qza
+    --i-sequences silva-138-v4.qza --i-taxa silva-138-99-tax.qza --p-mode 'uniq' \
+    --o-dereplicated-sequences silva-138-v4-uniq.qza \
+    --o-dereplicated-taxa  silva-138-tax-v4-uniq.qza
 ```
 #### Training the classifier
 
@@ -38,19 +55,22 @@ Now, let's train the classifier based on the region of interest. This is the bas
 
 ```sh
 qiime feature-classifier fit-classifier-naive-bayes \
---i-reference-reads silva-138-v3v4-uniq.qza --i-reference-taxonomy silva-138-tax-v3v4-uniq.qza \
---o-classifier q2-v3v4classifier.qza
+--i-reference-reads silva-138-v4-uniq.qza --i-reference-taxonomy silva-138-tax-v4-uniq.qza \
+--o-classifier q2-v4classifier.qza
 ```
 The rescript ``evaluate-fit-classifier`` command can be used as a substitute for QIIME2's ``fit-classifier-naive-bayes`` command, with the added functionality of evaluating the accuracy of the classifier. However, this takes a **LONG** time to run (>35 hours and still running with 128gb RAM and 12 processors).
 ```
 qiime rescript evaluate-fit-classifier \
-    --i-sequences silva-138-v3v4-uniq.qza --i-taxonomy silva-138-tax-v3v4-uniq.qza  \
-    --o-classifier rescript-v3v4-classifier.qza \
-    --o-observed-taxonomy rescript-v3v4-predicted-taxonomy.qza \
-    --o-evaluation rescript-v3v4-classifier-evaluation.qzv 
+    --i-sequences silva-138-v4-uniq.qza --i-taxonomy silva-138-tax-v4-uniq.qza  \
+    --o-classifier rescript-v4-classifier.qza \
+    --o-observed-taxonomy rescript-v4-predicted-taxonomy.qza \
+    --o-evaluation rescript-v4-classifier-evaluation.qzv 
 ```
 #### Assign taxonomy to representative sequences
-```
+
+Using a pre-trained or self-trained classifier, assigned taxonomy to your representative sequences:
+
+```sh
 qiime feature-classifier classify-sklearn \
   --i-classifier 2022.10.backbone.v4.nb.sklearn-1.4.2.qza \
   --i-reads pe.repseqs.qza \
@@ -97,5 +117,5 @@ qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bact
 
 This example command collapses ASVs to the genus level
 ```sh
-qiime taxa collapse --i-table table.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
+qiime taxa collapse --i-table bacteriatable.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
 ```
