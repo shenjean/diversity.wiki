@@ -86,7 +86,7 @@ BCB17TL
 BCB17TR
 BCB9HR
 BCB9TL
-```sh
+```
 
 View the contents of `R1_fixed`
 `more R1_fixed`
