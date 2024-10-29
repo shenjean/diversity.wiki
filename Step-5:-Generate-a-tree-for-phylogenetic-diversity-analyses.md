@@ -2,7 +2,7 @@
 
 ```
 qiime phylogeny align-to-tree-mafft-fasttree --i-sequences pe.repseqs.qza --o-alignment pe.aligned.qza \
---o-masked-alignment pe.masked.qza --o-tree pe.unrooted-tree.qza --o-rooted-tree pe.rooted-tree.qza
+--o-masked-alignment pe.masked.qza --o-tree unrooted-tree.qza --o-rooted-tree rooted-tree.qza
 ```
 
 ## Phylogenetic placement with SEPP
