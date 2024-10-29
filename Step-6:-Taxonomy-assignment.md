@@ -178,3 +178,7 @@ This example command collapses ASVs to the genus level
 ```sh
 qiime taxa collapse --i-table bacteriatable.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
 ```
+Summarize ASV abundance of genus table
+```sh
+qiime feature-table summarize --i-table genustable.qza --o-visualization genustable.qzv
+```
