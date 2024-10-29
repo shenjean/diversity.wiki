@@ -163,7 +163,7 @@ qiime taxa filter-table \
 Check the taxa bar plots again
 ```
 qiime taxa barplot \
-  --i-table bateriatable.qza \
+  --i-table bacteriatable.qza \
   --i-taxonomy taxonomy.qza \
   --m-metadata-file metadata.txt \
   --o-visualization bacteria-taxa-bar-plots.qzv
