@@ -19,14 +19,14 @@ wget https://data.qiime2.org/classifiers/sklearn-1.4.2/greengenes2/2022.10.backb
 
 #### Extracting other 16S rRNA gene regions
 
-For other regions (e.g. V3-V4) or to train your own classifier, download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2024.5/data-resources/) page. 
+For other regions or to train your own classifier, download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2024.5/data-resources/) page. 
 
 ```sh
 wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
 wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
 ```
 
-- Now, we're going to extract our target regions (e.g. V3-V4) using the primer sequences used for library construction and the amplicon length. 
+- Now, we're going to extract our target regions using the primer sequences used for library construction and the amplicon length. 
 - It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
 - The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
 - We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
