@@ -160,7 +160,7 @@ qiime taxa filter-table \
   --o-filtered-table bacteriatable.qza
 ```
 
-Check the taxa bar plots again
+Check the taxonomy bar plots again
 ```
 qiime taxa barplot \
   --i-table bacteriatable.qza \
