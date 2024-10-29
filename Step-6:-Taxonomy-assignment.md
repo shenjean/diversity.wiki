@@ -168,7 +168,7 @@ qiime taxa barplot \
   --m-metadata-file metadata.txt \
   --o-visualization bacteria-taxa-bar-plots.qzv
 ```
-
+Summarize ASV abundance of bacteria table
 ```sh
 qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bacteriatable.qzv
 ```
