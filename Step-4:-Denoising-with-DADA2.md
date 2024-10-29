@@ -107,7 +107,7 @@ biom convert -i pe_dada2_export/feature-table.biom -o pe_dada2_export/otu_table.
 If you want to download your ASV sequences in FASTA format, you can similarly use the export command. The command below will create a new folder **repseqs_export** and save the fasta file in the new folder.
 
 ```
-qiime tools export --input-path $DIR/repseqs.qza --output-path $DIR/repseqs_export
+qiime tools export --input-path pe.repseqs.qzv --output-path repseqs_export
 ```
 
 
@@ -116,12 +116,12 @@ qiime tools export --input-path $DIR/repseqs.qza --output-path $DIR/repseqs_expo
 Depending on your dataset, you may want to filter out low-frequency features using **total-frequency based filtering**:
 
 ```
-qiime feature-table filter-features --i-table $DIR/table.qza --p-min-frequency 10 --o-filtered-table $DIR/feature-frequency-filtered-table.qza
+qiime feature-table filter-features --i-table pe.dada2.qza --p-min-frequency 10 --o-filtered-table feature-frequency-filtered-table.qza
 ```
 You may also want to filter out features that only show up in <x number of samples with **contingency-based filtering**:
 
 ```
-qiime feature-table filter-features --i-table $DIR/feature-frequency-filtered-table.qza --p-min-samples 2 --o-filtered-table $DIR/sample-contingency-filtered-table.qza
+qiime feature-table filter-features --i-table feature-frequency-filtered-table.qza --p-min-samples 2 --o-filtered-table sample-contingency-filtered-table.qza
 ```
 You can also perform other types of filtering. Here is the tutorial: https://docs.qiime2.org/2024.5/tutorials/filtering/
 
