@@ -31,6 +31,17 @@ wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
 - The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
 - We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
 
+For CIRCE users,
+```sh
+qiime feature-classifier extract-reads \
+    --i-sequences silva-138-99-seqs.qza \
+    --p-f-primer GTGCCAGCMGCCGCGGTAA \
+    --p-r-primer GGACTACHVGGGTWTCTAAT \
+    --p-n-jobs 8 \
+    --o-reads silva-138-v4.qza
+```
+
+For other users,
 ```sh
 qiime feature-classifier extract-reads \
     --i-sequences silva-138-99-seqs.qza \
