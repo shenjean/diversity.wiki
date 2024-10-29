@@ -34,8 +34,9 @@ See documentation here: https://docs.qiime2.org/2024.5/plugins/available/diversi
 In this command, we will just do the bare minimum:
 ```
 qiime diversity alpha-rarefaction --i-table pe.dada2.qza --p-max-depth 3885 --o-visualization rarefaction.3885.qzv
+qiime diversity alpha-rarefaction --i-table pe.dada2.qza --p-max-depth 10000 --o-visualization rarefaction.10000.qzv
 ```
-Again, you can visualize the **rarefaction.qzv** with [Qiime2View](https://view.qiime2.org/). Here is an [example](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2019.7%2Fdata%2Ftutorials%2Fmoving-pictures%2Falpha-rarefaction.qzv) of a rarefaction.qzv file. The rarefaction curves increase rapidly then plateau as the sequencing depth increases (meaning abundant species have been sampled and only rare species remain to be sampled), so you want to choose your sampling depth at points where the curves level off and not at points where the curves are still increasing.
+Again, you can visualize the **rarefaction.qzv** with [Qiime2View](https://view.qiime2.org/). The rarefaction curves increase rapidly then plateau as the sequencing depth increases (meaning abundant species have been sampled and only rare species remain to be sampled), so you want to choose your sampling depth at points where the curves level off and not at points where the curves are still increasing.
 
 You can also perform [beta diversity rarefaction](https://docs.qiime2.org/2024.5/plugins/available/diversity/beta-rarefaction/).
 
