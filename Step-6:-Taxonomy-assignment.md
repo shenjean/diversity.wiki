@@ -152,6 +152,7 @@ If you used `silva-132-99-515-806-nb-classifier.qza` to classify your sequences:
 qiime taxa filter-table \
   --i-table pe.dada2.qza \
   --i-taxonomy taxonomy.qza \
+  --p-include D_1__ \
   --p-exclude mitochondria,chloroplast,eukaryota,archaea \
   --o-filtered-table bacteriatable.qza
 ```
