@@ -4,10 +4,10 @@
 - These commands perform an overall (all groups) and pairwise Kruskal-Wallis test between metadata categories and the specified alpha diversity metric
 
 ```
-qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/shannon_vector.qza  --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/shannon-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/observed_features_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/observedfeatures-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/faith_pd_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/faith_pd-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity PEO2193/evenness_vector.qza --m-metadata-file peo.metadata.tsv --o-visualization PEO2193/evenness-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/shannon_vector.qza  --m-metadata-file metadata.txt --o-visualization core-diversity-10000/shannon-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/observed_features_vector.qza --m-metadata-file metadata.txt --o-visualization core-diversity-10000/observedfeatures-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/faith_pd_vector.qza --m-metadata-file metadata.txt --o-visualization core-diversity-10000/faith_pd-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/evenness_vector.qza --m-metadata-file metadata.txt --o-visualization core-diversity-10000/evenness-group-significance.qzv
 ```
 - Output files can be exported using the **export** function or visualized in [qiime2view](https://view.qiime2.org/). 
 - Example visualization [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Ffaith-pd-group-significance.qzv).
@@ -24,10 +24,10 @@ https://docs.qiime2.org/2020.6/plugins/available/diversity/alpha-correlation/
 - The **--p-pairwise** option tells the command to also perform pairwise comparisons between samples.
 
 ```
-qiime diversity beta-group-significance --i-distance-matrix weighted_unifrac_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-column time --o-visualization PEO2193/weighted-unifrac-time-significance.qzv --p-pairwise
-qiime diversity beta-group-significance --i-distance-matrix unweighted_unifrac_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-column time --o-visualization PEO2193/unweighted-unifrac-time-significance.qzv --p-pairwise
-qiime diversity beta-group-significance --i-distance-matrix bray_curtis_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-column time --o-visualization PEO2193/bray-time-significance.qzv --p-pairwise
-qiime diversity beta-group-significance --i-distance-matrix jaccard_distance_matrix.qza --m-metadata-file peo.metadata.tsv --m-metadata-column time --o-visualization PEO2193/jaccard-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix weighted_unifrac_distance_matrix.qza --m-metadata-file core-diversity-10000 --m-metadata-column time --o-visualization weighted-unifrac-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix unweighted_unifrac_distance_matrix.qza --m-metadata-file core-diversity-10000 --m-metadata-column time --o-visualization unweighted-unifrac-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix bray_curtis_distance_matrix.qza --m-metadata-file core-diversity-10000--m-metadata-column time --o-visualization bray-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix jaccard_distance_matrix.qza --m-metadata-file core-diversity-10000 --m-metadata-column time --o-visualization jaccard-time-significance.qzv --p-pairwise
 ```
 - Output files can be exported using the **export** function or visualized in [qiime2view](https://view.qiime2.org/). 
 - Example visualization [here](https://view.qiime2.org/?src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted-unifrac-body-site-significance.qzv).
