@@ -175,6 +175,12 @@ qiime taxa barplot \
   --m-metadata-file metadata.txt \
   --o-visualization bacteria-taxa-bar-plots.qzv
 ```
+
+Export taxonomy file
+```sh
+qiime tools export --input-path taxonomy.qza --output-path taxonomy_export
+```
+
 Summarize ASV abundance of bacteria table
 ```sh
 qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bacteriatable.qzv
