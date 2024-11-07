@@ -46,7 +46,12 @@ QIIME2 automates the calculations of multiple alpha and beta diversity indices w
 
 These commands  generate **qzv** files, each corresponding to a diversity metric, that you can visualize with [Qiime2View](https://view.qiime2.org/). From the visualizations, you can get an **idea** but **NOT statistical evidence** of how your samples are clustered/grouped with your metadata. You need to test for statistical associations between metadata categories and diversity data (see next step).
 
-
+If you have a tree:
 ```
-qiime diversity core-metrics-phylogenetic --i-phylogeny rooted-tree.qza --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --output-dir core-diversity-10000
+qiime diversity core-metrics-phylogenetic --i-phylogeny rooted-tree.qza --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --output-dir core-diversity-phylogenetic-10000
+```
+
+If you don't have a tree:
+```
+qiime diversity core-metrics --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --output-dir core-diversity-10000
 ```
