@@ -54,6 +54,9 @@ qiime composition ancom \
   --o-visualization ancom-species.qzv
 ```
 
+### New method: ANCOM-BC
+https://docs.qiime2.org/2024.10/plugins/available/composition/ancombc/
+
 ## Analyses with external non-QIIME2 software packages
 
 ### Converting counts to relative frequencies
