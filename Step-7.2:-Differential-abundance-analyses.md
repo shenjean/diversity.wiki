@@ -1,25 +1,38 @@
 ## Filtering data
 
-https://docs.qiime2.org/2024.5/tutorials/filtering/
+https://docs.qiime2.org/2024.10/tutorials/filtering/
 
 ### Identifier-based filtering
+Make a tab-separated tsv file (e.g. `samples-to-keep.tsv`) containing a list of sample IDs that you ant to keep with the header `SampleID`. Make sure Sample IDs match with IDs in metadata file.
+
+For example,
+```
+SampleID
+BCB9TL
+BCB11H
+BCB11T
+BCB16SL
+BCB16TL
+BCB16HL
+BCB17SL
+BCB17TL
+BCB17HL
+```
 ```sh
-echo SampleID > samples-to-keep.tsv
-echo L1S8 >> samples-to-keep.tsv
-echo L1S105 >> samples-to-keep.tsv
 qiime feature-table filter-samples \
-  --i-table table.qza \
-  --m-metadata-file samples-to-keep.tsv \
+  --i-table bacteriatable.qza \
+  --m-metadata-file metadata.txt \
   --o-filtered-table id-filtered-table.qza
 ```
 ### Metadata-based filtering
+Or you can filter by metadata column values:
 
 ```sh
 qiime feature-table filter-samples \
-  --i-table table.qza \
-  --m-metadata-file sample-metadata.tsv \
-  --p-where "[subject]='subject-1' AND [body-site]='gut'" \
-  --o-filtered-table subject-1-gut-filtered-table.qza
+  --i-table bacteriatable.qza \
+  --m-metadata-file metadata.txt \
+  --p-where "[Species]='Halodule wrightii' AND [Tissue]='Leaf'" \
+  --o-filtered-table metadata-filtered-table.qza
 ```
 
 ## ANCOM
@@ -28,17 +41,17 @@ This [paper](https://www.nature.com/articles/s41467-022-28034-z) provides a comp
 
 This example command collapses ASVs to the genus level
 ```sh
-qiime taxa collapse --i-table table.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
+qiime taxa collapse --i-table bacteriatable.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
 ```
 
 ```sh
-qiime composition add-pseudocount --i-table gut-table.qza --o-composition-table comp-gut-table.qza
+qiime composition add-pseudocount --i-table genustable.qza --o-composition-table comp-genus-table.qza
 
 qiime composition ancom \
-  --i-table comp-gut-table.qza \
-  --m-metadata-file sample-metadata.tsv \
-  --m-metadata-column subject \
-  --o-visualization ancom-subject.qzv
+  --i-table comp-genus-table.qza \
+  --m-metadata-file metadata.txt \
+  --m-metadata-column Species \
+  --o-visualization ancom-species.qzv
 ```
 
 ## Analyses with external non-QIIME2 software packages
@@ -47,7 +60,7 @@ qiime composition ancom \
 This is useful for downstream applications like [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin)
 
 ```sh
-qiime feature-table relative-frequency --i-table feature-table.qza --o-relative-frequency-table feature-relabund.qza
+qiime feature-table relative-frequency --i-table bacteriatable.qza --o-relative-frequency-table bacteria.relabund.qza
 ```
 
 ### Exporting count tables 
@@ -55,8 +68,8 @@ qiime feature-table relative-frequency --i-table feature-table.qza --o-relative-
 Export count table to BIOM format, then convert BIOM format to TSV
 
 ```
-qiime tools export --input-path div1003/rarefied_table.qza --output-path div1003tax
-biom convert -i div1003tax/feature-table.biom -o OTU.1003.tsv --to-tsv
+qiime tools export --input-path bacteria.relabund.qza --output-path bacteria-relabund-export
+biom convert -i bacteria-relabund-export/feature-table.biom -o maaslin-relabund.tsv --to-tsv
 ```
 
 ### MaAsLin2
