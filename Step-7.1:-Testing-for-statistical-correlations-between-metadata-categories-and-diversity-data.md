@@ -10,12 +10,12 @@ qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-1000
 qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/evenness_vector.qza --m-metadata-file metadata.txt --o-visualization core-diversity-10000/evenness-group-significance.qzv
 ```
 - Output files can be exported using the **export** function or visualized in [qiime2view](https://view.qiime2.org/). 
-- Example visualization [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Ffaith-pd-group-significance.qzv).
+- Example visualization [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2024.10%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Ffaith-pd-group-significance.qzv).
 
 #### Alpha diversity - Continuous (numerical) metadata category
 
 The **qiime diversity alpha-correlation** command can be used: 
-https://docs.qiime2.org/2020.6/plugins/available/diversity/alpha-correlation/
+https://docs.qiime2.org/2024.10/plugins/available/diversity/alpha-correlation/
 
 #### Beta diversity - Discrete (categorical) data 
 
