@@ -17,6 +17,11 @@ qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-1000
 The **qiime diversity alpha-correlation** command can be used: 
 https://docs.qiime2.org/2024.10/plugins/available/diversity/alpha-correlation/
 
+```
+qiime diversity alpha-correlation --i-alpha-diversity core-diversity-10000/shannon_vector.qza --m-metadata-file metadata.txt --p-method spearman --o-visualization core-diversity-10000/shannon_correlation.qzv
+
+```
+
 #### Beta diversity - Discrete (categorical) data 
 
 - We can also test for associations between discrete (categorical) data and a pre-calculated beta diversity metric using the **qiime diversity beta-group-significance** command. 
