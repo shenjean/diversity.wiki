@@ -24,10 +24,10 @@ https://docs.qiime2.org/2024.10/plugins/available/diversity/alpha-correlation/
 - The **--p-pairwise** option tells the command to also perform pairwise comparisons between samples.
 
 ```
-qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/weighted_unifrac_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column time --o-visualization core-diversity-10000/weighted-unifrac-time-significance.qzv --p-pairwise
-qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/unweighted_unifrac_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column time --o-visualization core-diversity-10000/unweighted-unifrac-time-significance.qzv --p-pairwise
-qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/bray_curtis_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column time --o-visualization core-diversity-10000/bray-time-significance.qzv --p-pairwise
-qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/jaccard_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column time --o-visualization core-diversity-10000/jaccard-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/weighted_unifrac_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column Tissue --o-visualization core-diversity-10000/weighted-unifrac-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/unweighted_unifrac_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column Tissue --o-visualization core-diversity-10000/unweighted-unifrac-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/bray_curtis_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column Tissue --o-visualization core-diversity-10000/bray-time-significance.qzv --p-pairwise
+qiime diversity beta-group-significance --i-distance-matrix core-diversity-10000/jaccard_distance_matrix.qza --m-metadata-file metadata.txt --m-metadata-column Tissue --o-visualization core-diversity-10000/jaccard-time-significance.qzv --p-pairwise
 ```
 - Output files can be exported using the **export** function or visualized in [qiime2view](https://view.qiime2.org/). 
 - Example visualization [here](https://view.qiime2.org/?src=https%3A%2F%2Fdocs.qiime2.org%2F2024.10%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted-unifrac-body-site-significance.qzv).
