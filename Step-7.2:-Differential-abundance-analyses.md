@@ -21,7 +21,7 @@ BCB17HL
 ```sh
 qiime feature-table filter-samples \
   --i-table bacteriatable.qza \
-  --m-metadata-file metadata.txt \
+  --m-metadata-file samples-to-keep.tsv \
   --o-filtered-table id-filtered-table.qza
 ```
 ### Metadata-based filtering
