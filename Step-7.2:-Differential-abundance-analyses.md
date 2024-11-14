@@ -52,6 +52,12 @@ qiime composition ancom \
   --m-metadata-file metadata.txt \
   --m-metadata-column Species \
   --o-visualization ancom-species.qzv
+
+qiime composition ancom \
+  --i-table comp-genus-table.qza \
+  --m-metadata-file metadata.txt \
+  --m-metadata-column Tissue \
+  --o-visualization ancom-tissue.qzv
 ```
 
 ### New method: ANCOM-BC
