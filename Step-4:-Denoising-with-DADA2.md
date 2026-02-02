@@ -83,7 +83,7 @@ In the command line, run the following command:
 qiime dada2 denoise-paired --i-demultiplexed-seqs pe.qza --p-n-threads 8 \
 --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-r 232 --p-trunc-len-f 0 \
 --o-table pe.dada2.qza --o-representative-sequences pe.repseqs.qza \
---o-denoising-stats pe.dada2-stats.qza 
+--o-denoising-stats pe.dada2-stats.qza --o-base-transition-stats pe.base-transition-stats.qza
 ```
 
 Once done, two new **qza** files will be generated. xx.**repseqs.qza** contains sequences of representative sequences identified by DADA2 and xx.**dada2.qza** is a feature table containing counts of each representative sequence in each sample. You can generate interactive graphic summaries of your qza files:
