@@ -12,6 +12,7 @@ wget https://github.com/pr2database/pr2database/releases/download/v5.1.1/pr2_ver
 gunzip pr2_version_5.1.1_SSU_mothur.tax.gz
 gunzip pr2_version_5.1.1_SSU_mothur.fasta.gz
 ```
+- Add header line to taxonomy file: ['**Feature ID**', '**Taxon**'] must be the first two header values.
 
 - Import unzipped files to QIIME2
 ```sh
@@ -19,7 +20,9 @@ qiime tools import --type 'FeatureData[Sequence]' --input-path pr2_version_5.1.1
 qiime tools import --type 'FeatureData[Taxonomy]' --input-path pr2_version_5.1.1_SSU_mothur.tax --output-path PR2-tax.qza
 ```
 
-#### V4 515F/806R region
+- Extract primer region
+
+## 16S rRNA gene: V4 515F/806R region
 
 There are pre-trained classifier(s) specifically for the V4 515F/806R region. This is available for download in the [data resources](https://resources.qiime2.org) page. Download the sequences and taxonomy corresponding to the 515F/806R regions. Make sure all files are downloaded to your working folder (e.g. BocaCiegaBay).
 
