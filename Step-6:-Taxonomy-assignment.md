@@ -1,6 +1,24 @@
 
 In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://resources.qiime2.org
 
+## 18S rRNA gene: PR2 database
+The PR2 database seems to yield better taxonomic assignment (more classified taxa) based on the 18S rRNA gene. 
+
+- The reference database can be downloaded from: https://github.com/pr2database/pr2database/releases
+
+```sh
+wget https://github.com/pr2database/pr2database/releases/download/v5.1.1/pr2_version_5.1.1_SSU_mothur.tax.gz
+wget https://github.com/pr2database/pr2database/releases/download/v5.1.1/pr2_version_5.1.1_SSU_mothur.fasta.gz
+gunzip pr2_version_5.1.1_SSU_mothur.tax.gz
+gunzip pr2_version_5.1.1_SSU_mothur.fasta.gz
+```
+
+- Import unzipped files to QIIME2
+```sh
+qiime tools import --type 'FeatureData[Sequence]' --input-path pr2_version_5.1.1_SSU_mothur.fasta --output-path PR2-seqs.qza
+qiime tools import --type 'FeatureData[Taxonomy]' --input-path pr2_version_5.1.1_SSU_mothur.tax --output-path PR2-tax.qza
+```
+
 #### V4 515F/806R region
 
 There are pre-trained classifier(s) specifically for the V4 515F/806R region. This is available for download in the [data resources](https://resources.qiime2.org) page. Download the sequences and taxonomy corresponding to the 515F/806R regions. Make sure all files are downloaded to your working folder (e.g. BocaCiegaBay).
