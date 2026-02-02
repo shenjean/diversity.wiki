@@ -19,8 +19,23 @@ gunzip pr2_version_5.1.1_SSU_mothur.fasta.gz
 qiime tools import --type 'FeatureData[Sequence]' --input-path pr2_version_5.1.1_SSU_mothur.fasta --output-path PR2-seqs.qza
 qiime tools import --type 'FeatureData[Taxonomy]' --input-path pr2_version_5.1.1_SSU_mothur.tax --output-path PR2-tax.qza
 ```
-
 - Extract primer region
+18S rRNA gene V4 primer sequences TAReuk454FWD1 and TAReuk454REV3.1 are from https://doi.org/10.3389/fmicb.2018.01998
+
+```sh
+qiime feature-classifier extract-reads --i-sequences PR2-seqs.qza \
+--p-f-primer CCAGCASCYGCGGTAATTCC --p-r-primer ACTTTCGTTCTTGATYR \
+--p-n-jobs 8 --o-reads PR2-v4-seqs.qza
+```
+
+- Dereplicate
+
+```sh
+qiime rescript dereplicate \
+    --i-sequences PR2-v4-seqs.qza --i-taxa PR2-tax.qza --p-mode 'uniq' \
+    --o-dereplicated-sequences PR2-seqs-v4-uniq.qza \
+    --o-dereplicated-taxa PR2-tax-v4-uniq.qza
+```
 
 ## 16S rRNA gene: V4 515F/806R region
 
