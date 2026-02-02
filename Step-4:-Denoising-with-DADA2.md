@@ -93,8 +93,7 @@ qiime feature-table tabulate-seqs --i-data pe.repseqs.qza --o-visualization pe.r
 ```
 
 ```
-qiime feature-table summarize --i-table pe.dada2.qza --o-visualization pe.dada2.qzv \
---m-sample-metadata-file metadata.txt
+qiime feature-table summarize --i-table pe.dada2.qza --o-feature-frequencies pe.feature-frequencies.qza --o-sample-frequencies pe.sample-frequencies.qza --o-summary pe.dada2.summary.qzv
 ```
 From the feature-table summary, you can get the number of features (or Amplicon Sequence Variants - ASVs) per sample by clicking on the **Interactive Sample Detail** tab. It is especially important to visualize the feature table (**pe.dada2.qzv**) to get an overview of the number of ASVs found in each sample. This information shows you which samples have sufficient sequences for downstream analysis, and also the number of ASVs to use for subsampling, where you select the sampling depth for downstream alpha and beta diversity analyses.
 
