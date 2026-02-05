@@ -1,7 +1,7 @@
 
 In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://resources.qiime2.org
 
-## 18S rRNA gene: PR2 database
+## Ia. Classifier for 18S rRNA gene rom PR2 database
 The PR2 database seems to yield better taxonomic assignment (more classified taxa) based on the 18S rRNA gene. 
 
 - The reference database can be downloaded from: https://github.com/pr2database/pr2database/releases
@@ -37,7 +37,7 @@ qiime rescript dereplicate \
     --o-dereplicated-taxa PR2-tax-v4-uniq.qza
 ```
 
-## 16S rRNA gene: V4 515F/806R region
+## Ib. Classifier for 16S rRNA gene: V4 515F/806R region from SILVA database
 
 There are pre-trained classifier(s) specifically for the V4 515F/806R region. This is available for download in the [data resources](https://resources.qiime2.org) page. Download the sequences and taxonomy corresponding to the 515F/806R regions. Make sure all files are downloaded to your working folder (e.g. BocaCiegaBay).
 
@@ -53,7 +53,7 @@ wget https://data.qiime2.org/2019.10/common/silva-132-99-515-806-nb-classifier.q
 wget https://data.qiime2.org/classifiers/sklearn-1.4.2/greengenes2/2022.10.backbone.v4.nb.sklearn-1.4.2.qza
 ```
 
-#### Extracting other 16S rRNA gene regions
+## Ic. Train your own classifiers for other 16S rRNA gene regions
 
 For other regions or to train your own classifier, download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2024.5/data-resources/) page. 
 
@@ -113,7 +113,7 @@ qiime feature-classifier extract-reads \
 ```
 Moving forward, you can edit or create copies of the `qiime2.sh` to run any of the subsequent QIIME2 commands below. For each run, you will have to replace the old QIIME command each time with a new command. For example, you can replace the `qiime feature-classifier extract-reads` with the `qiime rescript dereplicate` command below. 
 
-#### Dereplicate extracted sequences
+### Dereplicate extracted sequences
 
 ```sh
 qiime rescript dereplicate \
@@ -121,7 +121,7 @@ qiime rescript dereplicate \
     --o-dereplicated-sequences silva-138-v4-uniq.qza \
     --o-dereplicated-taxa  silva-138-tax-v4-uniq.qza
 ```
-#### Training the classifier
+### Training the classifier
 
 Now, let's train the classifier based on the region of interest. This is the basic QIIME2 command:
 
@@ -138,7 +138,7 @@ qiime rescript evaluate-fit-classifier \
     --o-observed-taxonomy rescript-v4-predicted-taxonomy.qza \
     --o-evaluation rescript-v4-classifier-evaluation.qzv 
 ```
-#### Assign taxonomy to representative sequences
+## II. Assign taxonomy to representative sequences
 
 Using a pre-trained or self-trained classifier, assign taxonomy to your representative sequences. This should take 15-30 mins to run. Be patient.
 
@@ -155,7 +155,7 @@ For other users,
 qiime feature-classifier classify-sklearn \
   --i-classifier 2022.10.backbone.v4.nb.sklearn-1.4.2.qza \
   --i-reads pe.repseqs.qza \
-  --o-classification taxonomy.qza
+  --o-classification taxonomy.sklearn.qza
 ```
 >Another alternative is to perform taxonomic classification using BLAST:
 ```sh
@@ -163,24 +163,54 @@ wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
 wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
 qiime feature-classifier classify-consensus-blast --i-query pe.repseqs.qza \
 --i-reference-reads silva-138-99-seqs.qza --i-reference-taxonomy silva-138-99-tax.qza \
---o-classification taxonomy.qza 
+--o-classification taxonomy.blast.qza 
 ```
+
+## III. Visualize taxonomy data
 Get list of taxonomic names and confidence for each feature
 ```
 qiime metadata tabulate \
-  --m-input-file taxonomy.qza \
-  --o-visualization taxonomy.qzv
+  --m-input-file taxonomy.sklearn.qza \
+  --o-visualization taxonomy.sklearn.qzv
 ```
 View the taxonomic composition of each sample with interactive bar plots. 
 ```
 qiime taxa barplot \
   --i-table pe.dada2.qza \
-  --i-taxonomy taxonomy.qza \
+  --i-taxonomy taxonomy.sklearn.qza \
   --m-metadata-file metadata.txt \
   --o-visualization taxa-bar-plots.qzv
 ```
 
-#### Filtering the count table by taxonomy
+## IV. Merge taxonomies predicted by different methods
+>[How to merge feature taxonomies](https://docs.qiime2.org/2024.10/plugins/available/rescript/merge-taxa/)
+> - `len` will select the taxonomy with the most elements (e.g., species level will beat genus level)
+> - `lca` will find the least common ancestor and report this consensus taxonomy
+> - `score` will select the taxonomy with the highest score (e.g., confidence or consensus score). Note that "score" assumes that this score is always contained as the second column in a feature taxonomy dataframe
+> - `majority` finds the LCA consensus while giving preference to majority labels. 
+> - `super` finds the LCA consensus while giving preference to majority labels and collapsing substrings into superstrings.
+For example, when a more specific taxonomy does not contradict a less specific taxonomy, the more specific is chosen. That is, "g__Faecalibacterium; s__prausnitzii", will be preferred over "g__Faecalibacterium; s__" 
+```
+qiime rescript merge-taxa \
+--i-data taxonomy.blast.qza taxonomy.sklearn.qza \
+--p-mode super --o-merged-data taxonomy.merged.qza
+```
+
+Get list of taxonomic names and confidence for each feature
+```
+qiime metadata tabulate \
+  --m-input-file taxonomy.merged.qza \
+  --o-visualization taxonomy.merged.qzv
+```
+View the taxonomic composition of each sample with interactive bar plots. 
+```
+qiime taxa barplot \
+  --i-table pe.dada2.qza \
+  --i-taxonomy taxonomy.merged.qza \
+  --m-metadata-file metadata.txt \
+  --o-visualization taxa-merged-bar-plots.qzv
+```
+## V. Filtering the count table by taxonomy
 The command below keeps ASVs with phylum-level annotations and removes ASVs annotated as “archaea”, “chloroplast”, “eukaryota”, and “mitochondria” 
 
 If you used `silva-132-99-515-806-nb-classifier.qza` to classify your sequences:
@@ -212,16 +242,11 @@ qiime taxa barplot \
   --o-visualization bacteria-taxa-bar-plots.qzv
 ```
 
-Export taxonomy file
-```sh
-qiime tools export --input-path taxonomy.qza --output-path taxonomy_export
-```
-
-Summarize ASV abundance of bacteria table
+## VI. Summarize ASV abundance of bacteria table
 ```sh
 qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bacteriatable.qzv
 ```
-#### Collapse features by their taxonomy
+## VII. Collapse features by their taxonomy
 
 This example command collapses ASVs to the genus level
 ```sh
@@ -230,4 +255,8 @@ qiime taxa collapse --i-table bacteriatable.qza --i-taxonomy taxonomy.qza --p-le
 Summarize ASV abundance of genus table
 ```sh
 qiime feature-table summarize --i-table genustable.qza --o-visualization genustable.qzv
+```
+## VIII. Export taxonomy file
+```sh
+qiime tools export --input-path taxonomy.qza --output-path taxonomy_export
 ```
