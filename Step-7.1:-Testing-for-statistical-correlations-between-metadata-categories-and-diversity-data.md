@@ -4,11 +4,20 @@
 - These commands perform an overall (all groups) and pairwise Kruskal-Wallis test between metadata categories and the specified alpha diversity metric
 
 ```
-qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/shannon_vector.qza  --m-metadata-file metadata.txt --o-visualization core-diversity-10000/shannon-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/observed_features_vector.qza --m-metadata-file metadata.txt --o-visualization core-diversity-10000/observedfeatures-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/faith_pd_vector.qza --m-metadata-file metadata.txt --o-visualization core-diversity-10000/faith_pd-group-significance.qzv
-qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/evenness_vector.qza --m-metadata-file metadata.txt --o-visualization core-diversity-10000/evenness-group-significance.qzv
+qiime diversity alpha-group-significance --i-alpha-diversity core-diversity-10000/shannon_vector.qza  \
+--m-metadata-file metadata.txt --o-visualization core-diversity-10000/shannon-group-significance.qzv
 ```
+You can write a shell script to run this command on all the alpha diversity metric files in a folder, for example:
+```sh
+for i in `ls boots-core-metric/alpha_diversities | cut -d "." -f1`
+do
+qiime diversity alpha-group-significance --i-alpha-diversity \
+boots-core-metric/alpha_diversities/"$i".qza \
+--m-metadata-file metadata.txt \
+--o-visualization boots-core-metric/alpha_diversities/"$i"-group-significance.qzv
+done
+```
+
 - Output files can be exported using the **export** function or visualized in [qiime2view](https://view.qiime2.org/). 
 - Example visualization [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2024.10%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Ffaith-pd-group-significance.qzv).
 
@@ -18,8 +27,9 @@ The **qiime diversity alpha-correlation** command can be used:
 https://docs.qiime2.org/2024.10/plugins/available/diversity/alpha-correlation/
 
 ```
-qiime diversity alpha-correlation --i-alpha-diversity core-diversity-10000/shannon_vector.qza --m-metadata-file metadata.txt --p-method spearman --o-visualization core-diversity-10000/shannon_correlation.qzv
-
+qiime diversity alpha-correlation \
+--i-alpha-diversity core-diversity-10000/shannon_vector.qza --m-metadata-file metadata.txt \
+--p-method spearman --o-visualization core-diversity-10000/shannon_correlation.qzv
 ```
 
 ## IIa. Beta diversity - Discrete (categorical) data 
