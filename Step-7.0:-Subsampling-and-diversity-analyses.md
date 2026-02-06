@@ -51,7 +51,10 @@ Given a single feature table as input, the `core-metrics` command resamples the 
 >Note: It looks like phylogenetic matrices are not included.
 
 ```
-qiime boots core-metrics --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --p-n 100  --p-replacement   --p-alpha-average-method median   --p-beta-average-method medoid --p-pc_dimensions 2  --output-dir  boots-core-metric
+qiime boots core-metrics --i-table pe.dada2.qza --m-metadata-file metadata.txt \
+--p-sampling-depth 10000 --p-n 100 --p-replacement \
+--p-alpha-average-method median --p-beta-average-method medoid \
+--p-pc-dimensions 2  --output-dir  boots-core-metric
 ```
 
 The resulting average alpha and beta diversity artifacts are returned, along with PCoA matrices, Emperor plots, and a 2D scatter plot including alpha diversity values and PCoA of all beta diversity metrics.
