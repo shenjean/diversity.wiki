@@ -50,8 +50,8 @@ You can also write a Shell script to run this command on all the beta diversity 
 for i in `ls boots-core-metric/distance_matrices | cut -d "." -f1`
 do
 qiime diversity beta-group-significance \
---i-distance-matrix boots-core-metric/distance_matrices/"$i".qza \ 
---m-metadata-file HAB.18S.metadata.txt --m-metadata-column Type \
+--i-distance-matrix boots-core-metric/distance_matrices/"$i".qza \
+--m-metadata-file HAB.18S.metadata.txt --m-metadata-column Type \ 
 --o-visualization boots-core-metric-1322/type-"$i"-significance.qzv --p-pairwise
 done
 ```
