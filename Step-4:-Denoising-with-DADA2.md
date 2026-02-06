@@ -1,4 +1,4 @@
-### 1. Visualize the read qualities:
+## I. Visualize the read qualities:
 ```
 qiime demux summarize --i-data pe.qza --o-visualization pe.demux.qzv
 ```
@@ -6,7 +6,7 @@ qiime demux summarize --i-data pe.qza --o-visualization pe.demux.qzv
 - Hover your mouse over each read position on the interactive plot to get the quality score summary (parametric seven-number summary) in real-time. From the visualization and the summaries, you can identify start and end positions where quality scores begin to increase or drop. These will guide the trimming parameters for DADA2.
 - Options available for trimming paired-end reads using DADA2 include: _--p-trim-left-f_, _--p-trim-left-r_, _--p-trunc-len-f_, _--p-trunc-len-r_. Visit this [QIIME2 wiki page](https://docs.qiime2.org/2024.5/plugins/available/dada2/denoise-paired/) for more info
 
-### 2. Make sure DADA2 is installed correctly
+## II. Make sure DADA2 is installed correctly
 
 > The DADA2 on the CIRCE server is not installed correctly and missing a R package (GenomeInfoDbData). If you are using it, run the following hack to install the package and change the library path so R can find the installed package
 - In your home folder (e.g. `/home/j/jeanlim`) and **not** the BocaCiegaBay folder, download the `GenomeInfoDB` data package compatible with R v3.5.1 
@@ -76,7 +76,7 @@ library(dada2)
 ```
 - If this is successful, you should not see any error messages. You can quit R by typing `q()`
 
-### 3. Run DADA2
+## III. Run DADA2
 
 In the command line, run the following command:
 ```
@@ -97,7 +97,7 @@ qiime feature-table summarize --i-table pe.dada2.qza --o-feature-frequencies pe.
 ```
 From the feature-table summary, you can get the number of features (or Amplicon Sequence Variants - ASVs) per sample by clicking on the **Interactive Sample Detail** tab. It is especially important to visualize the feature table (**pe.dada2.qzv**) to get an overview of the number of ASVs found in each sample. This information shows you which samples have sufficient sequences for downstream analysis, and also the number of ASVs to use for subsampling, where you select the sampling depth for downstream alpha and beta diversity analyses.
 
-### 4. Exporting data from qza files 
+## IV. Exporting data from qza files 
 
 ```
 qiime tools export --input-path pe.dada2.qza --output-path pe_dada2_export
@@ -110,7 +110,7 @@ qiime tools export --input-path pe.repseqs.qzv --output-path repseqs_export
 ```
 
 
-### 5.  Filtering data from feature table (Optional)
+## V.  Filtering data from feature table (Optional)
 
 Depending on your dataset, you may want to filter out low-frequency features using **total-frequency based filtering**:
 
