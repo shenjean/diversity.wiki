@@ -158,6 +158,7 @@ qiime feature-classifier classify-sklearn \
   --o-classification taxonomy.sklearn.qza
 ```
 >Another alternative is to perform taxonomic classification using BLAST:
+
 ```sh
 wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
 wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
@@ -168,12 +169,14 @@ qiime feature-classifier classify-consensus-blast --i-query pe.repseqs.qza \
 
 ## III. Visualize taxonomy data
 Get list of taxonomic names and confidence for each feature
+
 ```
 qiime metadata tabulate \
   --m-input-file taxonomy.sklearn.qza \
   --o-visualization taxonomy.sklearn.qzv
 ```
 View the taxonomic composition of each sample with interactive bar plots. 
+
 ```
 qiime taxa barplot \
   --i-table pe.dada2.qza \
@@ -192,6 +195,7 @@ qiime taxa barplot \
 For example, when a more specific taxonomy does not contradict a less specific taxonomy, the more specific is chosen. That is, "g__Faecalibacterium; s__prausnitzii", will be preferred over "g__Faecalibacterium; s__" 
 
 For SILVA taxonomy:
+
 ```
 qiime rescript merge-taxa \
 --i-data taxonomy.blast.qza taxonomy.sklearn.qza \
@@ -202,7 +206,7 @@ For other taxonomies, you will need to modify the `--p-rank-handle-regex` argume
 
 ```
 qiime rescript merge-taxa   --i-data 18S.PR2.blast.taxonomy.qza 18S.PR2.sklearn.taxonomy.qza --p-mode super --o-merged-data 18S.PR2.taxonomy.merged.qza  --p-new-rank-handles disable
-``
+```
 
 Get list of taxonomic names and confidence for each feature
 ```
