@@ -46,10 +46,12 @@ You can also perform [beta diversity rarefaction](https://docs.qiime2.org/2024.5
 
 The [q2-boots](https://q2-boots.readthedocs.io/en/latest/plugin-reference/plugins/boots.html) plugin provides bootstrapped and rarefaction-based (i.e., resampled) diversity analyses, designed to mirror the interface of q2-diversity. 
 
-Given a single feature table as input, the `core-metrics` command resamples the feature table _n_ times to a total frequency of sampling depth per sample, and then computes common alpha and beta diversity on each resulting table. The resulting artifacts are then averaged using the method specified by `alpha_average_method` and `beta_average_method` parameters. It looks like phylogenetic matrices are not included.
+Given a single feature table as input, the `core-metrics` command resamples the feature table _n_ times to a total frequency of sampling depth per sample, and then computes common alpha and beta diversity on each resulting table. The resulting artifacts are then averaged using the method specified by `alpha_average_method` and `beta_average_method` parameters. 
+
+>Note: It looks like phylogenetic matrices are not included.
 
 ```
-qiime boots core-metrics --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --p-n 100  --p-replacement   --p-alpha-average-method median   --p-beta-average-method medoid --pc_dimensions 2  --output-dir  boots-core-metric
+qiime boots core-metrics --i-table pe.dada2.qza --m-metadata-file metadata.txt --p-sampling-depth 10000 --p-n 100  --p-replacement   --p-alpha-average-method median   --p-beta-average-method medoid --p-pc_dimensions 2  --output-dir  boots-core-metric
 ```
 
 The resulting average alpha and beta diversity artifacts are returned, along with PCoA matrices, Emperor plots, and a 2D scatter plot including alpha diversity values and PCoA of all beta diversity metrics.
