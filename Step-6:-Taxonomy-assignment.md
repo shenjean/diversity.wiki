@@ -205,7 +205,7 @@ qiime rescript merge-taxa \
 For other taxonomies, you will need to modify the `--p-rank-handle-regex` arguments to recognize rank handles, e.g. For example, `^[dkpcofgs]__` will recognize greengenes or silva rank handles. For eukaryotic databases (e.g. PR2), you may also want to disable the `--p-new-rank-handles` option to prevent trimming of the taxonomy to the given levels. 
 
 ```
-qiime rescript merge-taxa   --i-data 18S.PR2.blast.taxonomy.qza 18S.PR2.sklearn.taxonomy.qza --p-mode super --o-merged-data 18S.PR2.taxonomy.merged.qza  --p-new-rank-handles disable
+qiime rescript merge-taxa --i-data 18S.PR2.blast.taxonomy.qza 18S.PR2.sklearn.taxonomy.qza --p-mode super --o-merged-data 18S.PR2.taxonomy.merged.qza  --p-new-rank-handles disable
 ```
 
 Get list of taxonomic names and confidence for each feature
