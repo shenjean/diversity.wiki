@@ -16,7 +16,7 @@ qiime cutadapt trim-paired \
 
 ## II. Visualize the read qualities:
 ```
-qiime demux summarize --i-data pe.qza --o-visualization pe.demux.qzv
+qiime demux summarize --i-data trimmed.qza --o-visualization trimmed.demux.qzv
 ```
 - To visualize the summaries, download the **qzv** files and upload/drop them to [qiime2view](https://view.qiime2.org/). Click on the "**Interactive Quality Plot**" tab on the resulting qzv file in QIIME 2 view. Example qzv file [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Fdemux.qzv)
 - Hover your mouse over each read position on the interactive plot to get the quality score summary (parametric seven-number summary) in real-time. From the visualization and the summaries, you can identify start and end positions where quality scores begin to increase or drop. These will guide the trimming parameters for DADA2.
@@ -96,9 +96,9 @@ library(dada2)
 
 In the command line, run the following command:
 ```
-qiime dada2 denoise-paired --i-demultiplexed-seqs pe.qza --p-n-threads 8 \
+qiime dada2 denoise-paired --i-demultiplexed-seqs trimmed.qza --p-n-threads 8 \
 --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-r 232 --p-trunc-len-f 0 \
---o-table pe.dada2.qza --o-representative-sequences pe.repseqs.qza \
+--o-table dada2.qza --o-representative-sequences pe.repseqs.qza \
 --o-denoising-stats pe.dada2-stats.qza --o-base-transition-stats pe.base-transition-stats.qza
 ```
 
