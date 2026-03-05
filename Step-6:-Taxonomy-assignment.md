@@ -1,7 +1,7 @@
 
 In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://resources.qiime2.org
 
-## Ia. Classifier for 18S rRNA gene rom PR2 database
+## Ia. Classifier for 18S rRNA gene from PR2 database
 The PR2 database seems to yield better taxonomic assignment (more classified taxa) based on the 18S rRNA gene. 
 
 - The reference database can be downloaded from: https://github.com/pr2database/pr2database/releases
