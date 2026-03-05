@@ -113,7 +113,7 @@ qiime feature-table summarize --i-table pe.dada2.qza --o-feature-frequencies pe.
 ```
 From the feature-table summary, you can get the number of features (or Amplicon Sequence Variants - ASVs) per sample by clicking on the **Interactive Sample Detail** tab. It is especially important to visualize the feature table (**pe.dada2.qzv**) to get an overview of the number of ASVs found in each sample. This information shows you which samples have sufficient sequences for downstream analysis, and also the number of ASVs to use for subsampling, where you select the sampling depth for downstream alpha and beta diversity analyses.
 
-## IV. Exporting data from qza files 
+## V. Exporting data from qza files 
 
 ```
 qiime tools export --input-path pe.dada2.qza --output-path pe_dada2_export
@@ -126,7 +126,7 @@ qiime tools export --input-path pe.repseqs.qzv --output-path repseqs_export
 ```
 
 
-## V.  Filtering data from feature table (Optional)
+## VI.  Filtering data from feature table (Optional)
 
 Depending on your dataset, you may want to filter out low-frequency features using **total-frequency based filtering**:
 
