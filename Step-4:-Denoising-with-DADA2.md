@@ -128,15 +128,32 @@ qiime tools export --input-path pe.repseqs.qzv --output-path repseqs_export
 
 ## VI.  Filtering data from feature table (Optional)
 
+### Frequency-based filtering
 Depending on your dataset, you may want to filter out low-frequency features using **total-frequency based filtering**:
 
 ```
 qiime feature-table filter-features --i-table pe.dada2.qza --p-min-frequency 10 --o-filtered-table feature-frequency-filtered-table.qza
 ```
+
+### Contigency-based-filtering
 You may also want to filter out features that only show up in <x number of samples with **contingency-based filtering**:
 
-```
+```sh
 qiime feature-table filter-features --i-table feature-frequency-filtered-table.qza --p-min-samples 2 --o-filtered-table sample-contingency-filtered-table.qza
 ```
+
+### Identifier-based filtering
+
+By feature id
+```sh
+qiime feature-table filter-features --i-table DADA2.qza --m-metadata-file featureIDs.tofilter --o-filtered-table DADA2.filter2.qza
+```
+
+By sample id
+```sh
+qiime feature-table filter-samples --i-table DADA2.filter2.qza --m-metadata-file ../sampleIDs.tofilter --o-filtered-table DADA2.filter3.qza
+```
+
+### Other types of filtering
 You can also perform other types of filtering. Here is the tutorial: https://docs.qiime2.org/2024.5/tutorials/filtering/
 
