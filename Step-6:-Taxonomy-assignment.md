@@ -259,7 +259,11 @@ qiime taxa barplot \
 
 ## VI. Summarize ASV abundance of bacteria table
 ```sh
-qiime feature-table summarize --i-table bacteriatable.qza --o-visualization bacteriatable.qzv
+qiime feature-table summarize \
+    --i-table bacteriatable.qza \
+    --o-feature-frequencies feature-frequencies.qza \
+    --o-sample-frequencies sample-frequencies.qza \
+    --o-summary visual summary.qzv
 ```
 ## VII. Collapse features by their taxonomy
 
