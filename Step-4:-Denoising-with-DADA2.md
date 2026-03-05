@@ -1,4 +1,20 @@
-## I. Visualize the read qualities:
+## I. Remove primer sequences
+
+If not using 16S rRNA V4/EMP protocols where PCR primers were also used as sequencing primers, primer sequences will be present in the sequences. The safest way is to remove primer sequences from the demultiplexed files before downstream analysis.
+
+>`--p-error-rate` specifies the maximum allowable error rate. Default is 0.1.
+
+```
+qiime cutadapt trim-paired \
+  --i-demultiplexed-sequences pe.qza \
+  --p-front-f CCAGCASCYGCGGTAATTCC \
+  --p-front-r ACTTTCGTTCTTGATYR \
+  --o-trimmed-sequences trimmed.qza \
+  --verbose
+```
+
+
+## II. Visualize the read qualities:
 ```
 qiime demux summarize --i-data pe.qza --o-visualization pe.demux.qzv
 ```
@@ -6,7 +22,7 @@ qiime demux summarize --i-data pe.qza --o-visualization pe.demux.qzv
 - Hover your mouse over each read position on the interactive plot to get the quality score summary (parametric seven-number summary) in real-time. From the visualization and the summaries, you can identify start and end positions where quality scores begin to increase or drop. These will guide the trimming parameters for DADA2.
 - Options available for trimming paired-end reads using DADA2 include: _--p-trim-left-f_, _--p-trim-left-r_, _--p-trunc-len-f_, _--p-trunc-len-r_. Visit this [QIIME2 wiki page](https://docs.qiime2.org/2024.5/plugins/available/dada2/denoise-paired/) for more info
 
-## II. Make sure DADA2 is installed correctly
+## III. Make sure DADA2 is installed correctly
 
 > The DADA2 on the CIRCE server is not installed correctly and missing a R package (GenomeInfoDbData). If you are using it, run the following hack to install the package and change the library path so R can find the installed package
 - In your home folder (e.g. `/home/j/jeanlim`) and **not** the BocaCiegaBay folder, download the `GenomeInfoDB` data package compatible with R v3.5.1 
@@ -76,7 +92,7 @@ library(dada2)
 ```
 - If this is successful, you should not see any error messages. You can quit R by typing `q()`
 
-## III. Run DADA2
+## IV. Run DADA2
 
 In the command line, run the following command:
 ```
