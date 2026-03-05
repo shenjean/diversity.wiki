@@ -144,14 +144,16 @@ qiime feature-table filter-features --i-table feature-frequency-filtered-table.q
 
 ### Identifier-based filtering
 
-By feature id
+Use `--p-exclude-ids` options to exclude samples/features in metadata file instead of retaining them
+
+Filter features containing feature-ids listed in the `featureIDs.tofilter` file
 ```sh
-qiime feature-table filter-features --i-table DADA2.qza --m-metadata-file featureIDs.tofilter --o-filtered-table DADA2.filter2.qza
+qiime feature-table filter-features --i-table DADA2.qza --m-metadata-file featureIDs.tofilter --o-filtered-table DADA2.filter2.qza --p-exclude-ids
 ```
 
-By sample id
+Filter samples containing sample-ids listed in the `sampleIDs.tofilter` file
 ```sh
-qiime feature-table filter-samples --i-table DADA2.filter2.qza --m-metadata-file ../sampleIDs.tofilter --o-filtered-table DADA2.filter3.qza
+qiime feature-table filter-samples --i-table DADA2.filter2.qza --m-metadata-file ../sampleIDs.tofilter --o-filtered-table DADA2.filter3.qza --p-exclude-ids
 ```
 
 ### Other types of filtering
