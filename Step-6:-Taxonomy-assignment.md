@@ -162,9 +162,12 @@ qiime feature-classifier classify-sklearn \
 ```sh
 wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
 wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
+```
+
+```sh
 qiime feature-classifier classify-consensus-blast --i-query pe.repseqs.qza \
 --i-reference-reads silva-138-99-seqs.qza --i-reference-taxonomy silva-138-99-tax.qza \
---o-classification taxonomy.blast.qza 
+--o-classification taxonomy.blast.qza --o-search-results blast-results.qza
 ```
 
 ## III. Visualize taxonomy data
