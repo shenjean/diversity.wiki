@@ -273,7 +273,7 @@ qiime taxa collapse --i-table bacteriatable.qza --i-taxonomy taxonomy.qza --p-le
 ```
 Summarize ASV abundance of genus table
 ```sh
-qiime feature-table summarize --i-table genustable.qza --o-visualization genustable.qzv
+qiime feature-table summarize --i-table genustable.qza --o-feature-frequencies genus-feature-frequencies.qza --o-sample-frequencies genus-sample-frequencies.qza --o-summary genustable.qzv
 ```
 ## VIII. Export taxonomy file
 ```sh
