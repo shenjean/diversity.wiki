@@ -35,33 +35,27 @@ qiime feature-table filter-samples \
   --o-filtered-table metadata-filtered-table.qza
 ```
 
-## ANCOM
+## ANCOMBC2
 
-This [paper](https://www.nature.com/articles/s41467-022-28034-z) provides a comparison of different tools used for microbiome differential abundance. ANCOM is a conservative method. It requires pseudocounts derived from the imputation of ASV count data because ANCOM cannot tolerate frequencies of zero.
+>This [paper](https://www.nature.com/articles/s41467-022-28034-z) provides a comparison of different tools used for microbiome differential abundance. ANCOM is a conservative method. 
 
-This example command collapses ASVs to the genus level
+This example command collapses ASVs to the genus level, if needed
 ```sh
 qiime taxa collapse --i-table bacteriatable.qza --i-taxonomy taxonomy.qza --p-level 6 --o-collapsed-table genustable.qza
 ```
 
 ```sh
-qiime composition add-pseudocount --i-table genustable.qza --o-composition-table comp-genus-table.qza
-
-qiime composition ancom \
-  --i-table comp-genus-table.qza \
+qiime composition ancombc2 \
+  --i-table table.qza \
   --m-metadata-file metadata.txt \
-  --m-metadata-column Species \
-  --o-visualization ancom-species.qzv
+  --p-fixed-effects-formula Type \
+  --p-reference-levels 'Type::Field' \
+  --o-ancombc2-output ancombc2-results.qza
 
-qiime composition ancom \
-  --i-table comp-genus-table.qza \
-  --m-metadata-file metadata.txt \
-  --m-metadata-column Tissue \
-  --o-visualization ancom-tissue.qzv
+qiime composition ancombc2-visualizer \
+  --i-data ancombc2-results.qza --i-taxonomy taxonomy.qza \
+  --o-visualization ancombc2-results.qzv
 ```
-
-### New method: ANCOM-BC
-https://docs.qiime2.org/2024.10/plugins/available/composition/ancombc/
 
 ## Analyses with external non-QIIME2 software packages
 
@@ -81,9 +75,9 @@ qiime tools export --input-path bacteria.relabund.qza --output-path bacteria-rel
 biom convert -i bacteria-relabund-export/feature-table.biom -o maaslin-relabund.tsv --to-tsv
 ```
 
-### MaAsLin2
+### MaAsLin3
 
->[MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin) is comprehensive R package for efficiently determining multivariable association between phenotypes, environments, exposures, covariates and microbial meta’omic features. MaAsLin2 relies on general linear models to accommodate most modern epidemiological study designs, including cross-sectional and longitudinal, and offers a variety of data exploration, normalization, and transformation methods.
+>[MaAsLin3](https://github.com/biobakery/biobakery/wiki/MaAsLin3) is comprehensive R package for efficiently determining multivariable association between phenotypes, environments, exposures, covariates and microbial meta’omic features. MaAsLin2 relies on general linear models to accommodate most modern epidemiological study designs, including cross-sectional and longitudinal, and offers a variety of data exploration, normalization, and transformation methods.
 
 ```r
 library(Maaslin2)
