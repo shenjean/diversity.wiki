@@ -156,6 +156,14 @@ Filter samples containing sample-ids listed in the `sampleIDs.tofilter` file
 qiime feature-table filter-samples --i-table DADA2.filter2.qza --m-metadata-file ../sampleIDs.tofilter --o-filtered-table DADA2.filter3.qza --p-exclude-ids
 ```
 
-### Other types of filtering
-You can also perform other types of filtering. Here is the tutorial: https://docs.qiime2.org/2024.5/tutorials/filtering/
+### Metadata-based filtering
+Or you can filter by metadata column values:
+
+```sh
+qiime feature-table filter-samples \
+  --i-table bacteriatable.qza \
+  --m-metadata-file metadata.txt \
+  --p-where "[Species]='Halodule wrightii' AND [Tissue]='Leaf'" \
+  --o-filtered-table metadata-filtered-table.qza
+```
 
