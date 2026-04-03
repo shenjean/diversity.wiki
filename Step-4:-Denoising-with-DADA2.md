@@ -22,77 +22,7 @@ qiime demux summarize --i-data trimmed.qza --o-visualization trimmed.demux.qzv
 - Hover your mouse over each read position on the interactive plot to get the quality score summary (parametric seven-number summary) in real-time. From the visualization and the summaries, you can identify start and end positions where quality scores begin to increase or drop. These will guide the trimming parameters for DADA2.
 - Options available for trimming paired-end reads using DADA2 include: _--p-trim-left-f_, _--p-trim-left-r_, _--p-trunc-len-f_, _--p-trunc-len-r_. Visit this [QIIME2 wiki page](https://docs.qiime2.org/2024.5/plugins/available/dada2/denoise-paired/) for more info
 
-## III. Make sure DADA2 is installed correctly
-
-> The DADA2 on the CIRCE server is not installed correctly and missing a R package (GenomeInfoDbData). If you are using it, run the following hack to install the package and change the library path so R can find the installed package
-- In your home folder (e.g. `/home/j/jeanlim`) and **not** the BocaCiegaBay folder, download the `GenomeInfoDB` data package compatible with R v3.5.1 
-```sh
-wget https://bioconductor.org/packages/release/data/annotation/src/contrib/GenomeInfoDbData_1.2.12.tar.gz
-```
-- Make a new folder called `Rlib` under your home folder (e.g. `/home/j/jeanlim`), **not** the BocaCiegaBay folder
-```sh
-mkdir Rlib
-```
-- Then, start the R environment by typing `R` then enter. You will know you are in the R environment if you see the following:
-
-```R
-R version 3.5.1 (2018-07-02) -- "Feather Spray"
-Copyright (C) 2018 The R Foundation for Statistical Computing
-Platform: x86_64-conda_cos6-linux-gnu (64-bit)
-
-R is free software and comes with ABSOLUTELY NO WARRANTY.
-You are welcome to redistribute it under certain conditions.
-Type 'license()' or 'licence()' for distribution details.
-
-  Natural language support but running in an English locale
-
-R is a collaborative project with many contributors.
-Type 'contributors()' for more information and
-'citation()' on how to cite R or R packages in publications.
-
-Type 'demo()' for some demos, 'help()' for on-line help, or
-'help.start()' for an HTML browser interface to help.
-Type 'q()' to quit R.
-```
-- While in R, install the `GenomeInfoDbData` R package into the `Rlib` folder that you just created
-```R
-install.packages("GenomeInfoDbData_1.2.12.tar.gz",lib="/home/j/jeanlim/Rlib")
-```
-- If successfully installed, you will see the following output:
-```R
-inferring 'repos = NULL' from 'pkgs'
-* installing *source* package âGenomeInfoDbDataâ ...
-** data
-** inst
-** help
-*** installing help indices
-** building package indices
-** testing if installed package can be loaded
-* DONE (GenomeInfoDbData)
-```
-- Exit R by typing `q()`. You will be prompted whether to save the R workspace, type 'n' (for no) and hit enter. You will be directed back to the command line
-- Now, check where your R library path is located by typing `echo $R_LIBS_USER`. You should see the following output: ```/apps/miniconda3/4.5.1/envs/qiime2-2019.10/lib/R/library/```. This folder is not writable, therefore you need to add your newly created `Rlib` folder with the `GenomeInfoDbData` to the `$R_LIBS_USER` variable
-
-```sh
-export R_LIBS_USER=$R_LIBS_USER:/home/j/jeanlim/Rlib
-```
-- Check that your folder has been correctly added to the R library path:
-
-```sh
-echo $R_LIBS_USER
-```
-- You should see the following output:
-
-```/apps/miniconda3/4.5.1/envs/qiime2-2019.10/lib/R/library/:/home/j/jeanlim/Rlib```
-
-- Now, check whether the `GenomeInfoDbData` package can be loaded correctly in R. Start R again by typing `R` and hitting enter. Then, load the DADA2 library: 
-
-```R
-library(dada2)
-```
-- If this is successful, you should not see any error messages. You can quit R by typing `q()`
-
-## IV. Run DADA2
+## III. Run DADA2
 
 In the command line, run the following command:
 ```
@@ -113,7 +43,7 @@ qiime feature-table summarize --i-table pe.dada2.qza --o-feature-frequencies pe.
 ```
 From the feature-table summary, you can get the number of features (or Amplicon Sequence Variants - ASVs) per sample by clicking on the **Interactive Sample Detail** tab. It is especially important to visualize the feature table (**pe.dada2.qzv**) to get an overview of the number of ASVs found in each sample. This information shows you which samples have sufficient sequences for downstream analysis, and also the number of ASVs to use for subsampling, where you select the sampling depth for downstream alpha and beta diversity analyses.
 
-## V. Exporting data from qza files 
+## IV. Exporting data from qza files 
 
 ```
 qiime tools export --input-path pe.dada2.qza --output-path pe_dada2_export
@@ -126,7 +56,7 @@ qiime tools export --input-path pe.repseqs.qzv --output-path repseqs_export
 ```
 
 
-## VI.  Filtering data from feature table (Optional)
+## V.  Filtering data from feature table (Optional)
 
 ### Frequency-based filtering
 Depending on your dataset, you may want to filter out low-frequency features using **total-frequency based filtering**:
