@@ -1,13 +1,5 @@
 QIIME2 requires **absolute** file paths for its manifest file and will throw an error if the file paths are not absolute. 
 
-### Activate QIIME2 on the CIRCE server ###
-
-``` sh
-ssh xxx@circe.rc.usf.edu
-module load apps/qiime2/2019.10
-source activate qiime2-2019.10
-```
-
 Check if QIIME2 has been loaded correctly
 
 ``` sh
@@ -47,30 +39,30 @@ ls *R1_001.fastq.gz | cut -d "_" -f1 >SampleID
 Extract list of files with file names ending with "R1_001.fastq.gz", then replace the beginning of each file name (^) with "$PWD/" to specify the file path. Note: "$" and "/" are special characters that need to be escaped using the reverse slash "\".
 
 ```sh
-ls *R1_001.fastq.gz | sed "s/^/\$PWD\//" >R1_fixed
+ls *R1_001.fastq.gz | sed "s/^/\$PWD\//" >R1
 ```
 
 Repeat with file names ending with "R2_001.fastq.gz"
 
 ```sh
-ls *R2_001.fastq.gz | sed "s/^/\$PWD\//" >R2_fixed
+ls *R2_001.fastq.gz | sed "s/^/\$PWD\//" >R2
 ```
 
 Remove any intermediate files, if necessary, using the `rm` command. For example: `rm R1 R2`
 
-Check whether the output files, sampleID, R1_fixed, and R2_fixed have the same number of lines:
+Check whether the output files, sampleID, R1, and R2 have the same number of lines:
 ```sh
-wc -l sampleID R1_fixed R2_fixed
+wc -l sampleID R1 R2
 ```
 Output should look like this:
 ```sh
 12 sampleID
-  12 R1_fixed
-  12 R2_fixed
+  12 R1
+  12 R2
   36 total
 ```
 
-Check contents of files, sampleID, R1_fixed, and R2_fixed using the `more` command:
+Check contents of files, sampleID, R1, and R2 using the `more` command:
 ```sh
 more sampleID
 ```
@@ -91,9 +83,9 @@ BCB9HR
 BCB9TL
 ```
 
-View the contents of `R1_fixed`
+View the contents of `R1`
 ```sh
-more R1_fixed
+more R1
 ```
 
 Output:
@@ -113,7 +105,7 @@ $PWD/BCB9TL_S169_L001_R1_001.fastq.gz
 ```
 
 ```sh 
-more R2_fixed
+more R2
 ```
 
 Output:
