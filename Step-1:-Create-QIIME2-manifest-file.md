@@ -125,7 +125,7 @@ $PWD/BCB9TL_S169_L001_R2_001.fastq.gz
 ```
 Combine SampleID, R1_fixed, R2_fixed using the paste command:
 ```sh
-paste -d "\t" SampleID R1_fixed R2_fixed >manifest
+paste -d "\t" SampleID R1 R2 >manifest
 ```
 
 
