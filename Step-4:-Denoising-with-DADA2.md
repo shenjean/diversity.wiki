@@ -28,7 +28,7 @@ In the command line, run the following command:
 ```
 qiime dada2 denoise-paired --i-demultiplexed-seqs trimmed.qza --p-n-threads 8 \
 --p-trim-left-f 0 --p-trim-left-r 0 --p-trunc-len-r 232 --p-trunc-len-f 0 \
---o-table dada2.qza --o-representative-sequences pe.repseqs.qza \
+--o-table pe.dada2.qza --o-representative-sequences pe.repseqs.qza \
 --o-denoising-stats pe.dada2-stats.qza --o-base-transition-stats pe.base-transition-stats.qza
 ```
 
