@@ -1,8 +1,11 @@
+- In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://library.qiime2.org/data-resources.
 
-In QIIME2, taxonomy is assigned to each reference sequence using a pre-trained Naïve Bayesian classifier. Here is a list of available classifiers and references sequences: https://resources.qiime2.org
+- QIIME2's latest suggestion on region-specific vs full-length classifiers
+> "It is not necessary to use a classifier that was trained on sequences that were trimmed based on the primers you sequenced with. In practice we notice very minor differences, if any, relative to those trained on full-length sequences. We are therefore no longer providing region-specific classifiers, such as the 515F/806R region-specific classifiers, that we have provided in the past. Far more impactful is the use of environment-weighted classifiers, as described in [Kaehler et al., (2019)](https://doi.org/10.1038/s41467-019-12669-6). We now distribute these, and currently have these tagged as EXPERIMENTAL."
 
-## Ia. Classifier for 18S rRNA gene from PR2 database
-The PR2 database seems to yield better taxonomic assignment (more classified taxa) based on the 18S rRNA gene. 
+
+## I. 18S rRNA gene classifier from PR2 database
+The [PR2 database](https://pr2-database.org) seems to yield better taxonomic assignment (more classified taxa) based on the 18S rRNA gene. 
 
 - The reference database can be downloaded from: https://github.com/pr2database/pr2database/releases
 
@@ -27,7 +30,6 @@ qiime feature-classifier extract-reads --i-sequences PR2-seqs.qza \
 --p-f-primer CCAGCASCYGCGGTAATTCC --p-r-primer ACTTTCGTTCTTGATYR \
 --p-n-jobs 8 --o-reads PR2-v4-seqs.qza
 ```
-
 - Dereplicate
 
 ```sh
@@ -37,140 +39,48 @@ qiime rescript dereplicate \
     --o-dereplicated-taxa PR2-tax-v4-uniq.qza
 ```
 
-## Ib. Classifier for 16S rRNA gene: V4 515F/806R region from SILVA database
+## II. Naive Bayes classifiers
 
-There are pre-trained classifier(s) specifically for the V4 515F/806R region. This is available for download in the [data resources](https://resources.qiime2.org) page. Download the sequences and taxonomy corresponding to the 515F/806R regions. Make sure all files are downloaded to your working folder (e.g. BocaCiegaBay).
+I would probably recommend using the GTDB and SILVA classifiers available at https://library.qiime2.org/data-resources, then curating and merging the taxonomies.
 
-- For CIRCE users, download the old classifier trained from Silva 132 99% OTUs from 515F/806R region of sequences from https://docs.qiime2.org/2019.10/data-resources/
+To assign taxonomy to your representative sequences using a pre-trained or self-trained classifier:
 
-```sh
-wget https://data.qiime2.org/2019.10/common/silva-132-99-515-806-nb-classifier.qza
-```
+- SILVA sklearn classifier
 
-- For other users, download the classifier: Greengenes2 2022.10 from 515F/806R region of sequences
-
-```sh
-wget https://data.qiime2.org/classifiers/sklearn-1.4.2/greengenes2/2022.10.backbone.v4.nb.sklearn-1.4.2.qza
-```
-
-## Ic. Train your own classifiers for other 16S rRNA gene regions
-
-For other regions or to train your own classifier, download the NR99 full-length sequences (silva-138-99-seqs.qza) and taxonomy (silva-138-99-tax.qza) in the **Silva (16S/18S rRNA)** section of the [data resources](https://docs.qiime2.org/2024.5/data-resources/) page. 
-
-```sh
-wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
-wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
-```
-
-- Now, we're going to extract our target regions using the primer sequences used for library construction and the amplicon length. 
-- It has been shown that taxonomic classification accuracy improves when a Naive Bayes classifier is trained on only the region of the target sequences that was sequenced (see [Werner et al., 212])(https://www.ncbi.nlm.nih.gov/pubmed/21716311)
-- The pipeline below follows the [RESCRIPt tutorial](https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494)
-
-This command will probably take several hours to run. For CIRCE users, with an older version of QIIME2, the best way is to submit and run a job on the server. First, make sure you are logged into CIRCE and make sure you are in the QIIME2 environment. Then, create the following text file with notepad on your own computer, and transfer it to the server. Alternatively, you can use the `nano` text editor while logged in to CIRCE. Please change the folder path `/home/j/jeanlim/BocaCiegaBay` below to your own folder path on CIRCE. You can name this file `qiime2.sh`.
-
-```sh
-#!/bin/bash
-
-#SBATCH --time=48:00:00
-#SBATCH --job-name=qiime2_extract
-#SBATCH --output=qiime2_extract.log
-
-cd /home/j/jeanlim/BocaCiegaBay
-
-qiime feature-classifier extract-reads \
---i-sequences silva-138-99-seqs.qza \
---p-f-primer GTGCCAGCMGCCGCGGTAA \
---p-r-primer GGACTACHVGGGTWTCTAAT \
---p-n-jobs 1 \
---o-reads silva-138-v4.qza
-```
-
-Once the file is created, submit the job to the server by typing `sbatch qiime2.sh` while logged in to CIRCE server. You can check the status of your queue by typing using the `squeue` command, for example `squeue -u jeanlim`. Change the username to your own username. An example `squeue` output is shown below:
-
-```
-(qiime2-2019.10) [jeanlim@itn2 ~]$ squeue -u jeanlim
-             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-          22526001     circe qiime2_e  jeanlim  R       6:04      1 svc-3024-9-32
-```
-
-- The first column shows the JOBID, which is useful for cancelling a job. To cancel a job, type `scancel` followed by the JOBID, for example `scancel 22526001`.
-
-- The fourth column (ST) shows the job status, where PD=pending and R=running.
-
-- When the job is completed, you will see the output file `silva-138-v4.qza` in your folder. If you don't see the output file but the job is no longer running, you can view the log file `qiime2_extract.log` to check for errors.
-
-For other users, with a newer version of QIIME2
-- We’ll set ``--p-read-orientation 'forward'``, as the SILVA database is curated to be in the same “forward” orientation. This will allow us to process the data more quickly w/o having to account for mixed-orientation sequences during our primer search. 
-
-```sh
-qiime feature-classifier extract-reads \
-    --i-sequences silva-138-99-seqs.qza \
-    --p-f-primer GTGCCAGCMGCCGCGGTAA \
-    --p-r-primer GGACTACHVGGGTWTCTAAT \
-    --p-n-jobs 8 \
-    --p-read-orientation 'forward' \
-    --o-reads silva-138-v4.qza
-```
-Moving forward, you can edit or create copies of the `qiime2.sh` to run any of the subsequent QIIME2 commands below. For each run, you will have to replace the old QIIME command each time with a new command. For example, you can replace the `qiime feature-classifier extract-reads` with the `qiime rescript dereplicate` command below. 
-
-### Dereplicate extracted sequences
-
-```sh
-qiime rescript dereplicate \
-    --i-sequences silva-138-v4.qza --i-taxa silva-138-99-tax.qza --p-mode 'uniq' \
-    --o-dereplicated-sequences silva-138-v4-uniq.qza \
-    --o-dereplicated-taxa  silva-138-tax-v4-uniq.qza
-```
-### Training the classifier
-
-Now, let's train the classifier based on the region of interest. This is the basic QIIME2 command:
-
-```sh
-qiime feature-classifier fit-classifier-naive-bayes \
---i-reference-reads silva-138-v4-uniq.qza --i-reference-taxonomy silva-138-tax-v4-uniq.qza \
---o-classifier q2-v4classifier.qza
-```
-The rescript ``evaluate-fit-classifier`` command can be used as a substitute for QIIME2's ``fit-classifier-naive-bayes`` command, with the added functionality of evaluating the accuracy of the classifier. However, this takes a **LONG** time to run (>35 hours and still running with 128gb RAM and 12 processors).
-```
-qiime rescript evaluate-fit-classifier \
-    --i-sequences silva-138-v4-uniq.qza --i-taxonomy silva-138-tax-v4-uniq.qza  \
-    --o-classifier rescript-v4-classifier.qza \
-    --o-observed-taxonomy rescript-v4-predicted-taxonomy.qza \
-    --o-evaluation rescript-v4-classifier-evaluation.qzv 
-```
-## II. Assign taxonomy to representative sequences
-
-Using a pre-trained or self-trained classifier, assign taxonomy to your representative sequences. This should take 15-30 mins to run. Be patient.
-
-For CIRCE users, 
 ```sh
 qiime feature-classifier classify-sklearn \
---i-classifier silva-132-99-515-806-nb-classifier.qza \
---i-reads pe.repseqs.qza \
---o-classification taxonomy.qza 
-```
-
-For other users,
-```sh
-qiime feature-classifier classify-sklearn \
-  --i-classifier 2022.10.backbone.v4.nb.sklearn-1.4.2.qza \
+  --i-classifier silva-138-99-nb-classifier.qza \
   --i-reads pe.repseqs.qza \
-  --o-classification taxonomy.sklearn.qza
+  --o-classification taxonomy.SILVA.qza
 ```
->Another alternative is to perform taxonomic classification using BLAST:
 
+- GTDB sklearn classifier
+
+```sh
+qiime feature-classifier classify-sklearn \
+  --i-classifier gtdb_classifier_r220.qzaa \
+  --i-reads pe.repseqs.qza \
+  --o-classification taxonomy.SILVA.qza
+```
+
+## III. BLAST classifiers
+
+Another alternative is to perform taxonomic classification using BLAST, but always check the taxonomic resolution and annotations manually
+
+- Download sequence and taxonomy data from SILVA
 ```sh
 wget https://data.qiime2.org/2024.5/common/silva-138-99-seqs.qza
 wget https://data.qiime2.org/2024.5/common/silva-138-99-tax.qza
 ```
 
+- Classify sequences with BLAST
 ```sh
 qiime feature-classifier classify-consensus-blast --i-query pe.repseqs.qza \
 --i-reference-reads silva-138-99-seqs.qza --i-reference-taxonomy silva-138-99-tax.qza \
 --o-classification taxonomy.blast.qza --o-search-results blast-results.qza
 ```
 
-## III. Visualize taxonomy data
+## IV. Visualize taxonomy data
 Get list of taxonomic names and confidence for each feature
 
 ```
@@ -208,7 +118,8 @@ qiime rescript merge-taxa \
 For other taxonomies, you will need to modify the `--p-rank-handle-regex` arguments to recognize rank handles, e.g. For example, `^[dkpcofgs]__` will recognize greengenes or silva rank handles. For eukaryotic databases (e.g. PR2), you may also want to disable the `--p-new-rank-handles` option to prevent trimming of the taxonomy to the given levels. 
 
 ```
-qiime rescript merge-taxa --i-data 18S.PR2.blast.taxonomy.qza 18S.PR2.sklearn.taxonomy.qza --p-mode super --o-merged-data 18S.PR2.taxonomy.merged.qza  --p-new-rank-handles disable
+qiime rescript merge-taxa --i-data 18S.PR2.blast.taxonomy.qza 18S.PR2.sklearn.taxonomy.qza \
+--p-mode super --o-merged-data 18S.PR2.taxonomy.merged.qza  --p-new-rank-handles disable
 ```
 
 Get list of taxonomic names and confidence for each feature
