@@ -202,7 +202,7 @@ For SILVA taxonomy:
 ```
 qiime rescript merge-taxa \
 --i-data taxonomy.blast.qza taxonomy.sklearn.qza \
---p-mode super --o-merged-data taxonomy.merged.qza
+--p-mode len --o-merged-data taxonomy.merged.qza
 ```
 
 For other taxonomies, you will need to modify the `--p-rank-handle-regex` arguments to recognize rank handles, e.g. For example, `^[dkpcofgs]__` will recognize greengenes or silva rank handles. For eukaryotic databases (e.g. PR2), you may also want to disable the `--p-new-rank-handles` option to prevent trimming of the taxonomy to the given levels. 
