@@ -119,7 +119,7 @@ For other taxonomies, you will need to modify the `--p-rank-handle-regex` argume
 
 ```
 qiime rescript merge-taxa --i-data 18S.PR2.blast.taxonomy.qza 18S.PR2.sklearn.taxonomy.qza \
---p-mode super --o-merged-data 18S.PR2.taxonomy.merged.qza  --p-new-rank-handles disable
+--p-mode len --o-merged-data 18S.PR2.taxonomy.merged.qza  --p-new-rank-handles disable
 ```
 
 Get list of taxonomic names and confidence for each feature
