@@ -163,7 +163,7 @@ qiime feature-table summarize \
     --i-table bacteriatable.qza \
     --o-feature-frequencies feature-frequencies.qza \
     --o-sample-frequencies sample-frequencies.qza \
-    --o-summary visual summary.qzv
+    --o-summary bacteria-summary.qzv
 ```
 ## VII. Collapse features by their taxonomy
 
